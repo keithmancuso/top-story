@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eight Over</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@500;600;700;800&display=block">
+<style>
+/* Eight Over. Spain's snap general election, Sunday Nov 29 2026 (provisional, 99.99% counted).
+   Congress: 350 seats, 176 for a majority. July 2023: PP 137, PSOE 121, Vox 33 (PP+Vox 170, six short).
+   2026: PP 132, PSOE 116, Vox 52 (+19, ties Nov 2019 seat record; 16.1% best-ever share); PP+Vox 184 (186 with UPN). Others 50.
+   Turnout 79.52%, highest since 1982 (El Constitucional, TIME). Feijoo still needs an investiture vote.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root {
+  --ink: #f3eee6; --muted: #9aa0ae; --bg: #0b0c11; --amb: #ffc44d; --red: #ff5a4e;
+  --pp: #2f8fe0; --psoe: #e8423c; --vox: #6cc24a; --oth: #3a3f4f;
+  --serif: "DM Serif Display", Georgia, serif; --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
+  background: radial-gradient(110% 60% at 50% 45%, #171a24 0%, #0b0c11 72%); }
+.abs { position: absolute; }
+#cv, #sv { left: 0; top: 0; width: 432px; height: 768px; }
+svg text { font-family: var(--sans); }
+.k { font: 700 13px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.ttl { font: 400 52px var(--serif); fill: var(--ink); }
+.big { font: 400 58px var(--serif); font-variant-numeric: tabular-nums; }
+.lbl { font: 700 12px var(--sans); letter-spacing: .16em; fill: var(--muted); }
+.leg { font: 800 13px var(--sans); letter-spacing: .1em; }
+.legn { font: 400 30px var(--serif); font-variant-numeric: tabular-nums; }
+.mk { font: 800 12px var(--sans); letter-spacing: .14em; fill: var(--amb); }
+.q { font: 400 40px var(--serif); fill: var(--amb); }
+#endCard { left: 26px; top: 138px; width: 354px; text-align: center; opacity: 0; }
+#endCard .k2 { font: 700 12px/1 var(--sans); letter-spacing: .22em; color: var(--muted); }
+#endCard h1 { margin: 10px 0 0; font: 400 104px/1 var(--serif); color: var(--amb); }
+#endCard .sub { margin-top: 4px; font: 700 12px/1 var(--sans); letter-spacing: .16em; color: var(--ink); text-transform: uppercase; }
+#endCard .line { margin: 26px auto 0; max-width: 310px; padding: 12px 14px; border: 1.5px solid rgba(243,238,230,.35); border-radius: 12px;
+  font: 600 15px/1.35 var(--sans); text-wrap: balance; }
+#endCard .src { margin-top: 24px; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 8px; font: 500 11px/1.4 var(--sans); color: #7d8394; }
+#replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
+  border: 1.5px solid rgba(243,238,230,.4); background: rgba(11,12,17,.85); color: var(--ink); font: 600 13px/1 var(--sans);
+  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#replay[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="cv" class="abs" width="1296" height="2304"></canvas>
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <g id="maj">
+      <line id="majL" x1="203" y1="216" x2="203" y2="398" stroke="#ffc44d" stroke-width="2" stroke-dasharray="3 4"/>
+      <text class="mk" x="203" y="206" text-anchor="middle">176 TO GOVERN</text>
+    </g>
+
+    <g id="g1">
+      <text class="k" x="203" y="132" text-anchor="middle">SUNDAY · NOV 29</text>
+      <text class="ttl" x="203" y="186" text-anchor="middle">Spain voted</text>
+      <text id="seats" class="lbl" x="203" y="446" text-anchor="middle">350 SEATS</text>
+    </g>
+
+    <g id="g2">
+      <text class="k" x="203" y="132" text-anchor="middle">LAST TIME · 2023</text>
+      <g id="leg23">
+        <text class="legn" x="92" y="470" text-anchor="middle" style="fill:var(--psoe)">121</text>
+        <text class="leg" x="92" y="490" text-anchor="middle" style="fill:var(--psoe)">PSOE</text>
+        <text class="legn" x="236" y="470" text-anchor="middle" style="fill:var(--pp)">137</text>
+        <text class="leg" x="236" y="490" text-anchor="middle" style="fill:var(--pp)">PP</text>
+        <text class="legn" x="326" y="470" text-anchor="middle" style="fill:var(--vox)">33</text>
+        <text class="leg" x="326" y="490" text-anchor="middle" style="fill:var(--vox)">VOX</text>
+      </g>
+      <text id="sum23" class="lbl" x="203" y="520" text-anchor="middle">PP + VOX = 170</text>
+      <text id="short" class="big" x="203" y="580" text-anchor="middle" style="fill:var(--red)">6 short</text>
+    </g>
+
+    <g id="g3">
+      <text class="k" x="203" y="132" text-anchor="middle">SUNDAY'S RESULT</text>
+      <g id="leg26">
+        <text class="legn" x="92" y="470" text-anchor="middle" style="fill:var(--psoe)">116</text>
+        <text class="leg" x="92" y="490" text-anchor="middle" style="fill:var(--psoe)">PSOE</text>
+        <text class="legn" x="236" y="470" text-anchor="middle" style="fill:var(--pp)">132</text>
+        <text class="leg" x="236" y="490" text-anchor="middle" style="fill:var(--pp)">PP</text>
+        <text class="legn" x="326" y="470" text-anchor="middle" style="fill:var(--vox)">52</text>
+        <text class="leg" x="326" y="490" text-anchor="middle" style="fill:var(--vox)">VOX</text>
+      </g>
+      <text id="sum26" class="lbl" x="203" y="520" text-anchor="middle">PP + VOX = 184</text>
+      <text id="over" class="big" x="203" y="580" text-anchor="middle" style="fill:var(--amb)">8 over</text>
+    </g>
+
+    <g id="g4">
+      <text class="k" x="203" y="132" text-anchor="middle">VOX · SEATS</text>
+      <text class="lbl" x="128" y="470" text-anchor="middle">2023</text>
+      <text class="big" x="128" y="530" text-anchor="middle" style="fill:#6f7586">33</text>
+      <path d="M176 512 H226 M214 500 L228 512 L214 524" fill="none" stroke="#9aa0ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="lbl" x="280" y="470" text-anchor="middle">2026</text>
+      <text id="voxN" class="big" x="280" y="530" text-anchor="middle" style="fill:var(--vox)">52</text>
+      <text id="best" class="lbl" x="203" y="580" text-anchor="middle" style="fill:var(--ink);font-size:13px">TIES ITS 2019 RECORD</text>
+    </g>
+
+    <g id="g5">
+      <text class="k" x="203" y="132" text-anchor="middle">TURNOUT</text>
+      <text id="pct" class="big" x="203" y="500" text-anchor="middle" style="fill:var(--ink)">79.5%</text>
+      <text id="since" class="lbl" x="203" y="532" text-anchor="middle" style="fill:var(--amb);font-size:13px">HIGHEST SINCE 1982</text>
+    </g>
+  </svg>
+
+  <div id="endCard" class="abs">
+    <div class="k2">SPAIN · NOV 29</div>
+    <h1>184</h1>
+    <div class="sub">seats · PP + Vox</div>
+    <div class="line">Next: Congress votes on Feijóo for PM</div>
+    <div class="src">Provisional results via El Constitucional · Euronews · TIME · 2023 official results</div>
+    <div class="by">Animated by Claude</div>
+  </div>
+
+  <button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+
+<script>
+(() => {
+  const DUR = 19.5, N = 350;
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = x => 1 - Math.pow(1 - x, 3);
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const op = (el, v) => { el.style.opacity = clamp(v, 0, 1).toFixed(3); };
+  const E = {}; ["maj","g1","seats","g2","leg23","sum23","short","g3","leg26","sum26","over","g4","voxN","best","g5","pct","since","endCard"].forEach(k => E[k] = $(k));
+
+  // Hemicycle: 10 rows, centre (203, 398), radii 74..170
+  const CX = 203, CY = 398, ROWS = 10, R0 = 74, R1 = 170;
+  const radii = Array.from({ length: ROWS }, (_, i) => R0 + i * (R1 - R0) / (ROWS - 1));
+  const sumR = radii.reduce((a, b) => a + b, 0);
+  const counts = radii.map(r => Math.round(N * r / sumR));
+  counts[ROWS - 1] += N - counts.reduce((a, b) => a + b, 0);
+  const D = [];
+  radii.forEach((r, i) => { const n = counts[i];
+    for (let j = 0; j < n; j++) { const a = Math.PI - (Math.PI * j / (n - 1)); D.push({ x: CX + r * Math.cos(a), y: CY - r * Math.sin(a), a, row: i }); } });
+  D.sort((p, q) => (q.a - p.a) || (p.row - q.row));
+  D.forEach((d, i) => d.i = i);
+
+  const C = { o: [58,63,79], psoe: [232,66,60], pp: [47,143,224], vox: [108,194,74] };
+  const p23 = i => i < 45 ? "o" : i < 166 ? "psoe" : i < 180 ? "o" : i < 317 ? "pp" : "vox";   // 45 / 121 / 14 / 137 / 33
+  const p26 = i => i < 38 ? "o" : i < 154 ? "psoe" : i < 166 ? "o" : i < 298 ? "pp" : "vox";   // 38 / 116 / 12 / 132 / 52
+  D.forEach(d => { d.c23 = p23(d.i); d.c26 = p26(d.i); });
+
+  // turnout grid: 10 x 10, centre x 203, y 238..400
+  const G = []; for (let k = 0; k < 100; k++) G.push({ x: 203 + ((k % 10) - 4.5) * 19, y: 238 + Math.floor(k / 10) * 18, k });
+
+  const cv = $("cv"), cx = cv.getContext("2d"), S = 3, DR = 4.1;
+  const mix = (a, b, f) => a.map((v, k) => Math.round(lerp(v, b[k], f)));
+  const dot = (x, y, r, col, a) => { if (a <= 0.004) return; cx.globalAlpha = a; cx.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill(); };
+  const ring = (x, y, r, a, colr) => { if (a <= 0) return; cx.globalAlpha = a; cx.strokeStyle = colr; cx.lineWidth = 2.2; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.stroke(); };
+
+  function draw(t) {
+    cx.setTransform(S, 0, 0, S, 0, 0); cx.clearRect(0, 0, 432, 768);
+    const hemiOut = 1 - seg(t, 13.9, 14.3);
+    if (hemiOut > 0) for (const d of D) {
+      const ap = seg(t, 0.4 + d.i / N * 1.6, 0.75 + d.i / N * 1.6);
+      if (ap <= 0) continue;
+      let a = 0.55 + 0.45 * ap, r = DR * (0.4 + 0.6 * eout(ap));
+      const edge = Math.min(d.i, N - 1 - d.i) / (N / 2);
+      let col = mix(C.o, C[d.c23], seg(t, 2.6 + edge * 1.5, 2.85 + edge * 1.5));
+      const r23 = d.c23 === "pp" || d.c23 === "vox";
+      const dim23 = seg(t, 5.2, 5.6) * (1 - seg(t, 6.7, 7.1));
+      if (!r23) a *= 1 - 0.6 * dim23;
+      // 2026 recolour: sweep right to left 7.2-9.2
+      const s = 7.2 + (N - 1 - d.i) / N * 1.8, fp = seg(t, s, s + 0.3);
+      if (fp > 0) col = mix(col, C[d.c26], fp);
+      const r26 = d.c26 === "pp" || d.c26 === "vox";
+      const dim26 = seg(t, 9.4, 9.8) * (1 - seg(t, 11.3, 11.7));
+      if (!r26) a *= 1 - 0.6 * dim26;
+      // Vox beat 11.7-14.0
+      const isV = d.c26 === "vox";
+      const v4 = seg(t, 11.6, 12.0);
+      if (!isV) a *= 1 - 0.85 * v4; else r *= 1 + 0.25 * v4 * (0.5 + 0.5 * Math.sin((t - 11.6) * 7 - d.i * 0.15));
+      a *= hemiOut;
+      dot(d.x, d.y, r, col, a);
+      // 2023: six missing seats ringed red
+      if (d.i >= 174 && d.i <= 179) ring(d.x, d.y, r + 1.4, seg(t, 5.9, 6.2) * (1 - seg(t, 6.9, 7.2)) * (0.8 + 0.2 * Math.sin(t * 9)), "#ff6a5e");
+      // 2026: eight seats past the line ringed amber
+      if (d.i >= 166 && d.i <= 173) ring(d.x, d.y, r + 1.4, seg(t, 10.2, 10.5) * (1 - seg(t, 11.3, 11.6)) * (0.8 + 0.2 * Math.sin(t * 9)), "#ffc44d");
+    }
+    // turnout grid 14.3-16.0
+    const gIn = seg(t, 14.2, 14.5) * (1 - seg(t, 16.0, 16.3));
+    if (gIn > 0) for (const g of G) {
+      const f = seg(t, 14.5 + g.k * 0.011, 14.65 + g.k * 0.011);
+      const fill = g.k < 79 ? f : g.k === 79 ? f * 0.5 : 0;
+      dot(g.x, g.y, 6.2, C.o, gIn);
+      if (fill > 0) { cx.save(); cx.beginPath(); cx.rect(g.x - 7, g.y - 7, 14 * (g.k === 79 ? 0.5 : 1), 14); cx.clip();
+        dot(g.x, g.y, 6.2, [255,196,77], gIn * (g.k === 79 ? f : Math.min(1, f * 1.2))); cx.restore(); }
+    }
+    cx.globalAlpha = 1;
+  }
+
+  function render(t) {
+    draw(t);
+    op(E.g1, seg(t, 0.1, 0.5) * (1 - seg(t, 2.3, 2.6)));
+    op(E.seats, seg(t, 1.2, 1.6));
+    op(E.maj, seg(t, 4.4, 4.8) * (1 - seg(t, 11.4, 11.8)));
+    $("majL").setAttribute("stroke-width", (2 + 2.5 * Math.max(0, 1 - Math.abs(t - 8.6) / 0.35)).toFixed(2));
+    op(E.g2, seg(t, 2.5, 2.9) * (1 - seg(t, 6.8, 7.2)));
+    op(E.leg23, seg(t, 3.3, 3.8) * (1 - seg(t, 5.2, 5.6)));
+    op(E.sum23, seg(t, 5.4, 5.8)); op(E.short, seg(t, 5.9, 6.3));
+    op(E.g3, seg(t, 7.1, 7.5) * (1 - seg(t, 11.4, 11.8)));
+    op(E.leg26, seg(t, 8.4, 8.9) * (1 - seg(t, 9.4, 9.8)));
+    op(E.sum26, seg(t, 9.6, 10.0)); op(E.over, seg(t, 10.1, 10.5));
+    op(E.g4, seg(t, 11.7, 12.1) * (1 - seg(t, 13.9, 14.2)));
+    E.voxN.textContent = Math.round(lerp(33, 52, eout(seg(t, 12.2, 13.1))));
+    op(E.best, seg(t, 13.0, 13.3));
+    op(E.g5, seg(t, 14.3, 14.6) * (1 - seg(t, 16.0, 16.3)));
+    E.pct.textContent = (79.5 * eout(seg(t, 14.5, 15.5))).toFixed(1) + "%";
+    op(E.since, seg(t, 15.3, 15.6));
+    op(E.endCard, seg(t, 16.3, 16.8));
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
