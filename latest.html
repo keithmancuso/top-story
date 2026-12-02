@@ -2,44 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>First State Visit</title>
+<title>Compounded</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@500;600;700;800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700&display=block">
 <style>
-/* First State Visit. Kim Jong Un's first state visit to China, Dec 1 2026.
+/* Compounded. Warren Buffett died Dec 1 2026, age 96. Plain annual-report look (cream paper, black serif).
+   Beats: title -> age 11, three shares at $38 -> $1 in 1965 splits: S&P 500 one dot vs Berkshire 121 dots (each dot = $400)
+   -> the 1958 house, calendar runs to 2026, same house -> 100 dots, 99 float away (pledged) -> end card + sources.
    Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
 :root {
-  --ink: #f3eee6; --muted: #9aa0ae; --bg: #0a0d16; --gold: #f2c14e; --red: #e5484d; --grey: #5b6273;
-  --serif: "DM Serif Display", Georgia, serif; --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
-  color-scheme: dark;
+  --paper: #f3eee2; --ink: #1d1b17; --muted: #7b746a; --green: #2e6b45; --grey: #b3ab9d; --hair: #cfc6b5; --gold: #b07d2b;
+  --serif: "Source Serif 4", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  color-scheme: light;
 }
 html, body { height: 100%; margin: 0; }
-body { background: var(--bg); color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
-#wrap { position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+body { background: #e9e3d5; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #e9e3d5; }
 #stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
-  background: radial-gradient(110% 60% at 50% 45%, #151a2a 0%, #0a0d16 72%); }
+  background: radial-gradient(120% 70% at 50% 42%, #f8f4ea 0%, #efe9db 70%); }
 .abs { position: absolute; }
 #sv { left: 0; top: 0; width: 432px; height: 768px; }
 svg text { font-family: var(--sans); }
-.k { font: 700 13px var(--sans); letter-spacing: .22em; fill: var(--muted); }
-.ttl { font: 400 46px var(--serif); fill: var(--ink); }
-.big { font: 400 58px var(--serif); font-variant-numeric: tabular-nums; }
+.k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.ttl { font: 600 58px var(--serif); fill: var(--ink); letter-spacing: -.01em; }
+.yrs { font: 500 22px var(--mono); fill: var(--muted); letter-spacing: .08em; }
+.big { font: 600 64px var(--serif); font-variant-numeric: tabular-nums; fill: var(--ink); }
+.mid { font: 600 30px var(--serif); font-variant-numeric: tabular-nums; }
 .lbl { font: 700 12px var(--sans); letter-spacing: .16em; fill: var(--muted); }
-.city { font: 800 12px var(--sans); letter-spacing: .14em; fill: var(--ink); }
-.yr { font: 400 26px var(--serif); fill: var(--ink); font-variant-numeric: tabular-nums; }
-.stamp { font: 800 13px var(--sans); letter-spacing: .14em; }
-#endCard { left: 26px; top: 138px; width: 354px; text-align: center; opacity: 0; }
+.mono { font: 600 13px var(--mono); letter-spacing: .06em; fill: var(--ink); }
+#endCard { left: 26px; top: 150px; width: 354px; text-align: center; opacity: 0; }
 #endCard .k2 { font: 700 12px/1 var(--sans); letter-spacing: .22em; color: var(--muted); }
-#endCard h1 { margin: 10px 0 0; font: 400 104px/1 var(--serif); color: var(--gold); }
-#endCard .sub { margin-top: 4px; font: 700 12px/1 var(--sans); letter-spacing: .16em; color: var(--ink); text-transform: uppercase; }
-#endCard .line { margin: 26px auto 0; max-width: 310px; padding: 12px 14px; border: 1.5px solid rgba(243,238,230,.35); border-radius: 12px;
-  font: 600 15px/1.35 var(--sans); text-wrap: balance; }
-#endCard .src { margin-top: 24px; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
-#endCard .by { margin-top: 8px; font: 500 11px/1.4 var(--sans); color: #7d8394; }
+#endCard h1 { margin: 14px 0 0; font: 600 50px/1.02 var(--serif); color: var(--ink); }
+#endCard .yr { margin-top: 12px; font: 500 20px/1 var(--mono); color: var(--muted); letter-spacing: .08em; }
+#endCard .line { margin: 30px auto 0; max-width: 300px; padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 4px;
+  font: 600 16px/1.35 var(--serif); }
+#endCard .src { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--hair); font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #958d80; }
 #replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
-  border: 1.5px solid rgba(243,238,230,.4); background: rgba(10,13,22,.85); color: var(--ink); font: 600 13px/1 var(--sans);
+  border: 1.5px solid var(--ink); background: rgba(243,238,226,.9); color: var(--ink); font: 600 13px/1 var(--sans);
   letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #replay[hidden] { display: none; }
 </style>
@@ -47,72 +50,78 @@ svg text { font-family: var(--sans); }
 <body>
 <div id="wrap"><div id="stage">
   <svg id="sv" class="abs" viewBox="0 0 432 768">
-    <defs>
-      <clipPath id="mapClip"><rect x="20" y="196" width="366" height="246" rx="14"/></clipPath>
-    </defs>
-
-    <!-- Scene 1: the train -->
+    <!-- Scene 1: title -->
     <g id="g1">
-      <text class="k" x="203" y="132" text-anchor="middle">NORTH KOREA → CHINA</text>
-      <text class="ttl" x="203" y="180" text-anchor="middle">Kim in Beijing</text>
-      <g clip-path="url(#mapClip)">
-        <rect x="20" y="196" width="366" height="246" fill="#0d1322"/>
-        <path id="land" fill="#1b2236" stroke="#2c3550" stroke-width="1"/>
-        <path id="border" fill="none" stroke="#56607a" stroke-width="1.2" stroke-dasharray="3 3"/>
-        <path id="railBase" fill="none" stroke="#3a4360" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path id="railLit" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-      <circle id="dotPY" r="5" fill="#e5484d"/>
-      <circle id="dotBJ" r="5" fill="#f2c14e"/>
-      <text id="lblPY" class="city" text-anchor="middle">PYONGYANG</text>
-      <text id="lblBJ" class="city" text-anchor="start">BEIJING</text>
-      <g id="flash"><circle id="flashC" r="10" fill="none" stroke="#f2c14e" stroke-width="2"/>
-        <text id="flashT" class="lbl" text-anchor="middle" style="fill:var(--gold)">BORDER</text></g>
-      <g id="train">
-        <rect x="-11" y="-6" width="22" height="12" rx="4" fill="#2a8a4a" stroke="#0a0d16" stroke-width="1.5"/>
-        <rect x="-6" y="-3" width="12" height="3" rx="1" fill="#f2c14e"/>
-      </g>
-      <text id="hrs" class="big" x="203" y="520" text-anchor="middle" style="fill:var(--ink)">MON</text>
-      <text id="hrsL" class="lbl" x="203" y="548" text-anchor="middle">ARMOURED TRAIN</text>
+      <text class="k" x="203" y="236" text-anchor="middle">OMAHA, NEBRASKA</text>
+      <text id="t1a" class="ttl" x="203" y="312" text-anchor="middle">Warren</text>
+      <text id="t1b" class="ttl" x="203" y="372" text-anchor="middle">Buffett</text>
+      <line id="rule1" x1="103" y1="404" x2="303" y2="404" stroke="#1d1b17" stroke-width="1.5"/>
+      <text id="t1c" class="yrs" x="203" y="444" text-anchor="middle">1930 – 2026</text>
     </g>
 
-    <!-- Scene 2: tickets -->
+    <!-- Scene 2: age 11, three shares -->
     <g id="g2">
-      <text class="k" x="203" y="132" text-anchor="middle">KIM'S TRIPS TO CHINA</text>
-      <g id="tix"></g>
-      <text id="tsum" class="lbl" x="203" y="572" text-anchor="middle" style="fill:var(--ink);font-size:14px">7 TRIPS · 1 STATE VISIT</text>
+      <text id="age" class="big" x="203" y="200" text-anchor="middle">Age 11</text>
+      <g id="certs"></g>
+      <text id="certL" class="mono" x="203" y="490" text-anchor="middle" style="font-size:15px">3 SHARES · $38 EACH</text>
     </g>
 
-    <!-- Scene 3: 1982 -->
+    <!-- Scene 3: $1 in 1965 -->
     <g id="g3">
-      <text class="k" x="203" y="132" text-anchor="middle">LAST N. KOREAN STATE VISIT</text>
-      <g id="cal">
-        <rect x="123" y="200" width="160" height="176" rx="14" fill="#151b2b" stroke="#3a4360" stroke-width="1.5"/>
-        <rect x="123" y="200" width="160" height="40" rx="14" fill="#e5484d"/>
-        <rect x="123" y="226" width="160" height="14" fill="#e5484d"/>
-        <circle cx="163" cy="200" r="5" fill="#0a0d16"/><circle cx="243" cy="200" r="5" fill="#0a0d16"/>
-        <text id="calY" class="big" x="203" y="330" text-anchor="middle" style="fill:var(--ink)">1982</text>
+      <g id="coin">
+        <circle cx="0" cy="0" r="30" fill="#d9b45a" stroke="#8a6420" stroke-width="2"/>
+        <circle cx="0" cy="0" r="23" fill="none" stroke="#8a6420" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="0" y="9" text-anchor="middle" style="font:600 26px var(--serif);fill:#3d2c0e">$1</text>
       </g>
-      <text id="kis" class="lbl" x="203" y="408" text-anchor="middle">KIM IL SUNG · 1982</text>
-      <text id="gap" class="big" x="203" y="490" text-anchor="middle" style="fill:var(--gold)">44 years</text>
+      <text id="yr65" class="mono" x="203" y="128" text-anchor="middle" style="font-size:14px">$1 IN 1965</text>
+      <line id="split" x1="158" y1="230" x2="158" y2="230" stroke="#cfc6b5" stroke-width="1.5"/>
+      <g id="spDot"><circle cx="0" cy="0" r="6.4" fill="#9a948a"/></g>
+      <g id="brkGrid"></g>
+      <text id="spV" class="mid" x="86" y="498" text-anchor="middle" style="fill:#7b746a">$0</text>
+      <text id="brV" class="mid" x="276" y="498" text-anchor="middle" style="fill:#2e6b45">$0</text>
+      <text id="spL" class="lbl" x="86" y="522" text-anchor="middle">S&amp;P 500</text>
+      <text id="brL" class="lbl" x="276" y="522" text-anchor="middle" style="fill:#1d1b17">BERKSHIRE</text>
+      <text id="perDot" class="mono" x="203" y="572" text-anchor="middle" style="font-size:12px;fill:#7b746a">● = $462 · 1965–2025</text>
     </g>
 
-    <!-- Scene 4: trade -->
+    <!-- Scene 4: the house -->
     <g id="g4">
-      <text class="k" x="203" y="132" text-anchor="middle">N. KOREA'S RECORDED TRADE</text>
-      <g id="tradeGrid"></g>
-      <text id="pct" class="big" x="203" y="500" text-anchor="middle" style="fill:var(--red)">0%</text>
-      <text id="pctL" class="lbl" x="203" y="530" text-anchor="middle" style="fill:var(--ink);font-size:13px">WITH CHINA · 2025</text>
+      <text id="price" class="mono" x="203" y="140" text-anchor="middle" style="font-size:16px">1958 · $31,500</text>
+      <g id="house" transform="translate(203 280)">
+        <rect x="-86" y="-10" width="172" height="104" fill="#f8f4ea" stroke="#1d1b17" stroke-width="2.2"/>
+        <path d="M-104 -6 L0 -84 L104 -6" fill="none" stroke="#1d1b17" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="46" y="-78" width="18" height="34" fill="#f8f4ea" stroke="#1d1b17" stroke-width="2.2"/>
+        <rect x="-18" y="38" width="36" height="56" fill="#e3d8c1" stroke="#1d1b17" stroke-width="2"/>
+        <rect x="-68" y="16" width="34" height="30" fill="#e7dcc4" stroke="#1d1b17" stroke-width="2"/>
+        <rect x="34" y="16" width="34" height="30" fill="#e7dcc4" stroke="#1d1b17" stroke-width="2"/>
+        <line x1="-51" y1="16" x2="-51" y2="46" stroke="#1d1b17" stroke-width="1.5"/>
+        <line x1="51" y1="16" x2="51" y2="46" stroke="#1d1b17" stroke-width="1.5"/>
+        <line x1="-120" y1="94" x2="120" y2="94" stroke="#1d1b17" stroke-width="2"/>
+      </g>
+      <g id="cal" transform="translate(203 432)">
+        <rect x="-62" y="0" width="124" height="96" rx="5" fill="#fbf8f0" stroke="#1d1b17" stroke-width="2"/>
+        <rect x="-62" y="0" width="124" height="24" rx="5" fill="#1d1b17"/>
+        <rect x="-62" y="14" width="124" height="10" fill="#1d1b17"/>
+        <text id="calY" x="0" y="78" text-anchor="middle" style="font:600 42px var(--serif);fill:#1d1b17;font-variant-numeric:tabular-nums">1958</text>
+      </g>
+      <text id="same" class="lbl" x="203" y="566" text-anchor="middle" style="fill:#1d1b17;font-size:14px">SAME HOUSE</text>
+    </g>
+
+    <!-- Scene 5: 99% -->
+    <g id="g5">
+      <g id="giveGrid"></g>
+      <text id="pct" class="big" x="203" y="500" text-anchor="middle" style="fill:#b07d2b">0%</text>
+      <text id="pctL" class="lbl" x="203" y="530" text-anchor="middle" style="fill:#1d1b17;font-size:13px">PLEDGED AWAY</text>
     </g>
   </svg>
 
   <div id="endCard" class="abs">
-    <div class="k2">BEIJING · DEC 1</div>
-    <h1>1st</h1>
-    <div class="sub">state visit · Kim Jong Un</div>
-    <div class="line" id="nextLine">Next: Xi meets Trump · G20, Dec 14–15</div>
-    <div class="src" id="srcLine">Sources: Al Jazeera · Korea JoongAng Daily · Korea Times · ABC News (Australia) · Reuters · KOTRA trade data via Al Jazeera</div>
-    <div class="by">Animated by Claude · map illustrative</div>
+    <div class="k2">THE ORACLE OF OMAHA</div>
+    <h1>Warren Buffett</h1>
+    <div class="yr">1930 – 2026</div>
+    <div class="line">Kept the house. Pledged the rest.</div>
+    <div class="src">Sources: TIME · Fox Business · Yahoo Finance · Berkshire Hathaway 2025 shareholder letter (per-share market value vs S&amp;P 500 with dividends)</div>
+    <div class="by">Animated by Claude</div>
   </div>
 
   <button id="replay" hidden>&#8635; Replay</button>
@@ -121,146 +130,123 @@ svg text { font-family: var(--sans); }
 <script>
 (() => {
   const DUR = 19.5;
-  // ---- data (verified fact sheet) ----
-  const TRIPS = [
-    { y: "2018", m: "MAR", v: "train" }, { y: "2018", m: "MAY", v: "plane" }, { y: "2018", m: "JUN", v: "plane" },
-    { y: "2019", m: "JAN", v: "train" }, { y: "2025", m: "SEP", v: "train" }, { y: "2026", m: "OCT", v: "pin" },
-    { y: "2026", m: "DEC", v: "train", state: true }
-  ];
-  const TRADE = 98;
-
-  const $ = id => document.getElementById(id);
   const NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
   const eout = x => 1 - Math.pow(1 - x, 3);
-  const eback = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-  const lerp = (a, b, f) => a + (b - a) * f;
-  const op = (el, v) => { el.style.opacity = clamp(v, 0, 1).toFixed(3); };
-  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const einout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const op = (el, v) => { el.style.opacity = v.toFixed(3); el.style.display = v <= 0.001 ? "none" : ""; };
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
-  // ---- map: one linear projection (lon, lat) -> stage px ----
-  const P = (lon, lat) => [52 + (lon - 116.4) * 33, 300 - (lat - 39.9) * 43];
-  const path = pts => pts.map((p, i) => (i ? "L" : "M") + P(p[0], p[1]).map(v => v.toFixed(1)).join(" ")).join(" ");
-  // simplified coastline (Bohai, Liaodong, Korea Bay); land lies north/east
-  const coast = [[114.5, 38.2], [114.5, 43.5], [128.5, 43.5], [128.5, 37.0], [126.6, 37.0], [126.1, 37.7], [125.4, 37.8],
-    [124.8, 38.2], [125.2, 38.7], [125.3, 39.1], [124.8, 39.5], [124.4, 39.8], [123.6, 39.8], [122.9, 39.6], [122.2, 39.3],
-    [121.6, 38.85], [121.2, 38.85], [121.4, 39.4], [121.9, 39.9], [122.2, 40.5], [121.8, 40.9], [121.0, 40.8], [120.4, 40.3],
-    [119.6, 39.9], [119.1, 39.4], [118.2, 39.1], [117.7, 38.9], [117.6, 38.5], [117.9, 38.2], [114.5, 38.2]];
-  $("land").setAttribute("d", path(coast) + "Z");
-  // China–North Korea border (Yalu, simplified) from the coast near Dandong north-east
-  $("border").setAttribute("d", path([[124.35, 39.82], [124.9, 40.4], [125.6, 40.9], [126.6, 41.6], [128.2, 41.9], [128.5, 42.0]]));
-  // rail: Pyongyang - Sinuiju/Dandong - Shenyang - Shanhaiguan - Tianjin - Beijing
-  const RAIL = [[125.75, 39.03], [125.3, 39.45], [124.85, 39.75], [124.4, 40.1], [123.9, 40.9], [123.4, 41.8],
-    [122.0, 41.6], [121.1, 41.1], [119.75, 40.0], [118.2, 39.65], [117.2, 39.13], [116.4, 39.9]];
-  const railD = path(RAIL);
-  $("railBase").setAttribute("d", railD); $("railLit").setAttribute("d", railD);
-  const lit = $("railLit"), LEN = lit.getTotalLength();
-  lit.style.strokeDasharray = LEN; lit.style.strokeDashoffset = LEN;
-  const [pyx, pyy] = P(125.75, 39.03), [bjx, bjy] = P(116.4, 39.9), [ddx, ddy] = P(124.4, 40.1);
-  $("dotPY").setAttribute("cx", pyx); $("dotPY").setAttribute("cy", pyy);
-  $("dotBJ").setAttribute("cx", bjx); $("dotBJ").setAttribute("cy", bjy);
-  $("lblPY").setAttribute("x", 378); $("lblPY").setAttribute("text-anchor", "end"); $("lblPY").setAttribute("y", pyy + 24);
-  $("lblBJ").setAttribute("x", bjx - 18); $("lblBJ").setAttribute("y", bjy - 14);
-  $("flashC").setAttribute("cx", ddx); $("flashC").setAttribute("cy", ddy);
-  $("flashT").setAttribute("x", ddx + 6); $("flashT").setAttribute("y", ddy - 18);
-  // border crossing fraction along the rail
-  let ddFrac = 0; { let best = 1e9; for (let i = 0; i <= 200; i++) { const p = lit.getPointAtLength(LEN * i / 200); const d = Math.hypot(p.x - ddx, p.y - ddy); if (d < best) { best = d; ddFrac = i / 200; } } }
+  // ---- data (verified fact sheet) ----
+  const SP = 462, BRK = 61994;            // $1 end-1964 -> end-2025: Berkshire letter overall gain 6,099,294% vs S&P 46,061%
+  const DOTS = Math.round(BRK / SP);     // 134 dots, each $462
 
-  // ---- tickets ----
-  const tix = $("tix"), T = [];
-  const n = TRIPS.length, cols = 3, rows = Math.ceil(n / cols), TW = 104, TH = 92, GX = 14, GY = 18;
-  const x0 = 203 - (cols * TW + (cols - 1) * GX) / 2, y0 = 196;
-  TRIPS.forEach((tr, i) => {
-    const r = Math.floor(i / cols), inRow = Math.min(cols, n - r * cols), c = (i % cols) + (cols - inRow) / 2;
-    const g = mk("g", {}, tix), cx = x0 + c * (TW + GX) + TW / 2, cy = y0 + r * (TH + GY) + TH / 2;
-    const inner = mk("g", {}, g);
-    mk("rect", { x: -TW / 2, y: -TH / 2, width: TW, height: TH, rx: 10, fill: tr.state ? "#2a2412" : "#151b2b", stroke: tr.state ? "#f2c14e" : "#3a4360", "stroke-width": tr.state ? 2 : 1.4 }, inner);
-    mk("line", { x1: -TW / 2 + 8, y1: -TH / 2 + 30, x2: TW / 2 - 8, y2: -TH / 2 + 30, stroke: tr.state ? "#6b5a2a" : "#2c3550", "stroke-dasharray": "3 3" }, inner);
-    const icon = mk("g", { transform: `translate(0 ${-TH / 2 + 16})` }, inner);
-    const col = tr.state ? "#f2c14e" : "#9aa0ae";
-    if (tr.v === "train") {
-      mk("rect", { x: -9, y: -7, width: 18, height: 12, rx: 3, fill: "none", stroke: col, "stroke-width": 1.8 }, icon);
-      mk("line", { x1: -6, y1: -2, x2: 6, y2: -2, stroke: col, "stroke-width": 1.6 }, icon);
-      mk("circle", { cx: -5, cy: 8, r: 1.8, fill: col }, icon); mk("circle", { cx: 5, cy: 8, r: 1.8, fill: col }, icon);
-    } else if (tr.v === "pin") {
-      mk("path", { d: "M0 9 C-7 1 -7 -9 0 -9 C7 -9 7 1 0 9 Z", stroke: col, "stroke-width": 1.8, fill: "none" }, icon);
-      mk("circle", { cx: 0, cy: -3, r: 2.2, fill: col }, icon);
-    } else {
-      mk("path", { d: "M-10 1 L10 -3 M-2 -1 L-6 -8 M-2 -1 L2 6 M-10 1 L-12 -3", stroke: col, "stroke-width": 2, "stroke-linecap": "round", fill: "none" }, icon);
-    }
-    const yt = mk("text", { class: "yr", x: 0, y: 6, "text-anchor": "middle" }, inner); yt.textContent = tr.y;
-    if (tr.state) yt.style.fill = "#f2c14e";
-    // stamp
-    const st = mk("g", { }, g);
-    const sw = tr.state ? 78 : 96;
-    mk("rect", { x: -sw / 2, y: -13, width: sw, height: 26, rx: 5, fill: tr.state ? "rgba(242,193,78,.16)" : "rgba(10,13,22,.55)", stroke: tr.state ? "#f2c14e" : "#7a8195", "stroke-width": 2 }, st);
-    const stt = mk("text", { class: "stamp", x: 0, y: 5, style: tr.state ? "" : "font-size:11.5px;letter-spacing:.1em", "text-anchor": "middle", fill: tr.state ? "#f2c14e" : "#a7adbd" }, st);
-    stt.textContent = tr.state ? "STATE" : "NOT STATE";
-    T.push({ g, inner, st, cx, cy, i, state: !!tr.state });
+  const E = {};
+  ["g1","t1a","t1b","rule1","t1c","g2","age","certs","certL","g3","coin","yr65","split","spDot","brkGrid","spV","brV","spL","brL","perDot",
+   "g4","price","house","cal","calY","same","g5","giveGrid","pct","pctL","endCard"].forEach(id => E[id] = $(id));
+
+  // certificates
+  const CERTS = [0, 1, 2].map(i => {
+    const g = mk("g", {}, E.certs);
+    mk("rect", { x: -70, y: -46, width: 140, height: 92, rx: 3, fill: "#fbf8f0", stroke: "#1d1b17", "stroke-width": 1.8 }, g);
+    mk("rect", { x: -62, y: -38, width: 124, height: 76, rx: 2, fill: "none", stroke: "#2e6b45", "stroke-width": 1.2, "stroke-dasharray": "3 2" }, g);
+    mk("circle", { cx: 38, cy: 14, r: 13, fill: "none", stroke: "#b07d2b", "stroke-width": 2 }, g);
+    mk("circle", { cx: 38, cy: 14, r: 7, fill: "#d9b45a" }, g);
+    mk("line", { x1: -46, y1: -18, x2: 46, y2: -18, stroke: "#1d1b17", "stroke-width": 2.4 }, g);
+    mk("line", { x1: -46, y1: -6, x2: 20, y2: -6, stroke: "#b3ab9d", "stroke-width": 1.6 }, g);
+    mk("line", { x1: -46, y1: 4, x2: 14, y2: 4, stroke: "#b3ab9d", "stroke-width": 1.6 }, g);
+    mk("line", { x1: -46, y1: 22, x2: 4, y2: 22, stroke: "#b3ab9d", "stroke-width": 1.6 }, g);
+    return { g, x: 203 + (i - 1) * 98, y: 340 + (i === 1 ? -14 : 6), r: (i - 1) * 6 };
   });
 
-  // ---- trade grid 10x10 ----
-  const TG = []; const tg = $("tradeGrid");
-  for (let k = 0; k < 100; k++) { const c = mk("rect", { x: 203 + ((k % 10) - 5) * 20 + 3, y: 196 + Math.floor(k / 10) * 20 + 3, width: 14, height: 14, rx: 3, fill: "#2a3146" }, tg); TG.push(c); }
+  // Berkshire grid 12 cols, pitch 16.5, x 180..374
+  const BG = [];
+  for (let k = 0; k < DOTS; k++) {
+    const col = k % 12, row = 11 - Math.floor(k / 12);
+    BG.push(mk("circle", { cx: 186 + col * 16.5, cy: 262 + row * 16.5, r: 6.4, fill: "#2e6b45" }, E.brkGrid));
+  }
+  const SP_POS = { x: 86, y: 262 + 11 * 16.5 };
 
-  const E = {}; ["g1","g2","g3","g4","train","flash","hrs","hrsL","cal","calY","kis","gap","pct","pctL","endCard","lblPY","lblBJ","dotPY","dotBJ"].forEach(k => E[k] = $(k));
+  // give grid 10x10, x 104..302
+  const GG = [];
+  for (let k = 0; k < 100; k++) {
+    const col = k % 10, row = Math.floor(k / 10);
+    const c = mk("circle", { cx: 0, cy: 0, r: 8, fill: "#2e6b45" }, E.giveGrid);
+    GG.push({ c, x: 113 + col * 20, y: 200 + row * 20, dx: (hash(k) - .5) * 120, dy: -40 - hash(k + 50) * 48, d: hash(k + 99) * 0.6 });
+  }
+  const KEEP = 99; // last dot stays
+
+  const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
 
   function render(t) {
-    // Scene 1: 0 - 5.6
-    op(E.g1, seg(t, 0.05, 0.45) * (1 - seg(t, 5.3, 5.7)));
-    const f = eout(seg(t, 0.9, 4.9) ) ;
-    // ease with a pause at the border
-    const raw = seg(t, 0.9, 4.9);
-    const fr = raw < 0.35 ? lerp(0, ddFrac, eout(raw / 0.35)) : lerp(ddFrac, 1, (raw - 0.35) / 0.65 < 1 ? 1 - Math.pow(1 - (raw - 0.35) / 0.65, 2) : 1);
-    lit.style.strokeDashoffset = (LEN * (1 - fr)).toFixed(2);
-    const p = lit.getPointAtLength(LEN * fr), p2 = lit.getPointAtLength(Math.min(LEN, LEN * fr + 2)), p1 = lit.getPointAtLength(Math.max(0, LEN * fr - 2));
-    const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
-    const flip = Math.abs(ang) > 90;
-    E.train.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${(flip ? ang + 180 : ang).toFixed(1)})`);
-    op(E.train, seg(t, 0.6, 0.9));
-    const fl = seg(t, 1.9, 2.1) * (1 - seg(t, 2.9, 3.2));
-    op(E.flash, fl); $("flashC").setAttribute("r", (8 + 10 * seg(t, 1.9, 2.6)).toFixed(1));
-    op(E.lblPY, seg(t, 0.3, 0.7)); op(E.lblBJ, seg(t, 0.3, 0.7));
-    E.hrs.textContent = raw >= 0.62 ? "TUE" : "MON";
-    op(E.hrs, seg(t, 0.7, 1.0)); op(E.hrsL, seg(t, 0.8, 1.1));
-    const arr = seg(t, 4.9, 5.1) * (1 - seg(t, 5.3, 5.6));
-    $("dotBJ").setAttribute("r", (5 + 4 * arr).toFixed(2));
+    // Scene 1: 0 - 3.0
+    op(E.g1, 1 - seg(t, 2.6, 3.0));
+    op(E.t1a, seg(t, 0.2, 0.8)); E.t1a.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.2, 0.8))) * 14})`);
+    op(E.t1b, seg(t, 0.5, 1.1)); E.t1b.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.5, 1.1))) * 14})`);
+    const rl = eout(seg(t, 1.0, 1.6)); E.rule1.setAttribute("x1", 203 - 100 * rl); E.rule1.setAttribute("x2", 203 + 100 * rl);
+    op(E.t1c, seg(t, 1.4, 1.9));
 
-    // Scene 2: 5.6 - 11.0
-    op(E.g2, seg(t, 5.6, 6.0) * (1 - seg(t, 10.8, 11.2)));
-    T.forEach(o => {
-      const tin = o.state ? 8.5 : 6.0 + o.i * 0.22;
-      const a = seg(t, tin, tin + 0.35);
-      const s = o.state ? 0.6 + 0.4 * eback(seg(t, tin, tin + 0.5)) : 0.9 + 0.1 * eout(a);
-      const dim = o.state ? 0 : seg(t, 8.4, 8.8) * 0.45;
-      o.g.setAttribute("transform", `translate(${o.cx} ${o.cy + (1 - eout(a)) * 14}) scale(${s.toFixed(3)})`);
-      o.g.style.opacity = (a * (1 - dim)).toFixed(3);
-      const sIn = o.state ? 9.3 : 7.2 + o.i * 0.2;
-      const sp = seg(t, sIn, sIn + 0.18);
-      const ss = sp <= 0 ? 0 : lerp(o.state ? 1.6 : 1.35, 1, eout(sp));
-      o.st.setAttribute("transform", `translate(0 28) rotate(${o.state ? -5 : -4}) scale(${ss.toFixed(3)})`);
-      o.st.style.opacity = sp.toFixed(3);
-      if (o.state) { const sh = seg(t, 9.48, 9.75); const j = sh > 0 && sh < 1 ? Math.sin(sh * 30) * 3 * (1 - sh) : 0; o.inner.setAttribute("transform", `translate(${j.toFixed(2)} 0)`); }
+    // Scene 2: 3.0 - 6.0
+    op(E.g2, seg(t, 3.0, 3.3) * (1 - seg(t, 5.6, 6.0)));
+    op(E.age, seg(t, 3.0, 3.4));
+    CERTS.forEach((c, i) => {
+      const a = eout(seg(t, 3.4 + i * 0.3, 3.9 + i * 0.3));
+      c.g.setAttribute("transform", `translate(${c.x} ${c.y - (1 - a) * 60}) rotate(${c.r}) scale(0.8)`);
+      c.g.style.opacity = a.toFixed(3);
     });
+    op(E.certL, seg(t, 4.5, 4.9));
 
-    op($("tsum"), seg(t, 9.9, 10.3));
-    // Scene 3: 11.0 - 14.4
-    op(E.g3, seg(t, 11.0, 11.4) * (1 - seg(t, 14.2, 14.6)));
-    const yrs = seg(t, 12.0, 13.0);
-    E.calY.textContent = String(Math.round(lerp(1982, 2026, eout(yrs))));
-    const flipA = (t > 12.0 && t < 13.0) ? Math.abs(Math.sin((t - 12) * Math.PI * 6)) : 0;
-    E.cal.setAttribute("transform", `translate(203 288) scale(1 ${(1 - 0.12 * flipA).toFixed(3)}) translate(-203 -288)`);
-    op(E.kis, seg(t, 11.4, 11.8) * (1 - seg(t, 12.0, 12.3)));
-    op(E.gap, seg(t, 13.1, 13.5));
+    // Scene 3: 6.0 - 11.6
+    op(E.g3, seg(t, 6.0, 6.3) * (1 - seg(t, 11.2, 11.6)));
+    op(E.yr65, seg(t, 6.1, 6.4));
+    const ca = eout(seg(t, 6.0, 6.5)), cs = 1 - seg(t, 6.9, 7.3);
+    E.coin.setAttribute("transform", `translate(203 ${168 - (1 - ca) * 20}) scale(${(0.6 + 0.4 * ca) * (0.4 + 0.6 * cs)})`);
+    E.coin.style.opacity = (ca * cs).toFixed(3);
+    const sl = eout(seg(t, 7.0, 7.5)); E.split.setAttribute("y1", 236); E.split.setAttribute("y2", 236 + 290 * sl);
+    E.split.style.opacity = (sl * 0.9).toFixed(3);
+    // S&P single dot travels from coin to its spot
+    const sp = einout(seg(t, 7.0, 7.7));
+    E.spDot.setAttribute("transform", `translate(${203 + (SP_POS.x - 203) * sp} ${168 + (SP_POS.y - 168) * sp})`);
+    op(E.spDot, seg(t, 7.0, 7.2));
+    const fill = seg(t, 7.5, 10.3);
+    const nOn = DOTS * einout(fill);
+    BG.forEach((c, k) => { const v = clamp(nOn - k, 0, 1); c.style.opacity = v.toFixed(3); c.setAttribute("r", (6.4 * (0.4 + 0.6 * v)).toFixed(2)); });
+    E.spV.textContent = fmt(SP * eout(seg(t, 7.5, 8.1)));
+    E.brV.textContent = fmt(BRK * einout(fill));
+    op(E.spV, seg(t, 7.5, 7.7)); op(E.brV, seg(t, 7.5, 7.7));
+    op(E.spL, seg(t, 7.4, 7.8)); op(E.brL, seg(t, 7.4, 7.8));
+    op(E.perDot, seg(t, 8.0, 8.4));
 
-    // Scene 4: 14.4 - 16.5
-    op(E.g4, seg(t, 14.5, 14.9) * (1 - seg(t, 16.3, 16.7)));
-    TG.forEach((c, k) => { const fk = seg(t, 14.9 + k * 0.009, 15.05 + k * 0.009); c.setAttribute("fill", k < TRADE && fk > 0.5 ? "#e5484d" : "#2a3146"); });
-    E.pct.textContent = Math.round(TRADE * eout(seg(t, 14.9, 15.9))) + "%";
-    op(E.pct, seg(t, 14.8, 15.1)); op(E.pctL, seg(t, 15.6, 15.9));
+    // Scene 4: 11.6 - 14.8
+    op(E.g4, seg(t, 11.6, 11.9) * (1 - seg(t, 14.4, 14.8)));
+    const ha = eout(seg(t, 11.6, 12.1));
+    E.house.setAttribute("transform", `translate(203 ${280 + (1 - ha) * 20})`);
+    op(E.price, seg(t, 11.8, 12.2));
+    op(E.cal, seg(t, 12.0, 12.3));
+    const yr = Math.round(1958 + 68 * einout(seg(t, 12.3, 13.9)));
+    E.calY.textContent = yr;
+    const flick = (yr === 1958 || yr === 2026) ? 1 : 0.985;
+    E.cal.setAttribute("transform", `translate(203 432) scale(1 ${flick})`);
+    op(E.same, seg(t, 13.9, 14.2));
 
-    op(E.endCard, seg(t, 16.7, 17.2));
+    // Scene 5: 14.8 - 17.4
+    op(E.g5, seg(t, 14.8, 15.1) * (1 - seg(t, 17.0, 17.4)));
+    GG.forEach((o, k) => {
+      const a = seg(t, 14.8 + k * 0.004, 15.1 + k * 0.004);
+      if (k === KEEP) { o.c.setAttribute("transform", `translate(${o.x} ${o.y})`); o.c.style.opacity = a.toFixed(3); return; }
+      const f = einout(seg(t, 15.4 + o.d, 16.4 + o.d));
+      o.c.setAttribute("transform", `translate(${o.x + o.dx * f} ${o.y + o.dy * f}) scale(${1 - 0.5 * f})`);
+      o.c.setAttribute("fill", f > 0.05 ? "#b07d2b" : "#2e6b45");
+      o.c.style.opacity = (a * (1 - f)).toFixed(3);
+    });
+    E.pct.textContent = Math.round(99 * eout(seg(t, 15.4, 16.6))) + "%";
+    op(E.pct, seg(t, 15.3, 15.6)); op(E.pctL, seg(t, 16.0, 16.3));
+
+    // End card
+    op(E.endCard, seg(t, 17.4, 17.9));
   }
 
   const replay = $("replay");
