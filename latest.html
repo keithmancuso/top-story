@@ -2,331 +2,283 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Still Open</title>
+<title>Non-Nuclear</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=block">
 <style>
-/* Still Open. Dec 2-3 2026: Moscow tells foreign diplomats to leave Kyiv; hours later a Russian drone damages the
-   German embassy. Night embassy row: five missions hit in two weeks -> letter "LEAVE KYIV" -> 35 jet drones, German
-   embassy hit -> its lights come back on -> end card + sources. Fixed 432x768 stage; readable content inside
-   x 26-380 / y 108-600. */
-:root {
-  --night: #0c1322; --ink: #e9edf5; --muted: #8b97ad; --lit: #f4c56a; --fire: #ff8a3d; --red: #c4302b;
-  --cond: "Oswald", "Arial Narrow", Impact, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif; --serif: "Source Serif 4", Georgia, serif;
-  color-scheme: dark;
-}
-html, body { height: 100%; margin: 0; }
-body { background: #070b14; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
-#wrap { position: fixed; inset: 0; overflow: hidden; background: #070b14; }
-#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
-  background: radial-gradient(110% 60% at 50% 30%, #18233a 0%, #0c1322 62%, #080d18 100%); }
-.abs { position: absolute; }
-#sv { left: 0; top: 0; width: 432px; height: 768px; }
-svg text { font-family: var(--sans); }
-.k { font: 700 12px var(--sans); letter-spacing: .24em; fill: var(--muted); }
-.ttl { font: 700 66px var(--cond); fill: var(--ink); letter-spacing: .02em; }
-.code { font: 600 12px var(--mono); letter-spacing: .12em; fill: var(--muted); }
-.big { font: 700 44px var(--cond); fill: var(--ink); letter-spacing: .02em; }
-.mid { font: 600 22px var(--cond); fill: var(--ink); letter-spacing: .06em; }
-#endCard { left: 26px; top: 150px; width: 354px; text-align: center; opacity: 0; }
-#endCard .k2 { font: 700 12px/1 var(--sans); letter-spacing: .24em; color: var(--muted); }
-#endCard h1 { margin: 16px 0 0; font: 600 40px/1.08 var(--serif); color: var(--ink); }
-#endCard .who { margin-top: 12px; font: 600 13px/1.3 var(--mono); color: var(--lit); letter-spacing: .06em; }
-#endCard .src { margin-top: 34px; padding-top: 12px; border-top: 1px solid #26324a; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
-#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #6d7890; }
-#replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
-  border: 1.5px solid var(--ink); background: rgba(12,19,34,.85); color: var(--ink); font: 600 13px/1 var(--sans);
-  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#replay[hidden] { display: none; }
+/* Non-Nuclear. Dec 3 2026 evening: a powder charge self-detonated in a conventional-munitions shop at RFNC-VNIIEF, Sarov.
+   Fire put out, fissile-material sites untouched, 5 employees killed, radiation normal.
+   Blueprint look. Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root { --bg:#0b1624; --line:#5fb3d9; --dim:#2a4a63; --ink:#e8f1f7; --muted:#8aa6bb; --fire:#ff9a2e; --hot:#ffd36b; --ok:#5ed39a; --red:#e2574c;
+  --sans: "Inter","Helvetica Neue",Arial,system-ui,sans-serif; --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace; --serif: Georgia,"Times New Roman",serif; }
+html,body{height:100%;margin:0} body{background:#07101b;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+#wrap{position:fixed;inset:0;overflow:hidden;background:#07101b}
+#stage{position:absolute;left:50%;top:50%;width:432px;height:768px;transform:translate(-50%,-50%);overflow:hidden;
+  background:radial-gradient(110% 70% at 50% 45%,#10213a 0%,#0b1624 65%,#08111d 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(95,179,217,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(95,179,217,.07) 1px,transparent 1px);background-size:24px 24px}
+.abs{position:absolute} #sv{left:0;top:0;width:432px;height:768px}
+svg text{font-family:var(--sans)}
+.k{font:700 12px var(--sans);letter-spacing:.2em;fill:var(--muted)}
+.ttl{font:700 54px var(--serif);fill:var(--ink)}
+.lbl{font:700 12px var(--sans);letter-spacing:.16em;fill:var(--line)}
+.mono{font:600 14px var(--mono);letter-spacing:.06em;fill:var(--ink)}
+.big{font:700 58px var(--serif);fill:var(--ink)}
+#endCard{left:26px;top:150px;width:354px;text-align:center;opacity:0}
+#endCard .k2{font:700 12px/1 var(--sans);letter-spacing:.22em;color:var(--muted)}
+#endCard h1{margin:14px 0 0;font:700 50px/1.02 var(--serif);color:var(--ink)}
+#endCard .line{margin:30px auto 0;max-width:300px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;font:600 18px/1.35 var(--serif);color:var(--ink)}
+#endCard .line b{color:var(--fire);font-weight:600}
+#endCard .src{margin-top:30px;padding-top:12px;border-top:1px solid var(--dim);font:500 11.5px/1.55 var(--sans);color:var(--muted)}
+#endCard .by{margin-top:6px;font:500 11px/1.4 var(--sans);color:#6f8aa0}
+#replay{position:absolute;left:203px;top:548px;transform:translateX(-50%);padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);
+  background:rgba(11,22,36,.9);color:var(--ink);font:600 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#replay[hidden]{display:none}
 </style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
-  <svg id="sv" class="abs" viewBox="0 0 432 768">
-    <defs>
-      <clipPath id="safe"><rect x="26" y="108" width="354" height="492"/></clipPath>
-      <radialGradient id="flashG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
-      <radialGradient id="glowG"><stop offset="0" stop-color="#f4c56a" stop-opacity=".45"/><stop offset="1" stop-color="#f4c56a" stop-opacity="0"/></radialGradient>
-    </defs>
-    <!-- background decoration: stars + distant skyline (may run into margins) -->
-    <g id="stars" opacity=".7"></g>
-    <path d="M0 640 L0 610 L30 610 L30 596 L52 596 L52 612 L80 612 L80 590 L92 584 L104 590 L104 612 L140 612 L140 600 L170 600 L170 616 L196 616 L196 582 Q206 560 216 582 L216 616 L250 616 L250 598 L284 598 L284 612 L318 612 L318 592 L340 592 L340 610 L372 610 L372 600 L400 600 L400 614 L432 614 L432 640 Z" fill="#0f1a2c"/>
-    <rect x="0" y="640" width="432" height="128" fill="#0a111e"/>
+ <div id="grid"></div>
+ <svg id="sv" class="abs" viewBox="0 0 432 768">
+  <defs>
+   <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+   <symbol id="tre" viewBox="-20 -20 40 40"><g id="treG"></g></symbol>
+   <symbol id="shell" viewBox="-6 -16 12 32"><path d="M-5 14 L-5 -4 Q-5 -14 0 -16 Q5 -14 5 -4 L5 14 Z" fill="none" stroke="#8aa6bb" stroke-width="1.6"/><line x1="-5" y1="6" x2="5" y2="6" stroke="#8aa6bb" stroke-width="1.4"/></symbol>
+   <symbol id="person" viewBox="-14 -26 28 52"><circle cx="0" cy="-17" r="7.5"/><path d="M-12 24 L-12 4 Q-12 -6 0 -6 Q12 -6 12 4 L12 24 Z"/></symbol>
+  </defs>
 
-    <!-- embassy row -->
-    <g id="row"></g>
-    <g id="hud">
-      <text id="kick" class="k" x="203" y="128" text-anchor="middle"></text>
-    </g>
+  <!-- Scene 1: where -->
+  <g id="g1">
+   <text id="kick" class="k" x="203" y="150" text-anchor="middle">RUSSIA'S NUCLEAR WEAPONS LAB</text>
+   <text id="ttl" class="ttl" x="203" y="214" text-anchor="middle">Sarov</text>
+   <line id="route" x1="62" y1="330" x2="62" y2="330" stroke="#5fb3d9" stroke-width="2" stroke-dasharray="5 6"/>
+   <circle id="msk" cx="62" cy="330" r="7" fill="#e8f1f7"/>
+   <text id="mskL" class="lbl" x="62" y="364" text-anchor="middle" style="fill:#e8f1f7">MOSCOW</text>
+   <text id="dist" class="mono" x="172" y="318" text-anchor="middle" style="display:none"></text>
+   <circle id="sar" cx="300" cy="330" r="7" fill="#ff9a2e"/>
+   <circle id="fence" cx="300" cy="330" r="42" fill="none" stroke="#e2574c" stroke-width="2.4" stroke-dasharray="4 4"/>
+   <g id="lock" transform="translate(300 288)">
+    <rect x="-9" y="-6" width="18" height="14" rx="2" fill="#0b1624" stroke="#e2574c" stroke-width="2"/>
+    <path d="M-5 -6 V-11 Q0 -17 5 -11 V-6" fill="none" stroke="#e2574c" stroke-width="2"/>
+   </g>
+   <text id="closed" class="lbl" x="300" y="398" text-anchor="middle" style="fill:#e2574c">CLOSED CITY</text>
+   <g id="bomb" transform="translate(203 470)">
+    <path d="M34 -12 L60 -7 L60 7 L34 12 Z" fill="#1a3350" stroke="#e8f1f7" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="58" y="-17" width="12" height="34" rx="1.5" fill="#1a3350" stroke="#e8f1f7" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="42" ry="21" fill="#1a3350" stroke="#e8f1f7" stroke-width="2"/>
+    <line x1="-16" y1="-20" x2="-16" y2="20" stroke="#e8f1f7" stroke-width="1.2" opacity=".6"/>
+   </g>
+   <text id="bombL" class="mono" x="203" y="530" text-anchor="middle">1ST SOVIET A-BOMB · 1949</text>
+  </g>
 
-    <!-- Scene 1: title -->
-    <g id="g1">
-      <text id="t1k" class="k" x="203" y="500" text-anchor="middle">KYIV · EMBASSY ROW</text>
-      <text id="t1" class="ttl" x="203" y="566" text-anchor="middle">STILL OPEN</text>
-    </g>
+  <!-- Scene 2-4: site plan -->
+  <g id="g2">
+   <text id="ill" class="k" x="203" y="132" text-anchor="middle" style="font-size:11px">ILLUSTRATIVE</text>
+   <rect id="site" x="40" y="148" width="326" height="330" rx="6" fill="rgba(95,179,217,.04)" stroke="#5fb3d9" stroke-width="2" stroke-dasharray="7 5"/>
+   <g id="vaults"></g>
+   <text id="vL" class="lbl" x="203" y="300" text-anchor="middle">FISSILE SITES</text>
+   <g id="shop" transform="translate(203 392)">
+    <rect x="-92" y="-44" width="184" height="88" rx="4" fill="#12263d" stroke="#8aa6bb" stroke-width="2"/>
+    <g id="shells"></g>
+   </g>
+   <text id="sL" class="lbl" x="203" y="464" text-anchor="middle" style="fill:#8aa6bb">CONVENTIONAL MUNITIONS</text>
+   <g id="pcTag">
+    <line x1="248" y1="376" x2="300" y2="338" stroke="#ffd36b" stroke-width="1.5"/>
+    <text class="lbl" x="304" y="320" text-anchor="middle" style="fill:#ffd36b;font-size:11px">POWDER</text>
+    <text class="lbl" x="304" y="333" text-anchor="middle" style="fill:#ffd36b;font-size:11px">CHARGE</text>
+   </g>
+   <g id="ring"><rect x="96" y="334" width="214" height="116" rx="10" fill="none" stroke="#5ed39a" stroke-width="2.2" stroke-dasharray="6 5"/></g>
+   <circle id="flash" cx="245" cy="392" r="10" fill="url(#glow)"/>
+   <g id="flames"></g>
+   <g id="smoke"></g>
+   <text id="when" class="mono" x="203" y="530" text-anchor="middle">DEC 3 · EVENING</text>
+   <path id="moon" d="M0 -9 A9 9 0 1 0 9 4 A7 7 0 1 1 0 -9 Z" fill="#e8f1f7" transform="translate(110 525)"/>
+   <text id="untouched" class="lbl" x="203" y="532" text-anchor="middle" style="fill:#5ed39a;font-size:14px">FISSILE SITES UNTOUCHED</text>
+  </g>
 
-    <!-- Scene 2 counter -->
-    <g id="g2">
-      <text id="hitN" class="big" x="203" y="538" text-anchor="middle">0</text>
-      <text id="hitL" class="mid" x="203" y="570" text-anchor="middle">MISSIONS HIT</text>
-    </g>
+  <!-- Scene 5: five -->
+  <g id="g5">
+   <g id="people"></g>
+   <text id="five" class="big" x="203" y="448" text-anchor="middle">5 KILLED</text>
+  </g>
 
-    <!-- Scene 3: the letter -->
-    <g id="g3">
-      <g id="env">
-        <rect x="-118" y="-74" width="236" height="148" rx="4" fill="#ece4d2" stroke="#a89a7e" stroke-width="1.5"/>
-        <path id="flap" d="M-118 -74 L0 10 L118 -74" fill="#ddd2bb" stroke="#a89a7e" stroke-width="1.5"/>
-        <g id="paper">
-          <rect x="-100" y="-62" width="200" height="118" rx="2" fill="#f7f2e6"/>
-          <text x="0" y="-10" text-anchor="middle" style="font:700 33px var(--cond);fill:#1b1712;letter-spacing:.03em">LEAVE KYIV.</text>
-          <line x1="-70" y1="12" x2="70" y2="12" stroke="#cbbfa6" stroke-width="1.5"/>
-          <text x="0" y="38" text-anchor="middle" style="font:600 13px var(--mono);fill:#5d5446;letter-spacing:.14em">— MOSCOW</text>
-        </g>
-        <g id="seal" transform="translate(0 40)">
-          <circle r="17" fill="#b3261e"/><circle r="11" fill="none" stroke="#7e1712" stroke-width="2"/>
-        </g>
-      </g>
-    </g>
+  <!-- Scene 6: radiation -->
+  <g id="g6">
+   <text id="radK" class="k" x="203" y="190" text-anchor="middle" style="font-size:13px">RADIATION</text>
+   <g id="dial" transform="translate(203 360)"></g>
+   <line id="needle" x1="0" y1="0" x2="0" y2="-118" stroke="#e8f1f7" stroke-width="3" stroke-linecap="round"/>
+   <circle id="hub" cx="203" cy="360" r="8" fill="#e8f1f7"/>
+   <text id="normal" class="big" x="203" y="450" text-anchor="middle" style="fill:#5ed39a;font-size:52px">NORMAL</text>
+  </g>
+ </svg>
 
-    <!-- Scene 4: swarm -->
-    <g id="g4">
-      <g id="swarm" clip-path="url(#safe)"></g>
-      <text id="dN" class="big" x="203" y="520" text-anchor="middle">35</text>
-      <text id="dL" class="mid" x="203" y="550" text-anchor="middle">JET DRONES · DEC 2</text>
-      <text id="kL" class="mid" x="203" y="586" text-anchor="middle" style="fill:#ff9a63">10 KILLED IN KYIV</text>
-    </g>
-
-    <!-- Scene 5 -->
-    <g id="g5">
-      <text id="t5" class="ttl" x="203" y="560" text-anchor="middle" style="font-size:60px">STILL OPEN</text>
-    </g>
-  </svg>
-
-  <div id="endCard" class="abs">
-    <div class="k2">GERMAN EMBASSY · KYIV</div>
-    <h1>“Our work<br>continues.”</h1>
-    <div class="who">— BORIS RUGE, GERMAN AMBASSADOR</div>
-    <div class="src">Sources: Interfax-Ukraine, Hromadske, Euromaidan Press, Al Jazeera, Euronews, RG.ru · Dec 1–3, 2026</div>
-    <div class="by">Animated by Claude</div>
-  </div>
-  <button id="replay" hidden>&#8635; Replay</button>
+ <div id="endCard" class="abs">
+  <div class="k2">SAROV, RUSSIA · DEC 3</div>
+  <h1>Non-Nuclear</h1>
+  <div class="line">Nuclear city. <b>Gunpowder blast.</b></div>
+  <div class="src">Sources: RFNC-VNIIEF press service · Nizhny Novgorod Emergencies Ministry · Izvestia · AP · CBS News · BNO News</div>
+  <div class="by">Animated by Claude</div>
+ </div>
+ <button id="replay" hidden>&#8635; Replay</button>
 </div></div>
+
 <script>
 (() => {
-  const DUR = 19.5;
-  const NS = "http://www.w3.org/2000/svg";
-  const $ = id => document.getElementById(id);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
-  const eout = x => 1 - Math.pow(1 - x, 3);
-  const einout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  const lerp = (a, b, x) => a + (b - a) * x;
-  const op = (el, v) => { el.style.opacity = v.toFixed(3); el.style.display = v <= 0.001 ? "none" : ""; };
-  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+ const DUR = 19.5, NS = "http://www.w3.org/2000/svg";
+ const $ = id => document.getElementById(id);
+ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+ const seg = (t,a,b) => clamp((t-a)/(b-a), 0, 1);
+ const eout = x => 1 - Math.pow(1-x, 3);
+ const einout = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2;
+ const op = (el, v) => { el.style.opacity = v.toFixed(3); el.style.display = v <= 0.001 ? "none" : ""; };
+ const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+ const hash = n => { const s = Math.sin(n*127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+ const E = {}; document.querySelectorAll("[id]").forEach(el => E[el.id] = el);
 
-  const E = {};
-  ["row","kick","g1","t1k","t1","g2","hitN","hitL","g3","env","flap","paper","seal","g4","swarm","dN","dL","kL","g5","t5","endCard","stars"].forEach(id => E[id] = $(id));
+ // trefoil
+ const tg = $("treG");
+ mk("circle", { cx:0, cy:0, r:3.4, fill:"currentColor" }, tg);
+ [30, 150, 270].forEach(c => {
+  const a1 = (c-30)*Math.PI/180, a2 = (c+30)*Math.PI/180, r1 = 5.5, r2 = 17;
+  const p = (r,a) => `${(r*Math.cos(a)).toFixed(2)} ${(-r*Math.sin(a)).toFixed(2)}`;
+  mk("path", { d:`M${p(r1,a1)} L${p(r2,a1)} A${r2} ${r2} 0 0 0 ${p(r2,a2)} L${p(r1,a2)} A${r1} ${r1} 0 0 1 ${p(r1,a1)} Z`, fill:"currentColor" }, tg);
+ });
 
-  // stars (decoration)
-  for (let i = 0; i < 60; i++) mk("circle", { cx: hash(i) * 432, cy: hash(i + 7) * 560, r: .5 + hash(i + 3) * 1.1, fill: "#cfd8ea", opacity: .25 + hash(i + 11) * .6 }, E.stars);
+ // vaults (3 buildings)
+ const V = [];
+ [92, 203, 314].forEach((x, i) => {
+  const g = mk("g", {}, E.vaults);
+  mk("rect", { x:x-44, y:176, width:88, height:96, rx:4, fill:"#0f2236", stroke:"#5fb3d9", "stroke-width":2 }, g);
+  const u = mk("use", { href:"#tre", x:x-20, y:188, width:40, height:40 }, g); u.style.color = "#5fb3d9";
+  const chk = mk("path", { d:`M${x-12} 252 l8 8 l16 -18`, fill:"none", stroke:"#5ed39a", "stroke-width":3.2, "stroke-linecap":"round", "stroke-linejoin":"round" }, g);
+  V.push({ g, rect:g.firstChild, u, chk, x });
+ });
+ // shells in shop
+ const SH = [];
+ for (let i = 0; i < 6; i++) {
+  const x = -70 + i*28;
+  const u = mk("use", { href:"#shell", x:x-6, y:-16, width:12, height:32 }, E.shells);
+  SH.push(u);
+ }
+ // flames
+ const FL = [];
+ for (let i = 0; i < 7; i++) {
+  const x = 130 + i*24, h = 50 + hash(i)*40;
+  const p = mk("path", { fill: i%2 ? "#ff9a2e" : "#ffd36b", opacity: .9 }, E.flames);
+  FL.push({ p, x, h, ph: hash(i+9)*6 });
+ }
+ const SM = [];
+ for (let i = 0; i < 9; i++) SM.push({ c: mk("circle", { cx:0, cy:0, r:10, fill:"#5a6b7a" }, E.smoke), x: 120 + i*21, d: hash(i+31) });
+ // people
+ const PP = [];
+ for (let i = 0; i < 5; i++) {
+  const u = mk("use", { href:"#person", x: 203 + (i-2)*62 - 22, y: 250, width:44, height:82 }, E.people);
+  PP.push(u);
+ }
+ // dial
+ const dial = E.dial, R = 130;
+ const arc = (a1, a2, col) => { // angles in deg, -90 = left, 90 = right (measured from up)
+  const p = a => `${(R*Math.sin(a*Math.PI/180)).toFixed(2)} ${(-R*Math.cos(a*Math.PI/180)).toFixed(2)}`;
+  mk("path", { d:`M${p(a1)} A${R} ${R} 0 0 1 ${p(a2)}`, fill:"none", stroke:col, "stroke-width":18 }, dial);
+ };
+ arc(-80, -28, "#5ed39a"); arc(-26, 26, "#d9a63a"); arc(28, 80, "#e2574c");
+ for (let a = -80; a <= 80; a += 10) {
+  const s = Math.sin(a*Math.PI/180), c = -Math.cos(a*Math.PI/180);
+  mk("line", { x1:(R-20)*s, y1:(R-20)*c, x2:(R-28)*s, y2:(R-28)*c, stroke:"#8aa6bb", "stroke-width":1.5 }, dial);
+ }
 
-  // ---- flags (30 x 20, origin top-left) ----
-  function flag(code, g) {
-    const r = (x, y, w, h, f) => mk("rect", { x, y, width: w, height: h, fill: f }, g);
-    if (code === "AT") { r(0, 0, 30, 20, "#c8102e"); r(0, 6.67, 30, 6.67, "#fff"); }
-    if (code === "NL") { r(0, 0, 30, 6.67, "#ae1c28"); r(0, 6.67, 30, 6.67, "#fff"); r(0, 13.33, 30, 6.67, "#21468b"); }
-    if (code === "DE") { r(0, 0, 30, 6.67, "#111"); r(0, 6.67, 30, 6.67, "#dd0000"); r(0, 13.33, 30, 6.67, "#ffce00"); }
-    if (code === "BR") { r(0, 0, 30, 20, "#009c3b"); mk("polygon", { points: "15,2.5 27,10 15,17.5 3,10", fill: "#ffdf00" }, g); mk("circle", { cx: 15, cy: 10, r: 4.6, fill: "#002776" }, g); }
-    if (code === "ZA") {
-      r(0, 0, 30, 10, "#e03c31"); r(0, 10, 30, 10, "#001489");
-      mk("polygon", { points: "0,0 4,0 15,7.5 30,7.5 30,12.5 15,12.5 4,20 0,20", fill: "#fff" }, g);
-      mk("polygon", { points: "0,1.5 2.2,0 14,8.3 30,8.3 30,11.7 14,11.7 2.2,20 0,18.5", fill: "#007749" }, g);
-      mk("polygon", { points: "0,3.2 10.5,10 0,16.8", fill: "#ffb81c" }, g);
-      mk("polygon", { points: "0,5 7.6,10 0,15", fill: "#000" }, g);
-    }
-    if (code === "UK") {
-      r(0, 0, 30, 20, "#012169");
-      mk("path", { d: "M0 0 L30 20 M30 0 L0 20", stroke: "#fff", "stroke-width": 4 }, g);
-      mk("path", { d: "M0 0 L30 20 M30 0 L0 20", stroke: "#c8102e", "stroke-width": 1.4 }, g);
-      r(12, 0, 6, 20, "#fff"); r(0, 7, 30, 6, "#fff"); r(13.2, 0, 3.6, 20, "#c8102e"); r(0, 8.2, 30, 3.6, "#c8102e");
-    }
-  }
+ function flamePath(x, h, w) { return `M${x-w} 436 Q${x-w*0.9} ${436-h*0.5} ${x} ${436-h} Q${x+w*0.9} ${436-h*0.5} ${x+w} 436 Z`; }
 
-  // ---- buildings: 3 x 2. Row 1 AT BR NL, row 2 ZA DE UK (UK = residence, a house) ----
-  const SITES = [
-    { code: "AT", cx: 86,  base: 280, hitAt: 3.2 },
-    { code: "BR", cx: 203, base: 280, hitAt: 4.0 },
-    { code: "NL", cx: 320, base: 280, hitAt: 4.8 },
-    { code: "ZA", cx: 86,  base: 438, hitAt: 5.6 },
-    { code: "DE", cx: 203, base: 438, hitAt: 12.1 },
-    { code: "UK", cx: 320, base: 438, hitAt: 6.4, house: true },
-  ];
-  SITES.forEach((s, i) => {
-    const g = mk("g", {}, E.row); s.g = g;
-    const W = 84, H = 66, x0 = s.cx - W / 2, y0 = s.base - H;
-    s.glow = mk("ellipse", { cx: s.cx, cy: s.base - 30, rx: 70, ry: 54, fill: "url(#glowG)", opacity: 0 }, g);
-    if (s.house) {
-      mk("polygon", { points: `${x0 - 4},${y0 + 4} ${s.cx},${y0 - 24} ${x0 + W + 4},${y0 + 4}`, fill: "#1a2437", stroke: "#3b4b68", "stroke-width": 1.5 }, g);
-      mk("rect", { x: x0, y: y0 + 4, width: W, height: H - 4, fill: "#18223a", stroke: "#3b4b68", "stroke-width": 1.5 }, g);
-    } else {
-      mk("rect", { x: x0 - 4, y: y0 - 8, width: W + 8, height: 8, fill: "#222e47", stroke: "#3b4b68", "stroke-width": 1.5 }, g);
-      mk("rect", { x: x0, y: y0, width: W, height: H, fill: "#18223a", stroke: "#3b4b68", "stroke-width": 1.5 }, g);
-    }
-    // flag pole + flag
-    const poleTop = (s.house ? y0 - 24 : y0 - 8) - 36, px = s.house ? x0 + 12 : s.cx;
-    mk("line", { x1: px, y1: poleTop, x2: px, y2: s.house ? y0 + 4 : y0 - 8, stroke: "#8a96ad", "stroke-width": 1.6 }, g);
-    s.flagG = mk("g", { transform: `translate(${px + 0.8} ${poleTop})` }, g);
-    flag(s.code, s.flagG);
-    // windows 4 x 2
-    s.win = [];
-    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
-      if (r === 1 && (c === 1 || c === 2)) continue; // door gap
-      s.win.push(mk("rect", { x: x0 + 9 + c * 18.5, y: y0 + (s.house ? 14 : 10) + r * 24, width: 10, height: 13, rx: 1, fill: "#f4c56a" }, g));
-    }
-    s.door = mk("rect", { x: s.cx - 9, y: s.base - 22, width: 18, height: 22, fill: "#0b111d", stroke: "#3b4b68", "stroke-width": 1.2 }, g);
-    s.label = mk("text", { x: s.cx, y: s.base + 18, "text-anchor": "middle", class: "code" }, g); s.label.textContent = s.code;
-    // crack + smoke + flash
-    const k = s.cx, b = y0;
-    s.crack = mk("polyline", { points: `${k + 22},${b + 2} ${k + 12},${b + 16} ${k + 20},${b + 26} ${k + 6},${b + 40} ${k + 12},${b + 52}`, fill: "none", stroke: "#ff8a3d", "stroke-width": 2, "stroke-linejoin": "round", opacity: 0 }, g);
-    s.smoke = [0, 1, 2].map(j => mk("circle", { cx: k + 18, cy: b, r: 8, fill: "#4a5468", opacity: 0 }, g));
-    s.flash = mk("circle", { cx: k + 18, cy: b + 12, r: 1, fill: "url(#flashG)", opacity: 0 }, g);
-    s.y0 = y0;
+ function render(t) {
+  // Scene 1: 0 - 3.6
+  op(E.g1, 1 - seg(t, 3.3, 3.6));
+  op(E.kick, seg(t, 0.1, 0.5)); op(E.ttl, seg(t, 0.2, 0.7));
+  E.ttl.setAttribute("transform", `translate(0 ${(1-eout(seg(t,0.2,0.7)))*12})`);
+  op(E.msk, seg(t, 0.5, 0.8)); op(E.mskL, seg(t, 0.5, 0.8));
+  const rt = einout(seg(t, 0.8, 1.6)); E.route.setAttribute("x2", 62 + (293-62)*rt);
+  op(E.sar, seg(t, 1.5, 1.7));
+  const fr = eout(seg(t, 1.7, 2.3)); E.fence.setAttribute("r", (80 - 38*fr).toFixed(2)); op(E.fence, fr);
+  op(E.lock, seg(t, 2.1, 2.4)); op(E.closed, seg(t, 2.2, 2.5));
+  op(E.bomb, seg(t, 2.4, 2.8)); E.bomb.setAttribute("transform", `translate(${193 - (1-eout(seg(t,2.4,2.9)))*30} 470)`);
+  op(E.bombL, seg(t, 2.6, 2.9));
+
+  // Site plan: 3.6 - 12.6
+  op(E.g2, seg(t, 3.6, 3.9) * (1 - seg(t, 12.3, 12.6)));
+  op(E.ill, seg(t, 3.7, 4.0) * 0.8);
+  const sd = eout(seg(t, 3.6, 4.2)); E.site.setAttribute("transform", `translate(203 313) scale(${0.85+0.15*sd}) translate(-203 -313)`);
+  V.forEach((v, i) => { op(v.g, seg(t, 4.0 + i*0.15, 4.4 + i*0.15)); });
+  op(E.vL, seg(t, 4.5, 4.9));
+  op(E.shop, seg(t, 4.8, 5.2)); op(E.sL, seg(t, 5.0, 5.4));
+  SH.forEach((s, i) => s.style.opacity = seg(t, 5.0 + i*0.08, 5.3 + i*0.08).toFixed(3));
+  // when + moon 5.8 - 8.6
+  const wv = seg(t, 5.8, 6.2) * (1 - seg(t, 8.4, 8.7)); op(E.when, wv); op(E.moon, wv);
+  E.when.setAttribute("x", 214);
+  // powder charge tag 6.4 - 7.6, charge shell (index 5? x=+70 -> 273) ; use shell 3 at x=+14 -> 217
+  op(E.pcTag, seg(t, 6.4, 6.7) * (1 - seg(t, 7.6, 7.8)));
+  const pulse = seg(t, 6.4, 7.6);
+  SH[4].style.color = ""; SH[4].firstChild && 0;
+  // blast at 7.6
+  const bl = seg(t, 7.6, 8.0), bf = 1 - seg(t, 8.0, 8.8);
+  const fl = t < 7.6 ? (pulse > 0 ? 0.25 + 0.25*Math.sin(t*18) : 0) : bl*bf;
+  op(E.flash, fl); E.flash.setAttribute("r", (t < 7.6 ? 10 : 10 + 120*eout(bl)).toFixed(1));
+  // shake
+  const sh = t > 7.6 && t < 8.4 ? (1 - seg(t, 7.6, 8.4)) * 5 : 0;
+  E.g2.setAttribute("transform", `translate(${(Math.sin(t*90)*sh).toFixed(2)} ${(Math.cos(t*77)*sh).toFixed(2)})`);
+  SH.forEach(s => { if (t > 7.6) s.style.opacity = (1 - seg(t, 7.6, 7.9)).toFixed(3); });
+  E.shop.firstElementChild.setAttribute("fill", t > 7.6 ? "#2a1a10" : "#12263d");
+  // flames 7.7 - 10.6
+  const fUp = eout(seg(t, 7.7, 8.5)), fDn = seg(t, 9.8, 10.6);
+  FL.forEach((f, i) => {
+   const flick = 0.8 + 0.2*Math.sin(t*11 + f.ph) + 0.08*Math.sin(t*23 + f.ph*2);
+   const h = f.h * fUp * (1 - fDn) * flick;
+   f.p.setAttribute("d", flamePath(f.x, Math.max(h, 0.1), 13));
+   f.p.style.display = h < 0.5 ? "none" : "";
   });
+  // smoke after fire out 9.8 - 12.0
+  SM.forEach((s, i) => {
+   const a = seg(t, 9.8 + s.d*0.4, 11.8 + s.d*0.4);
+   s.c.setAttribute("cx", s.x + Math.sin(t*1.3 + i)*4); s.c.setAttribute("cy", 400 - a*60);
+   s.c.setAttribute("r", 8 + a*10); s.c.style.opacity = (Math.sin(a*Math.PI)*0.35).toFixed(3);
+  });
+  // containment + checks 10.0 - 12.6
+  op(E.ring, seg(t, 10.0, 10.4));
+  V.forEach((v, i) => { op(v.chk, seg(t, 10.6 + i*0.2, 10.9 + i*0.2)); v.u.style.color = t > 10.6 + i*0.2 ? "#5ed39a" : "#5fb3d9";
+   v.rect.setAttribute("stroke", t > 10.6 + i*0.2 ? "#5ed39a" : "#5fb3d9"); });
+  op(E.untouched, seg(t, 11.0, 11.4));
 
-  // ---- swarm: 35 delta drones crossing NE -> SW ----
-  const DR = [];
-  for (let i = 0; i < 35; i++) {
-    const g = mk("g", {}, E.swarm);
-    mk("path", { d: "M0 -6 L5 5 L0 3 L-5 5 Z", fill: "#c9d2e3" }, g);
-    const col = i % 7, row = Math.floor(i / 7);
-    DR.push({ g, ox: col * 30 + (row % 2) * 14 + (hash(i) - .5) * 8, oy: row * 26 + (hash(i + 40) - .5) * 8, d: hash(i + 90) * .35 });
-  }
-  const DE = SITES[4];
-  const dive = mk("g", {}, E.swarm); mk("path", { d: "M0 -7 L6 6 L0 3.5 L-6 6 Z", fill: "#ff9a63" }, dive);
+  // Scene 5: 12.6 - 15.4
+  op(E.g5, seg(t, 12.6, 12.9) * (1 - seg(t, 15.1, 15.4)));
+  PP.forEach((p, i) => {
+   const a = seg(t, 12.6 + i*0.1, 12.9 + i*0.1), d = seg(t, 13.3 + i*0.25, 13.7 + i*0.25);
+   p.style.opacity = a.toFixed(3);
+   const c = Math.round(232 - (232-74)*d), g = Math.round(241 - (241-96)*d), b = Math.round(247 - (247-115)*d);
+   p.setAttribute("fill", `rgb(${c},${g},${b})`);
+  });
+  op(E.five, seg(t, 14.4, 14.8));
 
-  // per-site incoming drone (scene 2 hits)
-  SITES.forEach(s => { if (s.code === "DE") return; s.inc = mk("g", {}, E.row); s.inc.setAttribute("clip-path", "url(#safe)"); mk("path", { d: "M0 -6 L5 5 L0 3 L-5 5 Z", fill: "#ff9a63" }, s.inc); });
+  // Scene 6: 15.4 - 17.6
+  op(E.g6, seg(t, 15.4, 15.7) * (1 - seg(t, 17.3, 17.6)));
+  op(E.radK, seg(t, 15.5, 15.8));
+  const sw = seg(t, 15.6, 16.8);
+  const ang = -54 + 20*Math.sin(sw*Math.PI*2.5) * (1 - sw) + 1.5*Math.sin(t*9);
+  E.needle.setAttribute("transform", `translate(203 360) rotate(${ang.toFixed(2)})`);
+  op(E.normal, seg(t, 16.7, 17.0));
 
-  function hitFx(s, t) {
-    const h = s.hitAt, p = seg(t, h, h + 0.55);
-    op(s.flash, p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0);
-    s.flash.setAttribute("r", (6 + 30 * eout(p)).toFixed(1));
-    op(s.crack, seg(t, h + 0.05, h + 0.3));
-    s.smoke.forEach((c, j) => {
-      const q = ((t - h - 0.2 - j * 0.45) % 1.4 + 1.4) % 1.4 / 1.4;
-      const on = t > h + 0.2 + j * 0.45;
-      c.setAttribute("cy", (s.y0 - 4 - q * 34).toFixed(1));
-      c.setAttribute("cx", (s.cx + 18 + q * 10).toFixed(1));
-      c.setAttribute("r", (6 + q * 9).toFixed(1));
-      op(c, on ? (1 - q) * 0.55 : 0);
-    });
-    // windows near the hit go dark after impact
-    s.win.forEach((w, j) => { const dark = (j === 2 || j === 3) && t > h + 0.1; w.setAttribute("fill", dark ? "#0b111d" : "#f4c56a"); });
-  }
+  op(E.endCard, seg(t, 17.6, 18.1));
+ }
 
-  const CODES_HIT = ["AT", "BR", "NL", "ZA", "UK"];
-
-  function render(t) {
-    // ---- Scene 1 (0-2.7): title, row fades in ----
-    op(E.g1, seg(t, 0.2, 0.9) * (1 - seg(t, 2.4, 2.8)));
-    E.t1.setAttribute("transform", `translate(0 ${((1 - eout(seg(t, 0.3, 1.0))) * 16).toFixed(1)})`);
-    op(E.row, seg(t, 0, 0.8));
-
-    // windows lights
-    SITES.forEach(s => s.win.forEach(w => w.setAttribute("fill", "#f4c56a")));
-
-    // ---- kicker ----
-    let kick = "", kop = 0;
-    if (t >= 2.7 && t < 7.3) { kick = "LAST 2 WEEKS"; kop = seg(t, 2.7, 3.0) * (1 - seg(t, 7.0, 7.3)); }
-    else if (t >= 7.4 && t < 10.6) { kick = "DEC 2"; kop = seg(t, 7.4, 7.7) * (1 - seg(t, 10.3, 10.6)); }
-    else if (t >= 10.6 && t < 14.0) { kick = "HOURS LATER"; kop = seg(t, 10.6, 10.9) * (1 - seg(t, 13.7, 14.0)); }
-    E.kick.textContent = kick; op(E.kick, kop);
-
-    // ---- Scene 2 (2.7-7.3): five missions hit ----
-    let n = 0;
-    SITES.forEach(s => {
-      if (s.code === "DE") return;
-      const h = s.hitAt, a = seg(t, h - 0.6, h);
-      const sx = 370, sy = 118, tx = s.cx + 18, ty = s.y0 + 12;
-      const x = lerp(sx, tx, einout(a)), y = lerp(sy, ty, einout(a));
-      s.inc.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(ty - sy, tx - sx) * 180 / Math.PI - 90 + 180).toFixed(1)})`);
-      op(s.inc, t > h - 0.6 && t < h ? 1 : 0);
-      hitFx(s, t);
-      if (t >= h) n++;
-    });
-    hitFx(DE, t);
-    op(E.g2, seg(t, 2.8, 3.1) * (1 - seg(t, 7.0, 7.3)));
-    E.hitN.textContent = String(n);
-    E.hitL.textContent = n === 1 ? "MISSION HIT" : "MISSIONS HIT";
-
-    // row dims for the letter
-    const dimL = seg(t, 7.3, 7.8) * (1 - seg(t, 10.2, 10.7));
-
-    // ---- Scene 3 (7.4-10.6): letter ----
-    op(E.g3, seg(t, 7.4, 7.8) * (1 - seg(t, 10.2, 10.6)));
-    const up = eout(seg(t, 7.4, 8.2));
-    const open = einout(seg(t, 8.3, 8.8));
-    const pull = eout(seg(t, 8.7, 9.5));
-    E.env.setAttribute("transform", `translate(203 ${(lerp(520, 470, up) + pull * 30).toFixed(1)})`);
-    E.flap.setAttribute("transform", `translate(0 -74) scale(1 ${(1 - 2 * open).toFixed(3)}) translate(0 74)`);
-    E.paper.setAttribute("transform", `translate(0 ${(-pull * 92).toFixed(1)})`);
-    op(E.seal, 1 - seg(t, 8.2, 8.4));
-
-    // ---- Scene 4 (10.6-14.1): 35 jet drones, DE hit ----
-    op(E.g4, seg(t, 10.6, 10.9) * (1 - seg(t, 13.9, 14.2)));
-    const sw = seg(t, 10.7, 12.6);
-    DR.forEach((d, i) => {
-      const p = clamp((sw - d.d * .3) / .7, 0, 1);
-      const x = lerp(380, -230, p) + d.ox, y = lerp(140, 300, p) + d.oy * .9;
-      d.g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-110)`);
-      op(d.g, p > 0 && p < 1 ? 1 : 0);
-    });
-    const dvA = seg(t, 11.3, 12.1);
-    const dvx = lerp(370, DE.cx + 18, einout(dvA)), dvy = lerp(150, DE.y0 + 12, einout(dvA));
-    dive.setAttribute("transform", `translate(${dvx.toFixed(1)} ${dvy.toFixed(1)}) rotate(${(Math.atan2(DE.y0 + 12 - 150, DE.cx + 18 - 370) * 180 / Math.PI + 90).toFixed(1)})`);
-    op(dive, t > 11.3 && t < 12.1 ? 1 : 0);
-    const cnt = Math.round(35 * eout(seg(t, 10.8, 11.9)));
-    E.dN.textContent = String(cnt);
-    op(E.dN, seg(t, 10.8, 11.0)); op(E.dL, seg(t, 11.0, 11.3)); op(E.kL, seg(t, 12.5, 12.9));
-    E.dL.textContent = "JET DRONES";
-
-    // ---- Scene 5 (14.1-17.0): German embassy lights back on, others recede ----
-    const z = einout(seg(t, 14.1, 15.0)) * (1 - einout(seg(t, 16.7, 17.2)));
-    SITES.forEach(s => {
-      if (s.code === "DE") return;
-      op(s.g, 1 - dimL * .8 - z * .8);
-    });
-    op(DE.g, 1 - dimL * .8);
-    { const cy = DE.base - 40, sc = 1 + .9 * z; DE.g.setAttribute("transform", `translate(203 ${(cy - 40 * z).toFixed(1)}) scale(${sc.toFixed(3)}) translate(-203 ${-cy})`); }
-    // relight DE windows one by one from 15.0
-    if (t >= 12.2) DE.win.forEach((w, j) => { const back = t > 15.0 + j * 0.18; w.setAttribute("fill", back ? "#f4c56a" : "#0b111d"); });
-    op(DE.glow, seg(t, 15.0, 16.2) * (1 - seg(t, 16.7, 17.2)));
-    op(E.g5, seg(t, 15.4, 15.9) * (1 - seg(t, 16.8, 17.2)));
-    E.row.style.display = t > 17.25 ? "none" : "";
-    op(E.row, Math.min(seg(t, 0, 0.8), 1 - seg(t, 16.8, 17.2)));
-
-    // ---- End card (17.2-19.5) ----
-    E.endCard.style.opacity = seg(t, 17.3, 17.8).toFixed(3);
-  }
-
-  let t0 = null, raf = 0, playing = false;
-  const replay = $("replay");
-  function tick(now) { if (t0 === null) t0 = now; const t = Math.min((now - t0) / 1000, DUR); render(t);
-    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
-  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
-  replay.addEventListener("click", play);
-  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
-
-  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
-  addEventListener("resize", fit); fit();
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
-  render(0);
+ const replay = $("replay");
+ let raf = 0, t0 = null, playing = false;
+ const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function tick(now) { if (t0 === null) t0 = now; const t = (now - t0)/1000; render(Math.min(t, DUR));
+  if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+ function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+ replay.addEventListener("click", play);
+ window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+ function fit() { const s = Math.min(innerWidth/432, innerHeight/768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+ addEventListener("resize", fit); fit();
+ render(0);
+ const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+ if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();
 </script>
 </body>
