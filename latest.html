@@ -2,283 +2,329 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Non-Nuclear</title>
+<title>Nobody Aboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700;800&display=block">
 <style>
-/* Non-Nuclear. Dec 3 2026 evening: a powder charge self-detonated in a conventional-munitions shop at RFNC-VNIIEF, Sarov.
-   Fire put out, fissile-material sites untouched, 5 employees killed, radiation normal.
-   Blueprint look. Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
-:root { --bg:#0b1624; --line:#5fb3d9; --dim:#2a4a63; --ink:#e8f1f7; --muted:#8aa6bb; --fire:#ff9a2e; --hot:#ffd36b; --ok:#5ed39a; --red:#e2574c;
-  --sans: "Inter","Helvetica Neue",Arial,system-ui,sans-serif; --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace; --serif: Georgia,"Times New Roman",serif; }
-html,body{height:100%;margin:0} body{background:#07101b;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
-#wrap{position:fixed;inset:0;overflow:hidden;background:#07101b}
-#stage{position:absolute;left:50%;top:50%;width:432px;height:768px;transform:translate(-50%,-50%);overflow:hidden;
-  background:radial-gradient(110% 70% at 50% 45%,#10213a 0%,#0b1624 65%,#08111d 100%)}
-#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(95,179,217,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(95,179,217,.07) 1px,transparent 1px);background-size:24px 24px}
-.abs{position:absolute} #sv{left:0;top:0;width:432px;height:768px}
-svg text{font-family:var(--sans)}
-.k{font:700 12px var(--sans);letter-spacing:.2em;fill:var(--muted)}
-.ttl{font:700 54px var(--serif);fill:var(--ink)}
-.lbl{font:700 12px var(--sans);letter-spacing:.16em;fill:var(--line)}
-.mono{font:600 14px var(--mono);letter-spacing:.06em;fill:var(--ink)}
-.big{font:700 58px var(--serif);fill:var(--ink)}
-#endCard{left:26px;top:150px;width:354px;text-align:center;opacity:0}
-#endCard .k2{font:700 12px/1 var(--sans);letter-spacing:.22em;color:var(--muted)}
-#endCard h1{margin:14px 0 0;font:700 50px/1.02 var(--serif);color:var(--ink)}
-#endCard .line{margin:30px auto 0;max-width:300px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;font:600 18px/1.35 var(--serif);color:var(--ink)}
-#endCard .line b{color:var(--fire);font-weight:600}
-#endCard .src{margin-top:30px;padding-top:12px;border-top:1px solid var(--dim);font:500 11.5px/1.55 var(--sans);color:var(--muted)}
-#endCard .by{margin-top:6px;font:500 11px/1.4 var(--sans);color:#6f8aa0}
-#replay{position:absolute;left:203px;top:548px;transform:translateX(-50%);padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);
-  background:rgba(11,22,36,.9);color:var(--ink);font:600 13px/1 var(--sans);letter-spacing:.08em;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#replay[hidden]{display:none}
+/* Nobody Aboard. A US F-16 went down near the Strait of Hormuz on Dec 4 2026; the pilot ejected near Oman's coast and
+   was picked up by an uncrewed Saronic Corsair drone boat after under an hour in the water.
+   Cause disputed: US officials suspect an Iranian missile, Iran's military says US friendly fire, Trump says hit or mechanical.
+   CENTCOM: under investigation, pilot in good condition.
+   Beats: title -> night map, jet in, flash, chute near Musandam -> side view: pilot in waves, clock < 1 hr, empty drone boat
+   arrives, picks up the pilot, carries him off -> "What hit it?" three claims + stamp -> end card + sources.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root {
+  --night: #08111c; --sea: #0e2233; --land: #18293a; --coast: #3d5a72; --ink: #e9eff4; --muted: #8ea4b6;
+  --orange: #ff7a2f; --teal: #4fd8c8; --red: #ff5a4e;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: #050b13; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #050b13; }
+#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 45%, #0f1d2c 0%, #08111c 70%); }
+.abs { position: absolute; }
+#sv { left: 0; top: 0; width: 432px; height: 768px; }
+svg text { font-family: var(--sans); }
+.k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.ttl { font: 800 60px var(--sans); fill: var(--ink); letter-spacing: -.02em; }
+.date { font: 600 16px var(--mono); fill: var(--muted); letter-spacing: .1em; }
+.lbl { font: 700 13px var(--sans); letter-spacing: .16em; fill: var(--muted); }
+.big { font: 800 30px var(--sans); fill: var(--ink); letter-spacing: -.01em; }
+.claim { font: 800 21px var(--sans); fill: var(--ink); }
+.who { font: 600 12px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+.mono { font: 600 14px var(--mono); letter-spacing: .06em; fill: var(--ink); }
+#endCard { left: 26px; top: 170px; width: 354px; text-align: center; opacity: 0; }
+#endCard .k2 { font: 700 12px/1 var(--sans); letter-spacing: .22em; color: var(--muted); }
+#endCard h1 { margin: 14px 0 0; font: 800 50px/1.0 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+#endCard .line { margin: 28px auto 0; max-width: 290px; padding: 12px 14px; border: 1.5px solid var(--teal); border-radius: 6px;
+  font: 700 18px/1.3 var(--sans); color: var(--ink); }
+#endCard .sub { margin-top: 14px; font: 600 13px/1.4 var(--mono); color: var(--teal); letter-spacing: .04em; }
+#endCard .src { margin-top: 26px; padding-top: 12px; border-top: 1px solid #22384c; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #6f8698; }
+#replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: rgba(8,17,28,.85); color: var(--ink); font: 600 13px/1 var(--sans);
+  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#replay[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
- <div id="grid"></div>
- <svg id="sv" class="abs" viewBox="0 0 432 768">
-  <defs>
-   <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
-   <symbol id="tre" viewBox="-20 -20 40 40"><g id="treG"></g></symbol>
-   <symbol id="shell" viewBox="-6 -16 12 32"><path d="M-5 14 L-5 -4 Q-5 -14 0 -16 Q5 -14 5 -4 L5 14 Z" fill="none" stroke="#8aa6bb" stroke-width="1.6"/><line x1="-5" y1="6" x2="5" y2="6" stroke="#8aa6bb" stroke-width="1.4"/></symbol>
-   <symbol id="person" viewBox="-14 -26 28 52"><circle cx="0" cy="-17" r="7.5"/><path d="M-12 24 L-12 4 Q-12 -6 0 -6 Q12 -6 12 4 L12 24 Z"/></symbol>
-  </defs>
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <defs>
+      <radialGradient id="flashG"><stop offset="0" stop-color="#fff3d6"/><stop offset=".35" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13314a"/><stop offset="1" stop-color="#0a1a28"/></linearGradient>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1522"/><stop offset="1" stop-color="#1a3247"/></linearGradient>
+      <g id="jetShape">
+        <path d="M0 -15 L3 -6 L3 -1 L14 6 L14 9 L3 5 L2.5 11 L7 15 L7 17 L0 15.5 L-7 17 L-7 15 L-2.5 11 L-3 5 L-14 9 L-14 6 L-3 -1 L-3 -6 Z" fill="#dfe8ef"/>
+      </g>
+    </defs>
 
-  <!-- Scene 1: where -->
-  <g id="g1">
-   <text id="kick" class="k" x="203" y="150" text-anchor="middle">RUSSIA'S NUCLEAR WEAPONS LAB</text>
-   <text id="ttl" class="ttl" x="203" y="214" text-anchor="middle">Sarov</text>
-   <line id="route" x1="62" y1="330" x2="62" y2="330" stroke="#5fb3d9" stroke-width="2" stroke-dasharray="5 6"/>
-   <circle id="msk" cx="62" cy="330" r="7" fill="#e8f1f7"/>
-   <text id="mskL" class="lbl" x="62" y="364" text-anchor="middle" style="fill:#e8f1f7">MOSCOW</text>
-   <text id="dist" class="mono" x="172" y="318" text-anchor="middle" style="display:none"></text>
-   <circle id="sar" cx="300" cy="330" r="7" fill="#ff9a2e"/>
-   <circle id="fence" cx="300" cy="330" r="42" fill="none" stroke="#e2574c" stroke-width="2.4" stroke-dasharray="4 4"/>
-   <g id="lock" transform="translate(300 288)">
-    <rect x="-9" y="-6" width="18" height="14" rx="2" fill="#0b1624" stroke="#e2574c" stroke-width="2"/>
-    <path d="M-5 -6 V-11 Q0 -17 5 -11 V-6" fill="none" stroke="#e2574c" stroke-width="2"/>
-   </g>
-   <text id="closed" class="lbl" x="300" y="398" text-anchor="middle" style="fill:#e2574c">CLOSED CITY</text>
-   <g id="bomb" transform="translate(203 470)">
-    <path d="M34 -12 L60 -7 L60 7 L34 12 Z" fill="#1a3350" stroke="#e8f1f7" stroke-width="2" stroke-linejoin="round"/>
-    <rect x="58" y="-17" width="12" height="34" rx="1.5" fill="#1a3350" stroke="#e8f1f7" stroke-width="2"/>
-    <ellipse cx="0" cy="0" rx="42" ry="21" fill="#1a3350" stroke="#e8f1f7" stroke-width="2"/>
-    <line x1="-16" y1="-20" x2="-16" y2="20" stroke="#e8f1f7" stroke-width="1.2" opacity=".6"/>
-   </g>
-   <text id="bombL" class="mono" x="203" y="530" text-anchor="middle">1ST SOVIET A-BOMB · 1949</text>
-  </g>
+    <!-- Scene 1: title -->
+    <g id="g1">
+      <text id="t1k" class="k" x="203" y="262" text-anchor="middle">STRAIT OF HORMUZ</text>
+      <text id="t1a" class="ttl" x="203" y="340" text-anchor="middle">Nobody</text>
+      <text id="t1b" class="ttl" x="203" y="404" text-anchor="middle">Aboard</text>
+      <line id="rule1" x1="203" y1="434" x2="203" y2="434" stroke="#4fd8c8" stroke-width="2"/>
+      <text id="t1c" class="date" x="203" y="472" text-anchor="middle">DEC 4, 2026</text>
+    </g>
 
-  <!-- Scene 2-4: site plan -->
-  <g id="g2">
-   <text id="ill" class="k" x="203" y="132" text-anchor="middle" style="font-size:11px">ILLUSTRATIVE</text>
-   <rect id="site" x="40" y="148" width="326" height="330" rx="6" fill="rgba(95,179,217,.04)" stroke="#5fb3d9" stroke-width="2" stroke-dasharray="7 5"/>
-   <g id="vaults"></g>
-   <text id="vL" class="lbl" x="203" y="300" text-anchor="middle">FISSILE SITES</text>
-   <g id="shop" transform="translate(203 392)">
-    <rect x="-92" y="-44" width="184" height="88" rx="4" fill="#12263d" stroke="#8aa6bb" stroke-width="2"/>
-    <g id="shells"></g>
-   </g>
-   <text id="sL" class="lbl" x="203" y="464" text-anchor="middle" style="fill:#8aa6bb">CONVENTIONAL MUNITIONS</text>
-   <g id="pcTag">
-    <line x1="248" y1="376" x2="300" y2="338" stroke="#ffd36b" stroke-width="1.5"/>
-    <text class="lbl" x="304" y="320" text-anchor="middle" style="fill:#ffd36b;font-size:11px">POWDER</text>
-    <text class="lbl" x="304" y="333" text-anchor="middle" style="fill:#ffd36b;font-size:11px">CHARGE</text>
-   </g>
-   <g id="ring"><rect x="96" y="334" width="214" height="116" rx="10" fill="none" stroke="#5ed39a" stroke-width="2.2" stroke-dasharray="6 5"/></g>
-   <circle id="flash" cx="245" cy="392" r="10" fill="url(#glow)"/>
-   <g id="flames"></g>
-   <g id="smoke"></g>
-   <text id="when" class="mono" x="203" y="530" text-anchor="middle">DEC 3 · EVENING</text>
-   <path id="moon" d="M0 -9 A9 9 0 1 0 9 4 A7 7 0 1 1 0 -9 Z" fill="#e8f1f7" transform="translate(110 525)"/>
-   <text id="untouched" class="lbl" x="203" y="532" text-anchor="middle" style="fill:#5ed39a;font-size:14px">FISSILE SITES UNTOUCHED</text>
-  </g>
+    <!-- Scene 2: map -->
+    <g id="g2">
+      <clipPath id="mapClip"><rect x="40" y="140" width="330" height="393" rx="8"/></clipPath>
+      <g clip-path="url(#mapClip)"><g id="mapZ">
+        <rect x="40" y="140" width="330" height="393" rx="8" fill="#0d2131" stroke="#1d3446"/>
+        <path id="iran" fill="#18293a" stroke="#3d5a72" stroke-width="1.4" stroke-linejoin="round"/>
+        <path id="qeshm" fill="#18293a" stroke="#3d5a72" stroke-width="1.2" stroke-linejoin="round"/>
+        <path id="arab" fill="#18293a" stroke="#3d5a72" stroke-width="1.4" stroke-linejoin="round"/>
+        <text id="lIran" class="lbl" x="318" y="190" text-anchor="middle" style="fill:#7f97aa">IRAN</text>
+        <text id="lOman" class="lbl" x="128" y="478" text-anchor="middle" style="fill:#7f97aa">OMAN</text>
+        <path id="trail" fill="none" stroke="#ff7a2f" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+        <g id="jet"><use href="#jetShape"/></g>
+        <circle id="flash" r="34" fill="url(#flashG)"/>
+        <g id="chute">
+          <path d="M-13 0 Q-13 -14 0 -14 Q13 -14 13 0 Q9 -3 6.5 0 Q3 -3 0 0 Q-3 -3 -6.5 0 Q-9 -3 -13 0 Z" fill="#ff7a2f"/>
+          <line x1="-12" y1="0" x2="0" y2="14" stroke="#ffc9a4" stroke-width=".9"/>
+          <line x1="12" y1="0" x2="0" y2="14" stroke="#ffc9a4" stroke-width=".9"/>
+          <line x1="0" y1="0" x2="0" y2="14" stroke="#ffc9a4" stroke-width=".9"/>
+          <circle cx="0" cy="17" r="3.2" fill="#e9eff4"/>
+        </g>
+        <circle id="ring" fill="none" stroke="#ff7a2f" stroke-width="2"/>
+        <text id="qm" x="0" y="0" text-anchor="middle" style="font:800 26px var(--sans);fill:#ff7a2f">?</text>
+      </g></g>
+      <rect x="40" y="140" width="330" height="393" rx="8" fill="none" stroke="#1d3446"/>
+      <text id="downL" class="big" x="203" y="582" text-anchor="middle">F-16 DOWN</text>
+    </g>
 
-  <!-- Scene 5: five -->
-  <g id="g5">
-   <g id="people"></g>
-   <text id="five" class="big" x="203" y="448" text-anchor="middle">5 KILLED</text>
-  </g>
+    <!-- Scene 3: sea rescue, side view -->
+    <g id="g3">
+      <rect x="0" y="0" width="432" height="380" fill="url(#skyG)"/>
+      <rect x="0" y="380" width="432" height="388" fill="url(#seaG)"/>
+      <path id="waveBack" fill="#163a55" opacity=".9"/>
+      <!-- clock -->
+      <g id="clock" transform="translate(203 186) scale(1.25)">
+        <circle r="44" fill="none" stroke="#22384c" stroke-width="7"/>
+        <path id="clockArc" fill="none" stroke="#ff7a2f" stroke-width="7" stroke-linecap="round"/>
+        <line id="clockHand" x1="0" y1="0" x2="0" y2="-32" stroke="#e9eff4" stroke-width="3" stroke-linecap="round"/>
+        <circle r="4" fill="#e9eff4"/>
+      </g>
+      <text id="hrL" class="mono" x="203" y="282" text-anchor="middle" style="font-size:16px">&lt; 1 HR IN THE WATER</text>
+      <g id="act" transform="translate(203 414) scale(1.3) translate(-203 -414)">
+      <!-- drone boat (uncrewed) -->
+      <g id="boat">
+        <path d="M-96 0 L84 0 L106 -14 L-90 -14 Z" fill="#9aa9b6"/>
+        <path d="M-96 0 L84 0 L98 -6 L-93 -6 Z" fill="#6e7f8e"/>
+        <path d="M-40 -14 L-26 -30 L22 -30 L34 -14 Z" fill="#b8c5d0"/>
+        <rect x="-8" y="-50" width="4" height="20" fill="#b8c5d0"/>
+        <rect x="-18" y="-56" width="24" height="7" rx="3" fill="#b8c5d0"/>
+        <circle cx="-6" cy="-60" r="3" fill="#4fd8c8" id="beacon"/>
+      </g>
+      <!-- pilot -->
+      <g id="pilot">
+        <rect x="-11" y="-2" width="22" height="20" rx="7" fill="#ff7a2f"/>
+        <circle cx="0" cy="-11" r="10" fill="#dfe8ef"/>
+        <rect x="-7" y="-14" width="14" height="6" rx="3" fill="#2a4357"/>
+        <line id="armL" x1="-10" y1="2" x2="-20" y2="-12" stroke="#ff7a2f" stroke-width="5" stroke-linecap="round"/>
+        <line id="armR" x1="10" y1="2" x2="20" y2="-12" stroke="#ff7a2f" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      </g>
+      <path id="waveFront" fill="#0f2a40"/>
+      <!-- uncrewed badge -->
+      <g id="badge" transform="translate(120 530)">
+        <circle cx="0" cy="0" r="20" fill="none" stroke="#4fd8c8" stroke-width="2.4"/>
+        <circle cx="0" cy="-7" r="5" fill="#4fd8c8"/>
+        <path d="M-9 11 Q-9 0 0 0 Q9 0 9 11 Z" fill="#4fd8c8"/>
+        <line x1="-14" y1="14" x2="14" y2="-14" stroke="#ff5a4e" stroke-width="3" stroke-linecap="round"/>
+        <text x="34" y="-2" class="mono" style="font-size:16px;fill:#4fd8c8">NO CREW</text>
+        <text x="34" y="17" class="who">DRONE BOAT</text>
+      </g>
+    </g>
 
-  <!-- Scene 6: radiation -->
-  <g id="g6">
-   <text id="radK" class="k" x="203" y="190" text-anchor="middle" style="font-size:13px">RADIATION</text>
-   <g id="dial" transform="translate(203 360)"></g>
-   <line id="needle" x1="0" y1="0" x2="0" y2="-118" stroke="#e8f1f7" stroke-width="3" stroke-linecap="round"/>
-   <circle id="hub" cx="203" cy="360" r="8" fill="#e8f1f7"/>
-   <text id="normal" class="big" x="203" y="450" text-anchor="middle" style="fill:#5ed39a;font-size:52px">NORMAL</text>
-  </g>
- </svg>
+    <!-- Scene 4: what hit it? -->
+    <g id="g4">
+      <text id="q4" class="big" x="203" y="176" text-anchor="middle" style="font-size:34px">What hit it?</text>
+      <g id="c1" transform="translate(0 230)">
+        <rect x="40" y="0" width="326" height="86" rx="10" fill="#0f2131" stroke="#294258"/>
+        <g transform="translate(86 43) rotate(-40)">
+          <path d="M-4 -26 L0 -32 L4 -26 L4 18 L9 26 L-9 26 L-4 18 Z" fill="#ff5a4e"/>
+        </g>
+        <text class="claim" x="132" y="40">Iranian missile?</text>
+        <text class="who" x="132" y="62">US OFFICIALS</text>
+      </g>
+      <g id="c2" transform="translate(0 330)">
+        <rect x="40" y="0" width="326" height="86" rx="10" fill="#0f2131" stroke="#294258"/>
+        <g transform="translate(72 52) rotate(-90) scale(.75)"><use href="#jetShape"/></g>
+        <g transform="translate(104 34) rotate(-90) scale(.75)"><use href="#jetShape"/></g>
+        <path d="M84 52 L96 40" stroke="#ff5a4e" stroke-width="2" stroke-dasharray="3 2"/>
+        <text class="claim" x="132" y="40">Friendly fire?</text>
+        <text class="who" x="132" y="62">IRAN'S MILITARY</text>
+      </g>
+      <g id="c3" transform="translate(0 430)">
+        <rect x="40" y="0" width="326" height="86" rx="10" fill="#0f2131" stroke="#294258"/>
+        <g transform="translate(86 43) rotate(45)">
+          <rect x="-3.5" y="-8" width="7" height="30" rx="3" fill="#c3d1dc"/>
+          <path d="M-11 -14 A12 12 0 1 0 11 -14 L5 -8 L5 -22 A12 12 0 0 0 -5 -22 L-5 -8 Z" fill="#c3d1dc"/>
+        </g>
+        <text class="claim" x="132" y="40">Mechanical?</text>
+        <text class="who" x="132" y="62">TRUMP: "COULD BE"</text>
+      </g>
+      <g id="stamp" transform="translate(203 372)">
+        <g id="stampIn">
+          <rect x="-150" y="-30" width="300" height="60" rx="6" fill="rgba(8,17,28,.92)" stroke="#ff7a2f" stroke-width="3"/>
+          <text x="0" y="2" text-anchor="middle" style="font:800 24px var(--sans);fill:#ff7a2f;letter-spacing:.06em">UNDER INVESTIGATION</text>
+          <text x="0" y="21" text-anchor="middle" class="who" style="fill:#ffb98f">CENTCOM</text>
+        </g>
+      </g>
+    </g>
+  </svg>
 
- <div id="endCard" class="abs">
-  <div class="k2">SAROV, RUSSIA · DEC 3</div>
-  <h1>Non-Nuclear</h1>
-  <div class="line">Nuclear city. <b>Gunpowder blast.</b></div>
-  <div class="src">Sources: RFNC-VNIIEF press service · Nizhny Novgorod Emergencies Ministry · Izvestia · AP · CBS News · BNO News</div>
-  <div class="by">Animated by Claude</div>
- </div>
- <button id="replay" hidden>&#8635; Replay</button>
+  <div id="endCard" class="abs">
+    <h1>Nobody<br>Aboard</h1>
+    <div class="line">Pilot: good condition.</div>
+    <div class="sub">2nd drone-boat rescue of the war</div>
+    <div class="src">Sources: CENTCOM, CBS News, ABC News, Reuters, The Wall Street Journal, The New York Times. Map positions approximate.</div>
+    <div class="by">Animated by Claude · Dec 5, 2026</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
 </div></div>
 
 <script>
 (() => {
- const DUR = 19.5, NS = "http://www.w3.org/2000/svg";
- const $ = id => document.getElementById(id);
- const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
- const seg = (t,a,b) => clamp((t-a)/(b-a), 0, 1);
- const eout = x => 1 - Math.pow(1-x, 3);
- const einout = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2;
- const op = (el, v) => { el.style.opacity = v.toFixed(3); el.style.display = v <= 0.001 ? "none" : ""; };
- const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
- const hash = n => { const s = Math.sin(n*127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
- const E = {}; document.querySelectorAll("[id]").forEach(el => E[el.id] = el);
+  const DUR = 19.5;
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = x => 1 - Math.pow(1 - x, 3);
+  const einout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const op = (el, v) => { el.style.opacity = v.toFixed(3); el.style.display = v <= 0.001 ? "none" : ""; };
 
- // trefoil
- const tg = $("treG");
- mk("circle", { cx:0, cy:0, r:3.4, fill:"currentColor" }, tg);
- [30, 150, 270].forEach(c => {
-  const a1 = (c-30)*Math.PI/180, a2 = (c+30)*Math.PI/180, r1 = 5.5, r2 = 17;
-  const p = (r,a) => `${(r*Math.cos(a)).toFixed(2)} ${(-r*Math.sin(a)).toFixed(2)}`;
-  mk("path", { d:`M${p(r1,a1)} L${p(r2,a1)} A${r2} ${r2} 0 0 0 ${p(r2,a2)} L${p(r1,a2)} A${r1} ${r1} 0 0 1 ${p(r1,a1)} Z`, fill:"currentColor" }, tg);
- });
+  // ---- map projection: lon 55.2-58.0 -> x 40-370, lat 27.6-24.6 -> y 140-533 ----
+  const P = (lon, lat) => [40 + (lon - 55.2) * 117.86, 140 + (27.6 - lat) * 131];
+  const poly = pts => "M" + pts.map(([lo, la]) => P(lo, la).map(v => v.toFixed(1)).join(" ")).join(" L") + " Z";
+  $("iran").setAttribute("d", poly([[55.2,26.72],[55.6,26.92],[56.0,27.08],[56.3,27.19],[56.6,27.12],[56.85,26.96],[57.03,26.72],
+    [57.15,26.3],[57.25,25.95],[57.45,25.78],[57.8,25.68],[58.0,25.62],[58.0,27.6],[55.2,27.6]]));
+  $("qeshm").setAttribute("d", poly([[55.32,26.62],[55.6,26.74],[55.9,26.86],[56.12,26.98],[56.28,26.96],[56.18,26.86],[55.95,26.74],[55.6,26.6],[55.38,26.55]]));
+  $("arab").setAttribute("d", poly([[55.2,25.36],[55.6,25.56],[55.9,25.76],[56.04,25.98],[56.1,26.18],[56.2,26.32],[56.3,26.4],[56.42,26.36],
+    [56.44,26.2],[56.38,26.02],[56.36,25.8],[56.3,25.62],[56.34,25.36],[56.38,25.12],[56.55,24.86],[56.75,24.6],[55.2,24.6]]));
 
- // vaults (3 buildings)
- const V = [];
- [92, 203, 314].forEach((x, i) => {
-  const g = mk("g", {}, E.vaults);
-  mk("rect", { x:x-44, y:176, width:88, height:96, rx:4, fill:"#0f2236", stroke:"#5fb3d9", "stroke-width":2 }, g);
-  const u = mk("use", { href:"#tre", x:x-20, y:188, width:40, height:40 }, g); u.style.color = "#5fb3d9";
-  const chk = mk("path", { d:`M${x-12} 252 l8 8 l16 -18`, fill:"none", stroke:"#5ed39a", "stroke-width":3.2, "stroke-linecap":"round", "stroke-linejoin":"round" }, g);
-  V.push({ g, rect:g.firstChild, u, chk, x });
- });
- // shells in shop
- const SH = [];
- for (let i = 0; i < 6; i++) {
-  const x = -70 + i*28;
-  const u = mk("use", { href:"#shell", x:x-6, y:-16, width:12, height:32 }, E.shells);
-  SH.push(u);
- }
- // flames
- const FL = [];
- for (let i = 0; i < 7; i++) {
-  const x = 130 + i*24, h = 50 + hash(i)*40;
-  const p = mk("path", { fill: i%2 ? "#ff9a2e" : "#ffd36b", opacity: .9 }, E.flames);
-  FL.push({ p, x, h, ph: hash(i+9)*6 });
- }
- const SM = [];
- for (let i = 0; i < 9; i++) SM.push({ c: mk("circle", { cx:0, cy:0, r:10, fill:"#5a6b7a" }, E.smoke), x: 120 + i*21, d: hash(i+31) });
- // people
- const PP = [];
- for (let i = 0; i < 5; i++) {
-  const u = mk("use", { href:"#person", x: 203 + (i-2)*62 - 22, y: 250, width:44, height:82 }, E.people);
-  PP.push(u);
- }
- // dial
- const dial = E.dial, R = 130;
- const arc = (a1, a2, col) => { // angles in deg, -90 = left, 90 = right (measured from up)
-  const p = a => `${(R*Math.sin(a*Math.PI/180)).toFixed(2)} ${(-R*Math.cos(a*Math.PI/180)).toFixed(2)}`;
-  mk("path", { d:`M${p(a1)} A${R} ${R} 0 0 1 ${p(a2)}`, fill:"none", stroke:col, "stroke-width":18 }, dial);
- };
- arc(-80, -28, "#5ed39a"); arc(-26, 26, "#d9a63a"); arc(28, 80, "#e2574c");
- for (let a = -80; a <= 80; a += 10) {
-  const s = Math.sin(a*Math.PI/180), c = -Math.cos(a*Math.PI/180);
-  mk("line", { x1:(R-20)*s, y1:(R-20)*c, x2:(R-28)*s, y2:(R-28)*c, stroke:"#8aa6bb", "stroke-width":1.5 }, dial);
- }
+  const EJ = P(56.62, 26.3);           // ejection point, near Musandam / Oman coast (approximate)
+  const JS = P(57.75, 25.15);          // jet enters from the Gulf of Oman (illustrative)
+  const E = {};
+  ["g1","t1k","t1a","t1b","rule1","t1c","g2","mapZ","trail","jet","flash","chute","ring","qm","downL",
+   "g3","waveBack","waveFront","clock","clockArc","clockHand","hrL","boat","beacon","pilot","armL","armR","badge",
+   "lIran","lOman","g4","q4","c1","c2","c3","stamp","stampIn","endCard"].forEach(id => E[id] = $(id));
 
- function flamePath(x, h, w) { return `M${x-w} 436 Q${x-w*0.9} ${436-h*0.5} ${x} ${436-h} Q${x+w*0.9} ${436-h*0.5} ${x+w} 436 Z`; }
+  const wave = (base, amp, len, ph) => {
+    let d = `M0 768 L0 ${base}`;
+    for (let x = 0; x <= 432; x += 8) d += ` L${x} ${(base + Math.sin(x / len + ph) * amp + Math.sin(x / (len * .43) - ph * 1.7) * amp * .35).toFixed(1)}`;
+    return d + " L432 768 Z";
+  };
+  const arc = (r, f) => {
+    if (f <= 0.001) return "";
+    const a = -Math.PI / 2 + f * Math.PI * 2, x = r * Math.cos(a), y = r * Math.sin(a);
+    return `M0 ${-r} A${r} ${r} 0 ${f > .5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}`;
+  };
 
- function render(t) {
-  // Scene 1: 0 - 3.6
-  op(E.g1, 1 - seg(t, 3.3, 3.6));
-  op(E.kick, seg(t, 0.1, 0.5)); op(E.ttl, seg(t, 0.2, 0.7));
-  E.ttl.setAttribute("transform", `translate(0 ${(1-eout(seg(t,0.2,0.7)))*12})`);
-  op(E.msk, seg(t, 0.5, 0.8)); op(E.mskL, seg(t, 0.5, 0.8));
-  const rt = einout(seg(t, 0.8, 1.6)); E.route.setAttribute("x2", 62 + (293-62)*rt);
-  op(E.sar, seg(t, 1.5, 1.7));
-  const fr = eout(seg(t, 1.7, 2.3)); E.fence.setAttribute("r", (80 - 38*fr).toFixed(2)); op(E.fence, fr);
-  op(E.lock, seg(t, 2.1, 2.4)); op(E.closed, seg(t, 2.2, 2.5));
-  op(E.bomb, seg(t, 2.4, 2.8)); E.bomb.setAttribute("transform", `translate(${193 - (1-eout(seg(t,2.4,2.9)))*30} 470)`);
-  op(E.bombL, seg(t, 2.6, 2.9));
+  function render(t) {
+    // Scene 1: 0 - 2.7
+    op(E.g1, 1 - seg(t, 2.4, 2.7));
+    op(E.t1k, seg(t, 0.1, 0.5));
+    op(E.t1a, seg(t, 0.25, 0.85)); E.t1a.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.25, 0.85))) * 14})`);
+    op(E.t1b, seg(t, 0.55, 1.15)); E.t1b.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.55, 1.15))) * 14})`);
+    const rl = eout(seg(t, 1.1, 1.7)); E.rule1.setAttribute("x1", 203 - 90 * rl); E.rule1.setAttribute("x2", 203 + 90 * rl);
+    op(E.t1c, seg(t, 1.4, 1.9));
 
-  // Site plan: 3.6 - 12.6
-  op(E.g2, seg(t, 3.6, 3.9) * (1 - seg(t, 12.3, 12.6)));
-  op(E.ill, seg(t, 3.7, 4.0) * 0.8);
-  const sd = eout(seg(t, 3.6, 4.2)); E.site.setAttribute("transform", `translate(203 313) scale(${0.85+0.15*sd}) translate(-203 -313)`);
-  V.forEach((v, i) => { op(v.g, seg(t, 4.0 + i*0.15, 4.4 + i*0.15)); });
-  op(E.vL, seg(t, 4.5, 4.9));
-  op(E.shop, seg(t, 4.8, 5.2)); op(E.sL, seg(t, 5.0, 5.4));
-  SH.forEach((s, i) => s.style.opacity = seg(t, 5.0 + i*0.08, 5.3 + i*0.08).toFixed(3));
-  // when + moon 5.8 - 8.6
-  const wv = seg(t, 5.8, 6.2) * (1 - seg(t, 8.4, 8.7)); op(E.when, wv); op(E.moon, wv);
-  E.when.setAttribute("x", 214);
-  // powder charge tag 6.4 - 7.6, charge shell (index 5? x=+70 -> 273) ; use shell 3 at x=+14 -> 217
-  op(E.pcTag, seg(t, 6.4, 6.7) * (1 - seg(t, 7.6, 7.8)));
-  const pulse = seg(t, 6.4, 7.6);
-  SH[4].style.color = ""; SH[4].firstChild && 0;
-  // blast at 7.6
-  const bl = seg(t, 7.6, 8.0), bf = 1 - seg(t, 8.0, 8.8);
-  const fl = t < 7.6 ? (pulse > 0 ? 0.25 + 0.25*Math.sin(t*18) : 0) : bl*bf;
-  op(E.flash, fl); E.flash.setAttribute("r", (t < 7.6 ? 10 : 10 + 120*eout(bl)).toFixed(1));
-  // shake
-  const sh = t > 7.6 && t < 8.4 ? (1 - seg(t, 7.6, 8.4)) * 5 : 0;
-  E.g2.setAttribute("transform", `translate(${(Math.sin(t*90)*sh).toFixed(2)} ${(Math.cos(t*77)*sh).toFixed(2)})`);
-  SH.forEach(s => { if (t > 7.6) s.style.opacity = (1 - seg(t, 7.6, 7.9)).toFixed(3); });
-  E.shop.firstElementChild.setAttribute("fill", t > 7.6 ? "#2a1a10" : "#12263d");
-  // flames 7.7 - 10.6
-  const fUp = eout(seg(t, 7.7, 8.5)), fDn = seg(t, 9.8, 10.6);
-  FL.forEach((f, i) => {
-   const flick = 0.8 + 0.2*Math.sin(t*11 + f.ph) + 0.08*Math.sin(t*23 + f.ph*2);
-   const h = f.h * fUp * (1 - fDn) * flick;
-   f.p.setAttribute("d", flamePath(f.x, Math.max(h, 0.1), 13));
-   f.p.style.display = h < 0.5 ? "none" : "";
-  });
-  // smoke after fire out 9.8 - 12.0
-  SM.forEach((s, i) => {
-   const a = seg(t, 9.8 + s.d*0.4, 11.8 + s.d*0.4);
-   s.c.setAttribute("cx", s.x + Math.sin(t*1.3 + i)*4); s.c.setAttribute("cy", 400 - a*60);
-   s.c.setAttribute("r", 8 + a*10); s.c.style.opacity = (Math.sin(a*Math.PI)*0.35).toFixed(3);
-  });
-  // containment + checks 10.0 - 12.6
-  op(E.ring, seg(t, 10.0, 10.4));
-  V.forEach((v, i) => { op(v.chk, seg(t, 10.6 + i*0.2, 10.9 + i*0.2)); v.u.style.color = t > 10.6 + i*0.2 ? "#5ed39a" : "#5fb3d9";
-   v.rect.setAttribute("stroke", t > 10.6 + i*0.2 ? "#5ed39a" : "#5fb3d9"); });
-  op(E.untouched, seg(t, 11.0, 11.4));
+    // Scene 2: map 2.7 - 6.6
+    op(E.g2, seg(t, 2.7, 3.0) * (1 - seg(t, 6.3, 6.6)));
+    const zf = einout(seg(t, 5.7, 6.6));
+    E.mapZ.setAttribute("transform", `translate(${EJ[0]} ${EJ[1]}) scale(${1 + zf * 1.6}) translate(${-EJ[0]} ${-EJ[1]})`);
+    const fj = seg(t, 3.0, 4.4), fe = einout(fj);
+    const jx = lerp(JS[0], EJ[0], fe), jy = lerp(JS[1], EJ[1], fe);
+    const hd = Math.atan2(EJ[1] - JS[1], EJ[0] - JS[0]) * 180 / Math.PI + 90;
+    const fall = seg(t, 4.45, 5.3);
+    E.jet.setAttribute("transform", `translate(${jx + fall * 30} ${jy + fall * 46}) rotate(${hd + fall * 160}) scale(${1 - fall * .5})`);
+    op(E.jet, seg(t, 3.0, 3.2) * (1 - fall));
+    E.trail.setAttribute("d", `M${JS[0]} ${JS[1]} L${jx.toFixed(1)} ${jy.toFixed(1)}`);
+    E.trail.style.opacity = (seg(t, 3.0, 3.2) * (1 - seg(t, 5.0, 5.6)) * .85).toFixed(3);
+    const fl = seg(t, 4.35, 4.95);
+    E.flash.setAttribute("cx", EJ[0]); E.flash.setAttribute("cy", EJ[1]);
+    E.flash.setAttribute("r", (10 + 40 * eout(fl)).toFixed(1));
+    op(E.flash, fl > 0 && fl < 1 ? Math.sin(fl * Math.PI) : 0);
+    const ch = seg(t, 4.6, 5.6);
+    E.chute.setAttribute("transform", `translate(${EJ[0] - 14 + 14 * eout(ch)} ${EJ[1] - 36 + 30 * eout(ch)}) scale(${.9 + .4 * (1 - ch)})`);
+    op(E.chute, seg(t, 4.6, 4.8) * (1 - seg(t, 5.55, 5.75)));
+    const rg = seg(t, 5.55, 6.4);
+    E.ring.setAttribute("cx", EJ[0]); E.ring.setAttribute("cy", EJ[1]); E.ring.setAttribute("r", (4 + 16 * eout(rg)).toFixed(1));
+    op(E.ring, rg > 0 ? (1 - rg * .7) : 0);
+    E.qm.setAttribute("x", EJ[0] + 26); E.qm.setAttribute("y", EJ[1] - 18);
+    op(E.qm, seg(t, 4.7, 5.0) * (1 - seg(t, 5.7, 6.0)));
+    op(E.lIran, 1 - seg(t, 5.6, 5.8)); op(E.lOman, 1 - seg(t, 5.6, 5.8));
+    op(E.downL, seg(t, 4.8, 5.1) * (1 - seg(t, 5.8, 6.1)));
 
-  // Scene 5: 12.6 - 15.4
-  op(E.g5, seg(t, 12.6, 12.9) * (1 - seg(t, 15.1, 15.4)));
-  PP.forEach((p, i) => {
-   const a = seg(t, 12.6 + i*0.1, 12.9 + i*0.1), d = seg(t, 13.3 + i*0.25, 13.7 + i*0.25);
-   p.style.opacity = a.toFixed(3);
-   const c = Math.round(232 - (232-74)*d), g = Math.round(241 - (241-96)*d), b = Math.round(247 - (247-115)*d);
-   p.setAttribute("fill", `rgb(${c},${g},${b})`);
-  });
-  op(E.five, seg(t, 14.4, 14.8));
+    // Scene 3: sea 6.6 - 12.3
+    op(E.g3, seg(t, 6.6, 6.95) * (1 - seg(t, 12.0, 12.3)));
+    const ph = t * 2.2;
+    E.waveBack.setAttribute("d", wave(392, 7, 34, ph));
+    E.waveFront.setAttribute("d", wave(418, 6, 28, -ph * 1.1 + 1.3));
+    // clock to ~50 min (under an hour)
+    const cf = .83 * einout(seg(t, 7.0, 8.6));
+    E.clockArc.setAttribute("d", arc(44, cf));
+    E.clockHand.setAttribute("transform", `rotate(${cf * 360})`);
+    op(E.clock, seg(t, 6.9, 7.2) * (1 - seg(t, 10.0, 10.3)));
+    op(E.hrL, seg(t, 7.4, 7.8) * (1 - seg(t, 10.0, 10.3)));
+    // boat glides in from the left, stops with the bow by the pilot
+    const ba = eout(seg(t, 8.3, 9.6));
+    const bob = Math.sin(t * 2.6) * 2.2;
+    E.boat.setAttribute("transform", `translate(${lerp(140, 170, ba).toFixed(1)} ${(lerp(394, 414, ba) + bob * ba).toFixed(1)}) scale(${lerp(.3, 1, ba).toFixed(3)})`);
+    op(E.boat, seg(t, 8.3, 8.7));
+    E.beacon.style.opacity = (0.4 + 0.6 * Math.abs(Math.sin(t * 4))).toFixed(3);
+    op(E.badge, seg(t, 9.0, 9.4) * (1 - seg(t, 11.7, 12.0)));
+    // pilot: bobbing at x 292, picked up 9.8-10.4, then boat carries him off right 10.9-12.0
+    const climb = einout(seg(t, 9.8, 10.4));
+    const go = einout(seg(t, 10.9, 12.0));
+    const px = lerp(290, 246, climb) + go * 44;
+    const py = lerp(410 + Math.sin(t * 2.4 + 1) * 4, 382 + bob, climb);
+    E.pilot.setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)})`);
+    const wv = climb < 1 ? Math.sin(t * 7) * 6 : 0;
+    E.armL.setAttribute("y2", (-12 + wv).toFixed(1)); E.armR.setAttribute("y2", (-12 - wv).toFixed(1));
+    if (go > 0) E.boat.setAttribute("transform", `translate(${(170 + go * 44).toFixed(1)} ${(414 + bob).toFixed(1)})`);
 
-  // Scene 6: 15.4 - 17.6
-  op(E.g6, seg(t, 15.4, 15.7) * (1 - seg(t, 17.3, 17.6)));
-  op(E.radK, seg(t, 15.5, 15.8));
-  const sw = seg(t, 15.6, 16.8);
-  const ang = -54 + 20*Math.sin(sw*Math.PI*2.5) * (1 - sw) + 1.5*Math.sin(t*9);
-  E.needle.setAttribute("transform", `translate(203 360) rotate(${ang.toFixed(2)})`);
-  op(E.normal, seg(t, 16.7, 17.0));
+    // Scene 4: what hit it? 12.3 - 16.6
+    op(E.g4, seg(t, 12.3, 12.6) * (1 - seg(t, 16.3, 16.6)));
+    op(E.q4, seg(t, 12.4, 12.8));
+    [[E.c1, 12.8], [E.c2, 13.4], [E.c3, 14.0]].forEach(([el, s], i) => {
+      const a = eout(seg(t, s, s + 0.45));
+      const dim = 1 - .55 * seg(t, 15.0, 15.3);
+      el.style.opacity = (a * dim).toFixed(3);
+      el.setAttribute("transform", `translate(${-(1 - a) * 14} ${230 + i * 100})`);
+    });
+    const st = seg(t, 15.0, 15.25);
+    E.stampIn.setAttribute("transform", `rotate(-6) scale(${(1.6 - .6 * eout(st)).toFixed(3)})`);
+    op(E.stamp, st);
 
-  op(E.endCard, seg(t, 17.6, 18.1));
- }
+    // End card 16.6 - 19.5
+    op(E.endCard, seg(t, 16.6, 17.1));
+  }
 
- const replay = $("replay");
- let raf = 0, t0 = null, playing = false;
- const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
- function tick(now) { if (t0 === null) t0 = now; const t = (now - t0)/1000; render(Math.min(t, DUR));
-  if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
- function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
- replay.addEventListener("click", play);
- window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
- function fit() { const s = Math.min(innerWidth/432, innerHeight/768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
- addEventListener("resize", fit); fit();
- render(0);
- const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
- if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();
 </script>
 </body>
