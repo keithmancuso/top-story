@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pass the Torch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
+<style>
+/* Pass the Torch. Sen. Chuck Schumer (D-NY), 76, said Dec 6 2026 he won't seek reelection in 2028.
+   Beats: title + lit torch -> torch climbs a 4-step career stair (1974 Assembly, 1980 House, 1998 Senate, 2017 Leader)
+   while 17 win-checks fill -> 56-seat hemicycle (majority from Jan 2027) -> Dec 1 leader vote 38 vs 12 ->
+   year strip to 2028, torch handed toward an empty slot -> end card quote + sources.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root {
+  --night: #0b1020; --ink: #f3efe6; --muted: #9aa3b8; --dim: #2a3350; --line: #36405e;
+  --flame: #ffb02e; --flame2: #ff6a2b; --blue: #5b8cff;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: #070a15; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #070a15; }
+#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
+  background: radial-gradient(110% 65% at 50% 46%, #141b33 0%, #0b1020 72%); }
+.abs { position: absolute; }
+#sv { left: 0; top: 0; width: 432px; height: 768px; }
+svg text { font-family: var(--sans); }
+.k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.ttl { font: 800 64px var(--serif); fill: var(--ink); letter-spacing: -.01em; }
+.yr { font: 600 15px var(--mono); fill: var(--flame); letter-spacing: .04em; }
+.off { font: 800 13px var(--sans); fill: var(--ink); letter-spacing: .05em; }
+.lbl { font: 700 12px var(--sans); letter-spacing: .18em; fill: var(--muted); }
+.big { font: 800 52px var(--sans); fill: var(--ink); letter-spacing: -.02em; }
+.mid { font: 800 22px var(--sans); fill: var(--ink); letter-spacing: .02em; }
+.who { font: 600 12px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+#endCard { left: 26px; top: 168px; width: 354px; text-align: center; opacity: 0; }
+#endCard .q { margin: 0; font: 800 44px/1.05 var(--serif); color: var(--ink); }
+#endCard .q span { color: var(--flame); }
+#endCard .who2 { margin-top: 14px; font: 600 13px/1.4 var(--mono); color: var(--muted); letter-spacing: .06em; }
+#endCard .line { margin: 26px auto 0; max-width: 260px; padding: 10px 14px; border: 1.5px solid var(--flame); border-radius: 6px;
+  font: 700 17px/1.3 var(--sans); color: var(--ink); }
+#endCard .src { margin-top: 26px; padding-top: 12px; border-top: 1px solid #2a3350; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #737c93; }
+#replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: rgba(11,16,32,.85); color: var(--ink); font: 600 13px/1 var(--sans);
+  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#replay[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <defs>
+      <radialGradient id="glowG"><stop offset="0" stop-color="#ffb02e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="flG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a2b"/><stop offset=".6" stop-color="#ffb02e"/><stop offset="1" stop-color="#ffe29a"/></linearGradient>
+    </defs>
+
+    <!-- Scene 1: title -->
+    <g id="g1">
+      <text id="t1k" class="k" x="203" y="180" text-anchor="middle">SEN. CHUCK SCHUMER, 76</text>
+      <text id="t1a" class="ttl" x="203" y="262" text-anchor="middle">Pass the</text>
+      <text id="t1b" class="ttl" x="203" y="330" text-anchor="middle">Torch</text>
+    </g>
+
+    <!-- Scene 2: career stair -->
+    <g id="g2">
+      <g id="stairs"></g>
+      <g id="checks"></g>
+      <text id="winL" class="lbl" x="203" y="596" text-anchor="middle">17 GENERAL ELECTIONS · NO LOSSES</text>
+    </g>
+
+    <!-- Scene 3: hemicycle -->
+    <g id="g3">
+      <text id="h3k" class="lbl" x="203" y="200" text-anchor="middle">SENATE, JAN. 2027</text>
+      <g id="seats"></g>
+      <text id="n56" class="big" x="203" y="420" text-anchor="middle">56</text>
+      <text id="n56b" class="lbl" x="203" y="446" text-anchor="middle" style="fill:#ffb02e">SEAT MAJORITY</text>
+    </g>
+
+    <!-- Scene 4: leader vote -->
+    <g id="g4">
+      <text id="h4k" class="lbl" x="203" y="190" text-anchor="middle">LEADER VOTE · DEC 1</text>
+      <g id="voteA"></g>
+      <g id="voteB"></g>
+      <text id="vA" class="big" x="118" y="508" text-anchor="middle" style="fill:#ffb02e">38</text>
+      <text id="vAn" class="who" x="118" y="532" text-anchor="middle">SCHUMER</text>
+      <text id="vB" class="big" x="300" y="508" text-anchor="middle" style="fill:#9aa3b8">12</text>
+      <text id="vBn" class="who" x="300" y="532" text-anchor="middle">VAN HOLLEN</text>
+    </g>
+
+    <!-- Scene 5: year strip -->
+    <g id="g5">
+      <line x1="60" y1="300" x2="346" y2="300" stroke="#36405e" stroke-width="3" stroke-linecap="round"/>
+      <line id="prog" x1="60" y1="300" x2="60" y2="300" stroke="#ffb02e" stroke-width="3" stroke-linecap="round"/>
+      <g id="yrs"></g>
+      <text id="nr" class="mid" x="203" y="400" text-anchor="middle">NOT RUNNING</text>
+      <text id="nrs" class="who" x="203" y="424" text-anchor="middle">IN 2028</text>
+      <g id="slot">
+        <circle cx="300" cy="532" r="32" fill="none" stroke="#9aa3b8" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="300" y="543" text-anchor="middle" style="font:800 30px var(--sans);fill:#9aa3b8">?</text>
+      </g>
+    </g>
+
+    <!-- the torch (shared actor) -->
+    <g id="torch">
+      <circle id="glow" r="46" cy="-30" fill="url(#glowG)"/>
+      <path d="M-5 0 L5 0 L2.5 46 L-2.5 46 Z" fill="#8b6a46"/>
+      <path d="M-11 -6 L11 -6 L7 4 L-7 4 Z" fill="#c9a36b"/>
+      <rect x="-12" y="-9" width="24" height="4" rx="2" fill="#e3c18b"/>
+      <path id="flame" fill="url(#flG)"/>
+      <path id="flameIn" fill="#fff3c9" opacity=".85"/>
+    </g>
+  </svg>
+
+  <div id="endCard" class="abs">
+    <p class="q">“Time to<br><span>pass the torch</span>.”</p>
+    <div class="who2">SCHUMER, DEC 6</div>
+    <div class="line">Term ends Jan. 2029</div>
+    <div class="src">Sources: The New York Times, CBS News, AP, ABC News. Leader-vote tally per AP sources.</div>
+    <div class="by">Animated by Claude · Dec 6, 2026</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+
+<script>
+(() => {
+  const DUR = 19.5;
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = x => 1 - Math.pow(1 - x, 3);
+  const einout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const op = (el, v) => { el.style.opacity = v.toFixed(3); el.style.display = v <= 0.001 ? "none" : ""; };
+  const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+
+  // ---- career stair: 4 treads rising left to right ----
+  const STEPS = [
+    { yr: "1974", off: "ASSEMBLY", x: 32,  y: 474 },
+    { yr: "1980", off: "HOUSE",    x: 118, y: 404 },
+    { yr: "1998", off: "SENATE",   x: 204, y: 334 },
+    { yr: "2017", off: "LEADER",   x: 290, y: 264 },
+  ];
+  const stairs = $("stairs");
+  const stepEls = STEPS.map((s, i) => {
+    const g = mk("g", {}, stairs);
+    mk("rect", { x: s.x, y: s.y, width: 86, height: 540 - s.y, fill: "#18203b", stroke: "#36405e", "stroke-width": 1.2 }, g);
+    mk("rect", { x: s.x, y: s.y, width: 86, height: 4, fill: "#ffb02e" }, g).setAttribute("class", "tread");
+    const y = mk("text", { x: s.x + 43, y: s.y + 26, "text-anchor": "middle", class: "yr" }, g); y.textContent = s.yr;
+    const o = mk("text", { x: s.x + 43, y: s.y + 46, "text-anchor": "middle", class: "off", style: i === 3 ? "fill:#ffb02e" : "" }, g); o.textContent = s.off;
+    return g;
+  });
+  // 17 general-election wins: 3 Assembly, 9 House, 5 Senate
+  const checks = $("checks"), CH = [];
+  const grp = [3, 9, 5]; let k = 0;
+  for (let gi = 0; gi < 3; gi++) for (let j = 0; j < grp[gi]; j++) {
+    const x = 50 + k * 18.6 + gi * 7;
+    const g = mk("g", { transform: `translate(${x} 566)` }, checks);
+    mk("rect", { x: -7, y: -7, width: 14, height: 14, rx: 3, fill: "none", stroke: "#36405e", "stroke-width": 1.4 }, g);
+    const c = mk("path", { d: "M-4 0 L-1 3.5 L4.5 -3.5", fill: "none", stroke: "#ffb02e", "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    CH.push({ g, c, gi }); k++;
+  }
+
+  // ---- hemicycle: 100 seats in 5 rows, center (203, 420) ----
+  const seats = $("seats"), SEATS = [];
+  const radii = [78, 98, 118, 138, 158];
+  const tot = radii.reduce((a, b) => a + b, 0);
+  let pts = [];
+  radii.forEach((r, ri) => {
+    const n = ri === 4 ? 100 - pts.length : Math.round(100 * r / tot);
+    for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI; pts.push({ a, x: 203 + r * Math.cos(a), y: 420 - r * Math.sin(a) }); }
+  });
+  pts.sort((p, q) => q.a - p.a);
+  pts.forEach((p, i) => SEATS.push({ node: mk("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 6.2, fill: "#2a3350" }, seats), i }));
+
+  // ---- leader vote dot grids ----
+  const grid = (parent, n, cols, cx, fill) => {
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(mk("circle", { cx: cx + (c - (cols - 1) / 2) * 19, cy: 450 - r * 19, r: 7.2, fill }, parent));
+    }
+    return out;
+  };
+  const VA = grid($("voteA"), 38, 6, 118, "#ffb02e");
+  const VB = grid($("voteB"), 12, 6, 300, "#9aa3b8");
+
+  // ---- year strip ----
+  const yrs = $("yrs"), YR = [];
+  [["2026", 60], ["2027", 203], ["2028", 346]].forEach(([y, x]) => {
+    const g = mk("g", {}, yrs);
+    mk("circle", { cx: x, cy: 300, r: 7, fill: "#0b1020", stroke: "#ffb02e", "stroke-width": 2.5 }, g);
+    const t = mk("text", { x, y: 334, "text-anchor": "middle", class: "yr", style: "fill:#f3efe6" }, g); t.textContent = y;
+    YR.push(g);
+  });
+
+  const E = {};
+  ["g1","t1k","t1a","t1b","g2","winL","g3","h3k","n56","n56b","g4","h4k","vA","vAn","vB","vBn",
+   "g5","prog","nr","nrs","slot","torch","flame","flameIn","glow","endCard"].forEach(id => E[id] = $(id));
+
+  const flamePath = (t, s) => {
+    const w = 11 * s, h = 34 * s, f1 = Math.sin(t * 9) * 2.2 * s, f2 = Math.sin(t * 13 + 1) * 1.6 * s;
+    return `M${-w} -8 C${-w * 1.2} ${-h * .45} ${-w * .3 + f1} ${-h * .7} ${f2} ${-h - 8} C${w * .5 + f1} ${-h * .62} ${w * 1.25} ${-h * .4} ${w} -8 Z`;
+  };
+
+  // torch waypoints (base of handle-top at the cup), scale
+  const TW = {
+    title: [203, 430, 1.6],
+    s: STEPS.map(s => [s.x + 43, s.y - 50, 0.85]),
+    hemi: [203, 520, 0.8],
+    vote: [118, 300, 0.75],
+    y28: [346, 240, 0.85],
+    slot: [300, 462, 0.85],
+  };
+  const mix = (a, b, f) => [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)];
+
+  function torchAt(t) {
+    // returns [x, y, scale, opacity]
+    if (t < 2.6) return [...TW.title, seg(t, 0.6, 1.1)];
+    if (t < 8.4) {
+      const st = [3.2, 4.4, 5.6, 6.8];
+      let p = mix(TW.title, TW.s[0], einout(seg(t, 2.6, 3.2)));
+      for (let i = 1; i < 4; i++) {
+        const f = einout(seg(t, st[i] - .55, st[i]));
+        if (f > 0) { p = mix(TW.s[i - 1], TW.s[i], f); p[1] -= Math.sin(f * Math.PI) * 30; }
+      }
+      return [...p, 1];
+    }
+    if (t < 11.0) return [...mix(TW.s[3], TW.hemi, einout(seg(t, 8.2, 8.8))), 1];
+    if (t < 13.6) return [...mix(TW.hemi, TW.vote, einout(seg(t, 10.8, 11.4))), 1];
+    if (t < 16.6) {
+      let p = mix(TW.vote, TW.y28, einout(seg(t, 13.4, 14.6)));
+      if (t > 15.0) p = mix(TW.y28, TW.slot, einout(seg(t, 15.0, 15.9)));
+      return [...p, 1];
+    }
+    return [...TW.slot, 1 - seg(t, 16.6, 17.0)];
+  }
+
+  function render(t) {
+    // Scene 1: 0 - 2.6
+    op(E.g1, 1 - seg(t, 2.3, 2.6));
+    op(E.t1k, seg(t, 0.1, 0.5));
+    op(E.t1a, seg(t, 0.25, 0.85)); E.t1a.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.25, 0.85))) * 14})`);
+    op(E.t1b, seg(t, 0.55, 1.15)); E.t1b.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.55, 1.15))) * 14})`);
+
+    // Scene 2: stair 2.6 - 8.4
+    op(E.g2, seg(t, 2.6, 2.9) * (1 - seg(t, 8.1, 8.4)));
+    const lands = [3.2, 4.4, 5.6, 6.8];
+    stepEls.forEach((g, i) => {
+      const a = eout(seg(t, lands[i] - .7, lands[i] - .2));
+      g.style.opacity = a.toFixed(3);
+      g.setAttribute("transform", `translate(0 ${((1 - a) * 18).toFixed(1)})`);
+    });
+    // checks fill as each stage is reached: Assembly 3 by 4.2, House 9 by 5.4, Senate 5 by 7.4
+    const win = [[3.2, 4.2], [4.4, 5.4], [5.6, 7.4]];
+    let idx = [0, 0, 0];
+    CH.forEach(c => {
+      const n = grp[c.gi], j = idx[c.gi]++;
+      const [a, b] = win[c.gi], s = a + (b - a) * j / n;
+      const f = seg(t, s, s + .15);
+      c.c.style.opacity = f.toFixed(3);
+      c.g.style.opacity = seg(t, 2.8, 3.1).toFixed(3);
+    });
+    op(E.winL, seg(t, 7.4, 7.8));
+
+    // Scene 3: hemicycle 8.4 - 11.0
+    op(E.g3, seg(t, 8.4, 8.7) * (1 - seg(t, 10.8, 11.0)));
+    op(E.h3k, seg(t, 8.5, 8.9));
+    SEATS.forEach(s => {
+      const on = s.i < 56 && t > 8.9 + s.i * 0.016;
+      s.node.setAttribute("fill", on ? "#5b8cff" : "#2a3350");
+    });
+    op(E.n56, seg(t, 9.6, 10.0)); op(E.n56b, seg(t, 9.8, 10.2));
+
+    // Scene 4: vote 11.0 - 13.6
+    op(E.g4, seg(t, 11.0, 11.3) * (1 - seg(t, 13.4, 13.6)));
+    op(E.h4k, seg(t, 11.1, 11.5));
+    VA.forEach((n, i) => n.style.opacity = seg(t, 11.5 + i * .025, 11.6 + i * .025).toFixed(3));
+    VB.forEach((n, i) => n.style.opacity = seg(t, 11.5 + i * .079, 11.6 + i * .079).toFixed(3));
+    op(E.vA, seg(t, 12.5, 12.8)); op(E.vAn, seg(t, 12.6, 12.9));
+    op(E.vB, seg(t, 12.5, 12.8)); op(E.vBn, seg(t, 12.6, 12.9));
+
+    // Scene 5: years 13.6 - 16.6
+    op(E.g5, seg(t, 13.6, 13.9) * (1 - seg(t, 16.3, 16.6)));
+    const pr = einout(seg(t, 13.8, 14.6));
+    E.prog.setAttribute("x2", (60 + 286 * pr).toFixed(1));
+    YR.forEach((g, i) => g.style.opacity = seg(t, 13.7 + i * .3, 14.0 + i * .3).toFixed(3));
+    op(E.nr, seg(t, 14.6, 14.9)); op(E.nrs, seg(t, 14.7, 15.0));
+    op(E.slot, seg(t, 14.9, 15.2));
+
+    // torch
+    const [tx, ty, ts, to] = torchAt(t);
+    E.torch.setAttribute("transform", `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${ts.toFixed(3)})`);
+    op(E.torch, to);
+    const lit = t < 0.6 ? 0 : eout(seg(t, 0.6, 1.3));
+    E.flame.setAttribute("d", flamePath(t, Math.max(lit, .001)));
+    E.flameIn.setAttribute("d", flamePath(t + .4, Math.max(lit * .5, .001)));
+    E.glow.style.opacity = (lit * (0.8 + 0.2 * Math.sin(t * 7))).toFixed(3);
+
+    // End card 16.6 - 19.5
+    op(E.endCard, seg(t, 16.7, 17.2));
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
