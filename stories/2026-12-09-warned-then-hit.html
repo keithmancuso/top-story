@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Warned, Then Hit</title>
+<meta name="claude:search" content="A short silent animated news explainer in portrait format. Riyadh's Kingdom Tower glows at night, a Houthi evacuation warning appears and people stream out, missiles arc in and most are shot down but one hits the tower's base, 13 wounded figures appear, and a skyline marks three Riyadh towers hit in three weeks. Night blue background with red and amber accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
+<style>
+/* Warned, Then Hit (2026-12-09). Houthis told people on Tue Dec 8 to evacuate Riyadh's 99-floor Kingdom Tower; around
+   1:20 a.m. Wed Dec 9 a projectile hit its lower part as other missiles were shot down; 13 wounded (7 Saudi, 6 foreign).
+   Earlier: Aramco bldg (Nov 8), PIF Tower (Nov 19, 24), Al Faisaliah (Dec 6). Truce collapsed in July.
+   Beats: title + tower -> Tuesday warning, people leave -> 1:20 a.m., missiles, some shot down, one hits -> 13 figures
+   -> skyline with 3 towers hit -> end card + sources. Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root {
+  --bg: #070b16; --ink: #f3efe6; --muted: #9aa3b5; --red: #ff4d4f; --amber: #f2b43c; --green: #3fbf7f; --gold: #ffd37a;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: #04060c; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #04060c; }
+#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
+  background: linear-gradient(180deg, #050814 0%, #0b1430 62%, #1a1a2c 100%); }
+.abs { position: absolute; }
+#sv { left: 0; top: 0; width: 432px; height: 768px; }
+svg text { font-family: var(--sans); }
+.k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.ttl { font: 800 50px var(--serif); fill: var(--ink); letter-spacing: -.01em; }
+.big { font: 800 44px var(--sans); fill: var(--ink); letter-spacing: -.01em; }
+.mid { font: 800 20px var(--sans); fill: var(--ink); letter-spacing: .06em; }
+.lbl { font: 700 13px var(--sans); letter-spacing: .14em; fill: var(--ink); }
+.sm { font: 600 12px var(--mono); letter-spacing: .06em; fill: var(--muted); }
+#endCard { left: 26px; top: 170px; width: 354px; text-align: center; opacity: 0; }
+#endCard .k2 { font: 700 12px var(--sans); letter-spacing: .22em; color: var(--muted); }
+#endCard .q { margin: 10px 0 0; font: 800 56px/1.02 var(--serif); color: var(--ink); }
+#endCard .q span { color: var(--red); }
+#endCard .line { margin: 22px auto 0; max-width: 260px; padding: 10px 14px; border: 1.5px solid var(--amber); border-radius: 6px;
+  font: 700 15px/1.35 var(--sans); color: var(--ink); letter-spacing: .06em; }
+#endCard .src { margin-top: 22px; padding-top: 12px; border-top: 1px solid #2a3248; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #7a8296; }
+#replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: rgba(7,11,22,.85); color: var(--ink); font: 700 14px var(--sans); letter-spacing: .08em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#replay[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<svg id="sv" class="abs" viewBox="0 0 432 768" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="tclip"><path id="tpath" d="M-46 0 C-44 -160 -32 -290 -16 -380 C-13 -330 -8 -272 0 -264 C8 -272 13 -330 16 -380 C32 -290 44 -160 46 0 Z"/></clipPath>
+    <radialGradient id="flashG"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffb347"/><stop offset="1" stop-color="#ff4d4f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowG"><stop offset="0" stop-color="#ffd37a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd37a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- stars (decoration) -->
+  <g id="stars"></g>
+  <!-- ground -->
+  <rect x="0" y="590" width="432" height="178" fill="#0a0d18"/>
+  <line x1="0" y1="590" x2="432" y2="590" stroke="#2a3248" stroke-width="1.5"/>
+
+  <!-- big tower -->
+  <g id="towerG" transform="translate(310 590)">
+    <ellipse cx="0" cy="-200" rx="120" ry="230" fill="url(#glowG)" id="tglow"/>
+    <use href="#tpath" fill="#121a33" stroke="#3a4a78" stroke-width="1.5"/>
+    <g clip-path="url(#tclip)"><g id="wins"></g>
+      <rect id="dark" x="-50" y="-205" width="100" height="70" fill="#06080f" opacity="0"/>
+    </g>
+    <rect id="bridge" x="-11" y="-336" width="22" height="5" rx="1" fill="#ffd37a"/>
+    <g id="people"></g>
+    <circle id="impact" cx="-28" cy="-170" r="60" fill="url(#flashG)" opacity="0"/>
+    <g id="shards"></g>
+  </g>
+
+  <!-- Scene 1 title -->
+  <g id="g1">
+    <text id="t1k" class="k" x="36" y="150">RIYADH · KINGDOM TOWER</text>
+    <text id="t1n" class="sm" x="36" y="176">99 FLOORS · 302 M</text>
+    <text id="t1a" class="ttl" x="34" y="300">Warned.</text>
+    <text id="t1b" class="ttl" x="34" y="356" fill="#ff4d4f" style="fill:#ff4d4f">Then hit.</text>
+  </g>
+
+  <!-- Scene 2 warning -->
+  <g id="g2">
+    <g id="chip2"><rect x="36" y="128" width="96" height="26" rx="13" fill="none" stroke="#9aa3b5" stroke-width="1.5"/>
+      <text class="k" x="84" y="146" text-anchor="middle" style="letter-spacing:.16em">TUESDAY</text></g>
+    <g id="card">
+      <rect x="36" y="176" width="190" height="112" rx="10" fill="#1a0c12" stroke="#ff4d4f" stroke-width="2"/>
+      <path d="M62 196 L80 228 L44 228 Z" fill="none" stroke="#ff4d4f" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="62" y1="207" x2="62" y2="218" stroke="#ff4d4f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="62" cy="223.5" r="1.8" fill="#ff4d4f"/>
+      <text class="k" x="92" y="217" style="letter-spacing:.12em;fill:#ffb3b3">HOUTHI</text>
+      <text class="k" x="92" y="233" style="letter-spacing:.12em;fill:#ffb3b3">WARNING</text>
+      <text class="mid" x="52" y="270" style="font-size:24px;letter-spacing:.08em">EVACUATE</text>
+    </g>
+    <path id="warnArrow" d="M226 232 C238 232 244 236 248 244" fill="none" stroke="#ff4d4f" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Scene 3 strike -->
+  <g id="g3">
+    <g id="chip3"><rect x="36" y="128" width="118" height="26" rx="13" fill="none" stroke="#9aa3b5" stroke-width="1.5"/>
+      <text class="k" x="95" y="146" text-anchor="middle" style="letter-spacing:.16em">WEDNESDAY</text></g>
+    <text id="clockT" class="big" x="34" y="208">~1:20 a.m.</text>
+    <g id="mis"></g>
+    <g id="lblDown"><text class="lbl" x="36" y="250">SOME SHOT DOWN</text></g>
+    <g id="lblThru"><text class="lbl" x="36" y="274" style="fill:#ff4d4f">ONE GOT THROUGH</text></g>
+  </g>
+
+  <!-- Scene 4 wounded -->
+  <g id="g4">
+    <text id="w13" class="ttl" x="216" y="214" text-anchor="middle" style="font-size:84px">13</text>
+    <text id="wK" class="k" x="216" y="244" text-anchor="middle">WOUNDED</text>
+    <g id="figs"></g>
+    <g id="leg">
+      <circle cx="110" cy="452" r="6" fill="#3fbf7f"/><text class="lbl" x="122" y="457">7 SAUDI</text>
+      <circle cx="224" cy="452" r="6" fill="#f2b43c"/><text class="lbl" x="236" y="457">6 FOREIGN</text>
+    </g>
+  </g>
+
+  <!-- Scene 5 skyline -->
+  <g id="g5">
+    <text id="h5" class="k" x="216" y="140" text-anchor="middle">RIYADH TOWERS HIT SINCE NOV.</text>
+    <g id="sky"></g>
+  </g>
+</svg>
+
+<div id="endCard" class="abs">
+  <div class="k2">KINGDOM TOWER</div>
+  <p class="q">Hit.<br><span>Standing.</span></p>
+  <div class="line">TRUCE BROKE IN JULY</div>
+  <div class="src">Sources: Saudi Civil Defense via AFP and CBS News; The National; Fox News; Houthi statements (Yahya Saree, Dec. 8). Al Jazeera, AP (earlier tower hits). Reports differ on intercept counts and impact time (1:20-1:27 a.m.).</div>
+  <div class="by">Animated by Claude</div>
+</div>
+<button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+
+<script>
+(() => {
+  const DUR = 19.5;
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = f => 1 - Math.pow(1 - f, 3);
+  const eio = f => f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+  const op = (el, v) => { el.style.opacity = clamp(v, 0, 1).toFixed(3); };
+  const win = (t, a, b, c, d) => seg(t, a, b) * (1 - seg(t, c, d));
+  const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // stars (decoration, kept in upper band but they're non-essential)
+  const ST = $("stars");
+  for (let i = 0; i < 60; i++) mk("circle", { cx: (rnd() * 432).toFixed(1), cy: (rnd() * 560).toFixed(1), r: (0.5 + rnd() * 0.9).toFixed(2), fill: "#cfd8ff", opacity: (0.15 + rnd() * 0.4).toFixed(2) }, ST);
+
+  // windows
+  const W = []; const WG = $("wins");
+  for (let y = -14; y > -262; y -= 8) for (let x = -42; x <= 38; x += 7) {
+    const n = mk("rect", { x, y, width: 4, height: 3, fill: "#ffd37a" }, WG); W.push({ n, x, y, r: rnd(), lowHit: y > -205 && y < -135 });
+  }
+  // evacuating people (in tower coords: base at y 0)
+  const P = []; const PG = $("people");
+  for (let i = 0; i < 12; i++) {
+    const g = mk("g", {}, PG); mk("circle", { cx: 0, cy: -13, r: 3, fill: "#dfe6f5" }, g); mk("rect", { x: -3, y: -9, width: 6, height: 9, rx: 2, fill: "#dfe6f5" }, g);
+    P.push({ g, start: 3.8 + i * 0.13, endX: -66 - i * 18 - rnd() * 6 });
+  }
+  // missiles: start bottom-left, quadratic arcs. last one hits tower at (245,530)
+  const MG = $("mis");
+  const MS = [
+    { p0: [44, 584], c: [70, 300], p1: [150, 330], tA: 7.0, tB: 8.1, hit: false },
+    { p0: [44, 584], c: [110, 250], p1: [200, 300], tA: 7.3, tB: 8.4, hit: false },
+    { p0: [44, 584], c: [60, 380], p1: [120, 400], tA: 7.6, tB: 8.6, hit: false },
+    { p0: [44, 584], c: [140, 300], p1: [212, 370], tA: 7.9, tB: 8.9, hit: false },
+    { p0: [44, 584], c: [120, 360], p1: [282, 420], tA: 8.6, tB: 9.8, hit: true },
+  ];
+  const qb = (m, f) => { const [a, b] = [m.p0, m.p1], c = m.c, u = 1 - f; return [u*u*a[0] + 2*u*f*c[0] + f*f*b[0], u*u*a[1] + 2*u*f*c[1] + f*f*b[1]]; };
+  MS.forEach(m => {
+    m.trail = mk("path", { d: "", fill: "none", stroke: m.hit ? "#ff4d4f" : "#ffb347", "stroke-width": 2, "stroke-linecap": "round", opacity: .9 }, MG);
+    m.head = mk("circle", { r: 3.2, fill: "#fff1c9" }, MG);
+    m.burst = mk("g", {}, MG);
+    mk("circle", { cx: 0, cy: 0, r: 16, fill: "url(#flashG)" }, m.burst);
+    mk("path", { d: "M-7 -7 L7 7 M7 -7 L-7 7", stroke: "#f3efe6", "stroke-width": 2.5, "stroke-linecap": "round" }, m.burst);
+    m.burst.setAttribute("transform", `translate(${m.p1[0]} ${m.p1[1]})`);
+  });
+  // shards
+  const SH = []; const SG = $("shards");
+  for (let i = 0; i < 18; i++) { const a = Math.PI * (0.6 + rnd() * 0.9), v = 30 + rnd() * 50; SH.push({ n: mk("rect", { width: 3, height: 3, fill: "#bfe1ff" }, SG), dx: Math.cos(a) * v, dy: -Math.abs(Math.sin(a)) * v * 0.9, rot: rnd() * 360 }); }
+
+  // 13 figures
+  const F = []; const FG = $("figs");
+  for (let i = 0; i < 13; i++) {
+    const row = i < 7 ? 0 : 1, col = row ? i - 7 : i, n = row ? 6 : 7;
+    const x = 216 + (col - (n - 1) / 2) * 44, y = row ? 410 : 330;
+    const g = mk("g", { transform: `translate(${x} ${y})` }, FG);
+    const c = row ? "#f2b43c" : "#3fbf7f";
+    mk("circle", { cx: 0, cy: -40, r: 9, fill: c }, g); mk("path", { d: "M-14 0 L-14 -16 Q-14 -27 0 -27 Q14 -27 14 -16 L14 0 Z", fill: c }, g);
+    F.push({ g, i });
+  }
+
+  // skyline (base y 540): PIF Tower (385 m), Al Faisaliah (267 m), Kingdom (302 m); scale 0.95 px/m
+  const SK = $("sky"); const base = 540, sc = 0.95;
+  const towers = [
+    { x: 66, name: "ARAMCO", date: "NOV 8", t: 13.9, shape: h => `M-18 0 L-18 ${-h} L18 ${-h} L18 0 Z`, h: 170 },
+    { x: 158, name: "PIF", date: "NOV 19, 24", t: 14.4, shape: h => `M-20 0 L-16 ${-h*0.9} L-6 ${-h} L6 ${-h} L16 ${-h*0.9} L20 0 Z`, h: 385 * sc },
+    { x: 250, name: "FAISALIAH", date: "DEC 6", t: 14.9, shape: h => `M-30 0 L-2 ${-h} L2 ${-h} L30 0 Z`, h: 267 * sc, ball: true },
+    { x: 342, name: "KINGDOM", date: "DEC 9", t: 15.4, shape: h => `M-22 0 C-21 ${-h*0.42} -15 ${-h*0.76} -8 ${-h} C-6 ${-h*0.87} -4 ${-h*0.71} 0 ${-h*0.69} C4 ${-h*0.71} 6 ${-h*0.87} 8 ${-h} C15 ${-h*0.76} 21 ${-h*0.42} 22 0 Z`, h: 302 * sc },
+  ];
+  towers.forEach(T => {
+    T.g = mk("g", { transform: `translate(${T.x} ${base})` }, SK);
+    T.body = mk("path", { d: T.shape(T.h), fill: "#121a33", stroke: "#3a4a78", "stroke-width": 1.5 }, T.g);
+    if (T.ball) T.ballN = mk("circle", { cx: 0, cy: -T.h * 0.78, r: 7, fill: "#1d2950", stroke: "#3a4a78", "stroke-width": 1.5 }, T.g);
+    T.ring = mk("circle", { cx: 0, cy: -T.h * 0.45, r: 20, fill: "none", stroke: "#ff4d4f", "stroke-width": 3 }, T.g);
+    T.dot = mk("circle", { cx: 0, cy: -T.h * 0.45, r: 6, fill: "#ff4d4f" }, T.g);
+    T.nm = mk("text", { x: 0, y: 24, "text-anchor": "middle", class: "sm", style: "font-size:11.5px;fill:#cfd6e6" }, T.g); T.nm.textContent = T.name;
+    T.dt = mk("text", { x: 0, y: 44, "text-anchor": "middle", class: "lbl", style: "fill:#ff4d4f" }, T.g); T.dt.textContent = T.date;
+  });
+
+  const E = {}; ["g1","g2","g3","g4","g5","t1k","t1n","t1a","t1b","towerG","tglow","bridge","chip2","card","warnArrow","chip3","clockT",
+    "lblDown","lblThru","impact","dark","w13","wK","leg","h5","endCard"].forEach(k => E[k] = $(k));
+
+  function render(t) {
+    // ---- tower (0 - 11)
+    const tIn = eout(seg(t, 0.0, 1.0));
+    op(E.towerG, tIn * (1 - seg(t, 10.6, 11.1)));
+    E.towerG.setAttribute("transform", `translate(310 ${(590 + (1 - tIn) * 30).toFixed(1)})`);
+    const hitT = 9.8;
+    W.forEach(w => {
+      let o = seg(t, 0.2 + w.r * 1.4, 0.5 + w.r * 1.4) * (0.35 + 0.65 * (w.r > 0.35 ? 1 : 0.3));
+      if (t > 3.6 && t < hitT) o *= 1 - 0.75 * seg(t, 3.8 + w.r * 2.2, 4.1 + w.r * 2.2); // lights go out as people leave
+      if (t >= hitT && w.lowHit) o = 0;
+      else if (t >= hitT) o *= 0.25 + 0.1 * Math.sin(t * 20 + w.r * 30) * (t < hitT + 0.6 ? 1 : 0);
+      w.n.setAttribute("opacity", clamp(o, 0, 1).toFixed(3));
+    });
+    op(E.tglow, seg(t, 0.4, 1.4) * (1 - 0.6 * seg(t, 4, 6)));
+    op(E.bridge, seg(t, 0.8, 1.2));
+    // people leave (scene 2)
+    P.forEach(p => { const f = eio(seg(t, p.start, p.start + 1.3)); const x = lerp(-38, p.endX, f);
+      p.g.setAttribute("transform", `translate(${x.toFixed(1)} 0)`); op(p.g, seg(t, p.start, p.start + 0.2) * (1 - seg(t, 6.2, 6.6))); });
+    // impact
+    const fi = seg(t, hitT, hitT + 0.15), fo = seg(t, hitT + 0.15, hitT + 1.0);
+    E.impact.setAttribute("opacity", (fi * (1 - fo)).toFixed(3));
+    E.impact.setAttribute("r", (lerp(10, 70, eout(seg(t, hitT, hitT + 0.5)))).toFixed(1));
+    E.dark.setAttribute("opacity", (0.8 * seg(t, hitT, hitT + 0.3)).toFixed(3));
+    const sf = seg(t, hitT, hitT + 1.1);
+    SH.forEach(s => { const e = eout(sf); const sx = -28 + s.dx * e, sy = -170 + s.dy * e + 70 * sf * sf; s.n.setAttribute("x", sx.toFixed(1)); s.n.setAttribute("y", sy.toFixed(1));
+      s.n.setAttribute("transform", `rotate(${(s.rot + 400 * sf).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})`);
+      s.n.setAttribute("opacity", (sf > 0 ? 1 - sf : 0).toFixed(3)); });
+    // shake
+    if (t > hitT && t < hitT + 0.4) { const k = (1 - seg(t, hitT, hitT + 0.4)) * 3; E.towerG.setAttribute("transform", `translate(${(310 + Math.sin(t * 90) * k).toFixed(1)} 590)`); }
+
+    // ---- Scene 1: 0 - 3.3
+    op(E.g1, 1 - seg(t, 3.0, 3.4));
+    op(E.t1k, seg(t, 0.3, 0.7)); op(E.t1n, seg(t, 0.5, 0.9));
+    op(E.t1a, seg(t, 0.7, 1.1)); op(E.t1b, seg(t, 1.4, 1.8));
+    E.t1a.style.transform = `translateY(${(1 - eout(seg(t, 0.7, 1.2))) * 16}px)`;
+    E.t1b.style.transform = `translateY(${(1 - eout(seg(t, 1.4, 1.9))) * 16}px)`;
+
+    // ---- Scene 2: 3.3 - 6.6 warning
+    op(E.g2, win(t, 3.3, 3.6, 6.3, 6.7));
+    op(E.chip2, seg(t, 3.3, 3.6));
+    const cIn = eout(seg(t, 3.5, 4.0)); op(E.card, cIn); E.card.style.transform = `translateY(${(1 - cIn) * -18}px)`;
+    const pulse = t > 4.0 && t < 6.3 ? 0.65 + 0.35 * Math.cos((t - 4.0) * 7) : 1;
+    E.card.querySelector("rect").setAttribute("stroke-opacity", pulse.toFixed(2));
+    op(E.warnArrow, seg(t, 3.9, 4.2));
+
+    // ---- Scene 3: 6.6 - 10.8 strike
+    op(E.g3, win(t, 6.6, 6.9, 10.5, 10.9));
+    op(E.chip3, seg(t, 6.6, 6.9)); op(E.clockT, seg(t, 6.75, 7.05));
+    MS.forEach(m => {
+      const f = seg(t, m.tA, m.tB); const n = 18, pts = [];
+      const tail = Math.max(0, f - 0.35);
+      for (let i = 0; i <= n; i++) { const q = qb(m, lerp(tail, f, i / n)); pts.push(q[0].toFixed(1) + " " + q[1].toFixed(1)); }
+      const live = t >= m.tA && t < m.tB;
+      m.trail.setAttribute("d", "M" + pts.join(" L")); m.trail.setAttribute("opacity", live ? 0.9 : 0);
+      const h = qb(m, f); m.head.setAttribute("cx", h[0].toFixed(1)); m.head.setAttribute("cy", h[1].toFixed(1)); m.head.setAttribute("opacity", live ? 1 : 0);
+      const b = m.hit ? 0 : seg(t, m.tB, m.tB + 0.12) * (1 - 0.55 * seg(t, m.tB + 0.5, m.tB + 0.9));
+      m.burst.setAttribute("opacity", b.toFixed(3));
+    });
+    op(E.lblDown, seg(t, 8.3, 8.6)); op(E.lblThru, seg(t, 9.85, 10.15));
+
+    // ---- Scene 4: 10.9 - 13.6 wounded
+    op(E.g4, win(t, 10.9, 11.2, 13.3, 13.7));
+    op(E.w13, seg(t, 11.0, 11.4)); op(E.wK, seg(t, 11.2, 11.5));
+    F.forEach(f => { const a = eout(seg(t, 11.3 + f.i * 0.09, 11.6 + f.i * 0.09)); op(f.g, a);
+      const [x, y] = f.g.getAttribute("transform").match(/[-\d.]+/g).slice(0, 2); f.g.setAttribute("transform", `translate(${x} ${(f.i < 7 ? 330 : 410) + (1 - a) * 14})`); });
+    op(E.leg, seg(t, 12.5, 12.8));
+
+    // ---- Scene 5: 13.6 - 16.8 skyline
+    op(E.g5, win(t, 13.6, 13.9, 16.6, 17.0));
+    op(E.h5, seg(t, 13.7, 14.0));
+    towers.forEach((T, i) => {
+      const a = eout(seg(t, 13.6 + i * 0.12, 14.0 + i * 0.12)); op(T.g, a);
+      T.g.setAttribute("transform", `translate(${T.x} ${(base + (1 - a) * 20).toFixed(1)})`);
+      const h = seg(t, T.t, T.t + 0.25);
+      T.ring.setAttribute("opacity", h.toFixed(3)); T.ring.setAttribute("r", lerp(34, 18, eout(h)).toFixed(1));
+      op(T.dot, h); op(T.dt, seg(t, T.t + 0.1, T.t + 0.35));
+      T.body.setAttribute("stroke", h > 0.5 ? "#ff4d4f" : "#3a4a78");
+    });
+
+    // ---- End card 16.9 - 19.5
+    op(E.endCard, seg(t, 17.0, 17.5));
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>

@@ -2,214 +2,140 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Shutdown Memo</title>
-<meta name="claude:search" content="A short silent animated news explainer in portrait format. A calendar and clock count down to a Friday funding deadline, a Senate dot grid shows the 60 votes needed, a draft memo ticks two boxes, a supply pipe to Ukraine is shut by a valve, and a dot grid shows US troops in Europe against a legal floor. Dark background with red, blue and amber accents.">
+<title>Warned, Then Hit</title>
+<meta name="claude:search" content="A short silent animated news explainer in portrait format. Riyadh's Kingdom Tower glows at night, a Houthi evacuation warning appears and people stream out, missiles arc in and most are shot down but one hits the tower's base, 13 wounded figures appear, and a skyline marks three Riyadh towers hit in three weeks. Night blue background with red and amber accents.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
 <style>
-/* The Shutdown Memo (2026-12-08). US funding runs out 11:59 p.m. Fri Dec 11. A bill needs 60 Senate votes (53 R, so
-   7+ Democrats), and Democrats want Iran war limits. A draft Hegseth memo would, if the government shuts down, halt US
-   military support for Ukraine and pull some of the ~80,000 US troops from Europe (law sets a 76,000 floor).
-   Beats: title -> calendar + clock + funding bar -> Senate 10x10 grid, 60 line, price tag -> draft memo with two ticks
-   -> supply pipe to Ukraine, valve shuts -> 80 troop dots, 76,000 floor, "how many?" -> end card + sources.
-   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+/* Warned, Then Hit (2026-12-09). Houthis told people on Tue Dec 8 to evacuate Riyadh's 99-floor Kingdom Tower; around
+   1:20 a.m. Wed Dec 9 a projectile hit its lower part as other missiles were shot down; 13 wounded (7 Saudi, 6 foreign).
+   Earlier: Aramco bldg (Nov 8), PIF Tower (Nov 19, 24), Al Faisaliah (Dec 6). Truce collapsed in July.
+   Beats: title + tower -> Tuesday warning, people leave -> 1:20 a.m., missiles, some shot down, one hits -> 13 figures
+   -> skyline with 3 towers hit -> end card + sources. Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
 :root {
-  --bg: #0b0d12; --ink: #f3efe6; --muted: #9aa0ad; --dim: #2a2f3a;
-  --red: #e5484d; --blue: #4c7dff; --amber: #f2b43c; --paper: #ece6d8; --uablue: #1f6fd6; --uayel: #f7d23a;
+  --bg: #070b16; --ink: #f3efe6; --muted: #9aa3b5; --red: #ff4d4f; --amber: #f2b43c; --green: #3fbf7f; --gold: #ffd37a;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   --serif: "Fraunces", Georgia, serif;
   color-scheme: dark;
 }
 html, body { height: 100%; margin: 0; }
-body { background: #07080c; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
-#wrap { position: fixed; inset: 0; overflow: hidden; background: #07080c; }
+body { background: #04060c; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #04060c; }
 #stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
-  background: radial-gradient(110% 65% at 50% 44%, #171b25 0%, #0b0d12 72%); }
+  background: linear-gradient(180deg, #050814 0%, #0b1430 62%, #1a1a2c 100%); }
 .abs { position: absolute; }
 #sv { left: 0; top: 0; width: 432px; height: 768px; }
 svg text { font-family: var(--sans); }
 .k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
 .ttl { font: 800 50px var(--serif); fill: var(--ink); letter-spacing: -.01em; }
-.lbl { font: 700 12px var(--sans); letter-spacing: .16em; fill: var(--muted); }
-.big { font: 800 52px var(--sans); fill: var(--ink); letter-spacing: -.02em; }
-.mid { font: 800 22px var(--sans); fill: var(--ink); letter-spacing: .04em; }
+.big { font: 800 44px var(--sans); fill: var(--ink); letter-spacing: -.01em; }
+.mid { font: 800 20px var(--sans); fill: var(--ink); letter-spacing: .06em; }
+.lbl { font: 700 13px var(--sans); letter-spacing: .14em; fill: var(--ink); }
 .sm { font: 600 12px var(--mono); letter-spacing: .06em; fill: var(--muted); }
-.memo { font: 700 14.5px var(--sans); fill: #1a1c22; letter-spacing: .03em; }
-.memok { font: 700 11.5px var(--mono); fill: #5a5648; letter-spacing: .12em; }
-#endCard { left: 26px; top: 176px; width: 354px; text-align: center; opacity: 0; }
+#endCard { left: 26px; top: 170px; width: 354px; text-align: center; opacity: 0; }
 #endCard .k2 { font: 700 12px var(--sans); letter-spacing: .22em; color: var(--muted); }
-#endCard .q { margin: 10px 0 0; font: 800 58px/1.0 var(--serif); color: var(--ink); }
-#endCard .q span { color: var(--amber); }
-#endCard .line { margin: 22px auto 0; max-width: 250px; padding: 10px 14px; border: 1.5px solid var(--amber); border-radius: 6px;
-  font: 700 16px/1.35 var(--sans); color: var(--ink); letter-spacing: .06em; }
-#endCard .src { margin-top: 24px; padding-top: 12px; border-top: 1px solid #2a2f3a; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
-#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #767c89; }
+#endCard .q { margin: 10px 0 0; font: 800 56px/1.02 var(--serif); color: var(--ink); }
+#endCard .q span { color: var(--red); }
+#endCard .line { margin: 22px auto 0; max-width: 260px; padding: 10px 14px; border: 1.5px solid var(--amber); border-radius: 6px;
+  font: 700 15px/1.35 var(--sans); color: var(--ink); letter-spacing: .06em; }
+#endCard .src { margin-top: 22px; padding-top: 12px; border-top: 1px solid #2a3248; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #7a8296; }
 #replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
-  border: 1.5px solid var(--ink); background: rgba(11,13,18,.85); color: var(--ink); font: 600 13px/1 var(--sans);
-  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  border: 1.5px solid var(--ink); background: rgba(7,11,22,.85); color: var(--ink); font: 700 14px var(--sans); letter-spacing: .08em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #replay[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
-  <svg id="sv" class="abs" viewBox="0 0 432 768">
-    <defs>
-      <clipPath id="barClip"><rect id="barFill" x="66" y="548" width="274" height="16" rx="3"/></clipPath>
-    </defs>
+<svg id="sv" class="abs" viewBox="0 0 432 768" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="tclip"><path id="tpath" d="M-46 0 C-44 -160 -32 -290 -16 -380 C-13 -330 -8 -272 0 -264 C8 -272 13 -330 16 -380 C32 -290 44 -160 46 0 Z"/></clipPath>
+    <radialGradient id="flashG"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffb347"/><stop offset="1" stop-color="#ff4d4f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowG"><stop offset="0" stop-color="#ffd37a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd37a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- stars (decoration) -->
+  <g id="stars"></g>
+  <!-- ground -->
+  <rect x="0" y="590" width="432" height="178" fill="#0a0d18"/>
+  <line x1="0" y1="590" x2="432" y2="590" stroke="#2a3248" stroke-width="1.5"/>
 
-    <!-- persistent "IF SHUTDOWN" pill (scenes 5-6) -->
-    <g id="pill">
-      <rect x="143" y="122" width="120" height="26" rx="13" fill="none" stroke="#e5484d" stroke-width="1.5"/>
-      <text class="lbl" x="203" y="139.5" text-anchor="middle" style="fill:#e5484d">IF SHUTDOWN</text>
+  <!-- big tower -->
+  <g id="towerG" transform="translate(310 590)">
+    <ellipse cx="0" cy="-200" rx="120" ry="230" fill="url(#glowG)" id="tglow"/>
+    <use href="#tpath" fill="#121a33" stroke="#3a4a78" stroke-width="1.5"/>
+    <g clip-path="url(#tclip)"><g id="wins"></g>
+      <rect id="dark" x="-50" y="-205" width="100" height="70" fill="#06080f" opacity="0"/>
     </g>
+    <rect id="bridge" x="-11" y="-336" width="22" height="5" rx="1" fill="#ffd37a"/>
+    <g id="people"></g>
+    <circle id="impact" cx="-28" cy="-170" r="60" fill="url(#flashG)" opacity="0"/>
+    <g id="shards"></g>
+  </g>
 
-    <!-- Scene 1: title -->
-    <g id="g1">
-      <g id="domeW" transform="translate(0 -60)"><g id="dome" fill="none" stroke="#3a4150" stroke-width="2">
-        <path d="M118 470 H288 M128 470 V430 H278 V470 M140 430 V410 H266 V430 M150 410 Q150 330 203 316 Q256 330 256 410 M203 316 V290 M196 290 H210"/>
-        <path d="M162 470 V440 M182 470 V440 M203 470 V440 M224 470 V440 M244 470 V440" />
-      </g></g>
-      <text id="t1k" class="k" x="203" y="180" text-anchor="middle">PENTAGON · DEC 8</text>
-      <text id="t1a" class="ttl" x="203" y="490" text-anchor="middle">The Shutdown</text>
-      <text id="t1b" class="ttl" x="203" y="550" text-anchor="middle" style="fill:#f2b43c;font-size:60px">Memo</text>
+  <!-- Scene 1 title -->
+  <g id="g1">
+    <text id="t1k" class="k" x="36" y="150">RIYADH · KINGDOM TOWER</text>
+    <text id="t1n" class="sm" x="36" y="176">99 FLOORS · 302 M</text>
+    <text id="t1a" class="ttl" x="34" y="300">Warned.</text>
+    <text id="t1b" class="ttl" x="34" y="356" fill="#ff4d4f" style="fill:#ff4d4f">Then hit.</text>
+  </g>
+
+  <!-- Scene 2 warning -->
+  <g id="g2">
+    <g id="chip2"><rect x="36" y="128" width="96" height="26" rx="13" fill="none" stroke="#9aa3b5" stroke-width="1.5"/>
+      <text class="k" x="84" y="146" text-anchor="middle" style="letter-spacing:.16em">TUESDAY</text></g>
+    <g id="card">
+      <rect x="36" y="176" width="190" height="112" rx="10" fill="#1a0c12" stroke="#ff4d4f" stroke-width="2"/>
+      <path d="M62 196 L80 228 L44 228 Z" fill="none" stroke="#ff4d4f" stroke-width="3" stroke-linejoin="round"/>
+      <line x1="62" y1="207" x2="62" y2="218" stroke="#ff4d4f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="62" cy="223.5" r="1.8" fill="#ff4d4f"/>
+      <text class="k" x="92" y="217" style="letter-spacing:.12em;fill:#ffb3b3">HOUTHI</text>
+      <text class="k" x="92" y="233" style="letter-spacing:.12em;fill:#ffb3b3">WARNING</text>
+      <text class="mid" x="52" y="270" style="font-size:24px;letter-spacing:.08em">EVACUATE</text>
     </g>
+    <path id="warnArrow" d="M226 232 C238 232 244 236 248 244" fill="none" stroke="#ff4d4f" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
 
-    <!-- Scene 2: deadline -->
-    <g id="g2">
-      <g id="cal">
-        <rect x="143" y="150" width="120" height="132" rx="10" fill="#f3efe6"/>
-        <path d="M143 160 Q143 150 153 150 H253 Q263 150 263 160 V184 H143 Z" fill="#e5484d"/>
-        <text x="203" y="173" text-anchor="middle" style="font:800 14px var(--sans);letter-spacing:.2em;fill:#fff">DEC</text>
-        <text id="calDay" x="203" y="248" text-anchor="middle" style="font:800 58px var(--sans);fill:#14161b;letter-spacing:-.02em">11</text>
-        <text x="203" y="272" text-anchor="middle" style="font:700 12px var(--sans);letter-spacing:.2em;fill:#6b6658">FRI</text>
-      </g>
-      <g id="clock">
-        <circle cx="203" cy="378" r="56" fill="none" stroke="#f3efe6" stroke-width="3"/>
-        <g id="ticks"></g>
-        <line id="hh" x1="203" y1="378" x2="203" y2="346" stroke="#f3efe6" stroke-width="5" stroke-linecap="round"/>
-        <line id="mh" x1="203" y1="378" x2="203" y2="332" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="203" cy="378" r="5" fill="#e5484d"/>
-      </g>
-      <text id="time" class="mid" x="203" y="476" text-anchor="middle" style="font-size:30px">11:59 PM</text>
-      <text id="fundL" class="lbl" x="66" y="538">FUNDING ENDS</text>
-      <rect x="66" y="548" width="274" height="16" rx="3" fill="none" stroke="#3a4150" stroke-width="1.5"/>
-      <rect x="66" y="548" width="274" height="16" rx="3" fill="#4fbf7a" clip-path="url(#barClip)" id="barCol"/>
+  <!-- Scene 3 strike -->
+  <g id="g3">
+    <g id="chip3"><rect x="36" y="128" width="118" height="26" rx="13" fill="none" stroke="#9aa3b5" stroke-width="1.5"/>
+      <text class="k" x="95" y="146" text-anchor="middle" style="letter-spacing:.16em">WEDNESDAY</text></g>
+    <text id="clockT" class="big" x="34" y="208">~1:20 a.m.</text>
+    <g id="mis"></g>
+    <g id="lblDown"><text class="lbl" x="36" y="250">SOME SHOT DOWN</text></g>
+    <g id="lblThru"><text class="lbl" x="36" y="274" style="fill:#ff4d4f">ONE GOT THROUGH</text></g>
+  </g>
+
+  <!-- Scene 4 wounded -->
+  <g id="g4">
+    <text id="w13" class="ttl" x="216" y="214" text-anchor="middle" style="font-size:84px">13</text>
+    <text id="wK" class="k" x="216" y="244" text-anchor="middle">WOUNDED</text>
+    <g id="figs"></g>
+    <g id="leg">
+      <circle cx="110" cy="452" r="6" fill="#3fbf7f"/><text class="lbl" x="122" y="457">7 SAUDI</text>
+      <circle cx="224" cy="452" r="6" fill="#f2b43c"/><text class="lbl" x="236" y="457">6 FOREIGN</text>
     </g>
+  </g>
 
-    <!-- Scene 3: Senate -->
-    <g id="g3">
-      <text id="h3k" class="lbl" x="203" y="140" text-anchor="middle">SENATE</text>
-      <g id="sen"></g>
-      <g id="l60">
-        <line x1="80" y1="306" x2="330" y2="306" stroke="#f3efe6" stroke-width="2" stroke-dasharray="5 4"/>
-        <text class="sm" x="344" y="310" style="fill:#f3efe6">60</text>
-      </g>
-      <text id="n60" class="big" x="203" y="474" text-anchor="middle">60</text>
-      <text id="n60l" class="lbl" x="203" y="498" text-anchor="middle">VOTES NEEDED</text>
-      <text id="n53" class="mid" x="203" y="420" text-anchor="middle" style="font-size:18px"><tspan style="fill:#e5484d">53 R</tspan>&#160;+&#160;<tspan style="fill:#4c7dff">7 D?</tspan></text>
-      <g id="price">
-        <rect x="60" y="522" width="286" height="54" rx="8" fill="rgba(76,125,255,.08)" stroke="#4c7dff" stroke-width="1.5"/>
-        <g transform="translate(92 549)">
-          <path d="M-14 2 L14 -2 L16 0 L14 2 L-14 -2 M-2 -1 L-9 -12 L-5 -12 L6 -1 M-2 1 L-9 12 L-5 12 L6 1 M-13 0 L-17 -6 L-15 -6 L-10 0 L-15 6 L-17 6 Z" fill="#f3efe6" stroke="#f3efe6" stroke-width="1.5" stroke-linejoin="round"/>
-          <circle r="19" fill="none" stroke="#e5484d" stroke-width="3"/>
-          <line x1="-13" y1="13" x2="13" y2="-13" stroke="#e5484d" stroke-width="3"/>
-        </g>
-        <text x="124" y="544" class="lbl" style="fill:#9aa0ad;font-size:11px">DEMOCRATS' PRICE</text>
-        <text x="124" y="564" style="font:800 16px var(--sans);fill:#f3efe6;letter-spacing:.04em">IRAN WAR LIMITS</text>
-      </g>
-    </g>
+  <!-- Scene 5 skyline -->
+  <g id="g5">
+    <text id="h5" class="k" x="216" y="140" text-anchor="middle">RIYADH TOWERS HIT SINCE NOV.</text>
+    <g id="sky"></g>
+  </g>
+</svg>
 
-    <!-- Scene 4: memo -->
-    <g id="g4">
-      <g id="memoG">
-        <rect x="58" y="160" width="290" height="330" rx="4" fill="#ece6d8"/>
-        <text class="memok" x="82" y="196">HEGSETH MEMO</text>
-        <line x1="82" y1="210" x2="324" y2="210" stroke="#b9b09b" stroke-width="1"/>
-        <text x="82" y="250" style="font:800 22px var(--serif);fill:#1a1c22">If shutdown:</text>
-        <g id="row1">
-          <rect x="82" y="282" width="22" height="22" rx="3" fill="none" stroke="#1a1c22" stroke-width="2"/>
-          <path id="ck1" d="M86 293 L92 299 L101 286" fill="none" stroke="#c4302b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text class="memo" x="116" y="299">HALT UKRAINE AID</text>
-        </g>
-        <g id="row2">
-          <rect x="82" y="330" width="22" height="22" rx="3" fill="none" stroke="#1a1c22" stroke-width="2"/>
-          <path id="ck2" d="M86 341 L92 347 L101 334" fill="none" stroke="#c4302b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text class="memo" x="116" y="347">PULL SOME TROOPS</text>
-          <text class="memo" x="116" y="367">FROM EUROPE</text>
-        </g>
-        <line x1="82" y1="450" x2="230" y2="450" stroke="#1a1c22" stroke-width="1.2" stroke-dasharray="3 3"/>
-      </g>
-      <g id="stamp" transform="translate(276 420) rotate(-14)">
-        <rect x="-58" y="-22" width="116" height="44" rx="4" fill="none" stroke="#e5484d" stroke-width="3"/>
-        <text x="0" y="9" text-anchor="middle" style="font:800 26px var(--mono);fill:#e5484d;letter-spacing:.12em">DRAFT</text>
-      </g>
-    </g>
-
-    <!-- Scene 5: supply pipe -->
-    <g id="g5">
-      <rect x="66" y="282" width="270" height="20" rx="10" fill="#1b2029" stroke="#3a4150" stroke-width="1.5"/>
-      <rect id="pipeR" x="214" y="285" width="118" height="14" rx="7" fill="#2b3a5a"/>
-      <rect id="pipeL" x="70" y="285" width="128" height="14" rx="7" fill="#2b3a5a"/>
-      <g transform="translate(48 292)">
-        <rect x="-20" y="-16" width="40" height="32" rx="4" fill="#f3efe6"/>
-        <text x="0" y="5" text-anchor="middle" style="font:800 14px var(--sans);fill:#14161b;letter-spacing:.04em">US</text>
-      </g>
-      <g transform="translate(358 292)">
-        <rect x="-20" y="-16" width="40" height="16" fill="#1f6fd6"/>
-        <rect x="-20" y="0" width="40" height="16" fill="#f7d23a"/>
-      </g>
-      <g id="flow"></g>
-      <g id="valve" transform="translate(206 292)">
-        <circle r="17" fill="#0b0d12" stroke="#f3efe6" stroke-width="2.5"/>
-        <g id="vh"><rect x="-3" y="-30" width="6" height="26" rx="3" fill="#f3efe6"/><rect x="-14" y="-34" width="28" height="7" rx="3.5" fill="#f3efe6"/></g>
-        <line id="vbar" x1="-10" y1="0" x2="10" y2="0" stroke="#f3efe6" stroke-width="4" stroke-linecap="round"/>
-      </g>
-      <g id="legend">
-        <g transform="translate(96 382)"><use href="#icShell"/></g>
-        <g transform="translate(203 382)"><use href="#icEye"/></g>
-        <g transform="translate(310 382)"><use href="#icTruck"/></g>
-        <text class="lbl" x="96" y="426" text-anchor="middle">ARMS</text>
-        <text class="lbl" x="203" y="426" text-anchor="middle">INTEL</text>
-        <text class="lbl" x="310" y="426" text-anchor="middle">LOGISTICS</text>
-      </g>
-      <text id="halt" class="big" x="203" y="520" text-anchor="middle" style="fill:#e5484d;font-size:44px;letter-spacing:.06em">HALT</text>
-    </g>
-
-    <!-- Scene 6: troops -->
-    <g id="g6">
-      <text class="lbl" x="203" y="190" text-anchor="middle">U.S. TROOPS IN EUROPE</text>
-      <g id="troops"></g>
-      <path id="floorLine" d="" fill="none" stroke="#f2b43c" stroke-width="2" stroke-dasharray="4 3"/>
-      <text id="n80" class="big" x="203" y="462" text-anchor="middle">≈80,000</text>
-      <text id="per" class="sm" x="380" y="408" text-anchor="end">● = 1,000</text>
-      <text id="floorT" class="lbl" x="203" y="490" text-anchor="middle" style="fill:#f2b43c">LEGAL FLOOR 76,000</text>
-      <text id="howMany" class="mid" x="203" y="552" text-anchor="middle">HOW MANY? <tspan style="fill:#9aa0ad">NOT SAID</tspan></text>
-    </g>
-
-    <!-- icon symbols -->
-    <symbol id="icShell" viewBox="-14 -20 28 40" width="28" height="40" x="-14" y="-20" overflow="visible">
-      <path d="M-7 18 V-4 Q-7 -18 0 -20 Q7 -18 7 -4 V18 Z" fill="#f3efe6"/><rect x="-8" y="10" width="16" height="4" fill="#9aa0ad"/>
-    </symbol>
-    <symbol id="icEye" viewBox="-20 -14 40 28" width="40" height="28" x="-20" y="-14" overflow="visible">
-      <path d="M-19 0 Q0 -20 19 0 Q0 20 -19 0 Z" fill="none" stroke="#f3efe6" stroke-width="3"/><circle r="6" fill="#f3efe6"/>
-    </symbol>
-    <symbol id="icTruck" viewBox="-20 -14 40 28" width="40" height="28" x="-20" y="-14" overflow="visible">
-      <rect x="-19" y="-11" width="24" height="18" rx="2" fill="#f3efe6"/><path d="M6 -5 H13 L19 1 V7 H6 Z" fill="#f3efe6"/>
-      <circle cx="-11" cy="10" r="4" fill="#0b0d12" stroke="#f3efe6" stroke-width="2.5"/><circle cx="11" cy="10" r="4" fill="#0b0d12" stroke="#f3efe6" stroke-width="2.5"/>
-    </symbol>
-  </svg>
-
-  <div id="endCard" class="abs">
-    <div class="k2">DEADLINE</div>
-    <p class="q">Friday<br><span>11:59 p.m.</span></p>
-    <div class="line">DEAL OR SHUTDOWN</div>
-    <div class="src">Sources: CBS News, ABC News, The Hill, Reuters (draft memo, Dec. 7-8); AP; FY2026 NDAA (76,000 floor). Senate needs 7+ Democrats.</div>
-    <div class="by">Animated by Claude</div>
-  </div>
-  <button id="replay" hidden>&#8635; Replay</button>
+<div id="endCard" class="abs">
+  <div class="k2">KINGDOM TOWER</div>
+  <p class="q">Hit.<br><span>Standing.</span></p>
+  <div class="line">TRUCE BROKE IN JULY</div>
+  <div class="src">Sources: Saudi Civil Defense via AFP and CBS News; The National; Fox News; Houthi statements (Yahya Saree, Dec. 8). Al Jazeera, AP (earlier tower hits). Reports differ on intercept counts and impact time (1:20-1:27 a.m.).</div>
+  <div class="by">Animated by Claude</div>
+</div>
+<button id="replay" hidden>&#8635; Replay</button>
 </div></div>
 
 <script>
@@ -224,131 +150,160 @@ svg text { font-family: var(--sans); }
   const eio = f => f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
   const op = (el, v) => { el.style.opacity = clamp(v, 0, 1).toFixed(3); };
   const win = (t, a, b, c, d) => seg(t, a, b) * (1 - seg(t, c, d));
-  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  // clock ticks
-  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6;
-    mk("line", { x1: 203 + 46 * Math.sin(a), y1: 378 - 46 * Math.cos(a), x2: 203 + 52 * Math.sin(a), y2: 378 - 52 * Math.cos(a), stroke: "#9aa0ad", "stroke-width": 2 }, $("ticks")); }
+  // stars (decoration, kept in upper band but they're non-essential)
+  const ST = $("stars");
+  for (let i = 0; i < 60; i++) mk("circle", { cx: (rnd() * 432).toFixed(1), cy: (rnd() * 560).toFixed(1), r: (0.5 + rnd() * 0.9).toFixed(2), fill: "#cfd8ff", opacity: (0.15 + rnd() * 0.4).toFixed(2) }, ST);
 
-  // Senate grid 10x10: 0-52 R, 53-59 D (needed), 60-99 D
-  const SEN = [];
-  for (let i = 0; i < 100; i++) { const r = Math.floor(i / 10), c = i % 10;
-    SEN.push({ i, node: mk("circle", { cx: 86 + c * 26, cy: 166 + r * 23, r: 8 }, $("sen")) }); }
+  // windows
+  const W = []; const WG = $("wins");
+  for (let y = -14; y > -262; y -= 8) for (let x = -42; x <= 38; x += 7) {
+    const n = mk("rect", { x, y, width: 4, height: 3, fill: "#ffd37a" }, WG); W.push({ n, x, y, r: rnd(), lowHit: y > -205 && y < -135 });
+  }
+  // evacuating people (in tower coords: base at y 0)
+  const P = []; const PG = $("people");
+  for (let i = 0; i < 12; i++) {
+    const g = mk("g", {}, PG); mk("circle", { cx: 0, cy: -13, r: 3, fill: "#dfe6f5" }, g); mk("rect", { x: -3, y: -9, width: 6, height: 9, rx: 2, fill: "#dfe6f5" }, g);
+    P.push({ g, start: 3.8 + i * 0.13, endX: -66 - i * 18 - rnd() * 6 });
+  }
+  // missiles: start bottom-left, quadratic arcs. last one hits tower at (245,530)
+  const MG = $("mis");
+  const MS = [
+    { p0: [44, 584], c: [70, 300], p1: [150, 330], tA: 7.0, tB: 8.1, hit: false },
+    { p0: [44, 584], c: [110, 250], p1: [200, 300], tA: 7.3, tB: 8.4, hit: false },
+    { p0: [44, 584], c: [60, 380], p1: [120, 400], tA: 7.6, tB: 8.6, hit: false },
+    { p0: [44, 584], c: [140, 300], p1: [212, 370], tA: 7.9, tB: 8.9, hit: false },
+    { p0: [44, 584], c: [120, 360], p1: [282, 420], tA: 8.6, tB: 9.8, hit: true },
+  ];
+  const qb = (m, f) => { const [a, b] = [m.p0, m.p1], c = m.c, u = 1 - f; return [u*u*a[0] + 2*u*f*c[0] + f*f*b[0], u*u*a[1] + 2*u*f*c[1] + f*f*b[1]]; };
+  MS.forEach(m => {
+    m.trail = mk("path", { d: "", fill: "none", stroke: m.hit ? "#ff4d4f" : "#ffb347", "stroke-width": 2, "stroke-linecap": "round", opacity: .9 }, MG);
+    m.head = mk("circle", { r: 3.2, fill: "#fff1c9" }, MG);
+    m.burst = mk("g", {}, MG);
+    mk("circle", { cx: 0, cy: 0, r: 16, fill: "url(#flashG)" }, m.burst);
+    mk("path", { d: "M-7 -7 L7 7 M7 -7 L-7 7", stroke: "#f3efe6", "stroke-width": 2.5, "stroke-linecap": "round" }, m.burst);
+    m.burst.setAttribute("transform", `translate(${m.p1[0]} ${m.p1[1]})`);
+  });
+  // shards
+  const SH = []; const SG = $("shards");
+  for (let i = 0; i < 18; i++) { const a = Math.PI * (0.6 + rnd() * 0.9), v = 30 + rnd() * 50; SH.push({ n: mk("rect", { width: 3, height: 3, fill: "#bfe1ff" }, SG), dx: Math.cos(a) * v, dy: -Math.abs(Math.sin(a)) * v * 0.9, rot: rnd() * 360 }); }
 
-  // troops 10x8
-  const TR = [];
-  for (let i = 0; i < 80; i++) { const r = Math.floor(i / 10), c = i % 10;
-    TR.push({ i, x: 86 + c * 26, y: 216 + r * 23, node: mk("circle", { cx: 86 + c * 26, cy: 216 + r * 23, r: 8 }, $("troops")) }); }
-  // floor line: below dot 76 (index 75) -> under row 6 cols 6-9 then up, i.e. boundary between 76 and 77
-  // dots 76..79 sit in row 7 cols 6..9
-  (() => { const y7top = 216 + 7 * 23 - 11.5, y7bot = 216 + 7 * 23 + 11.5, xs = 86 + 6 * 26 - 13, xe = 86 + 9 * 26 + 13;
-    $("floorLine").setAttribute("d", `M${xs} ${y7bot} V${y7top} H${xe}`); })();
+  // 13 figures
+  const F = []; const FG = $("figs");
+  for (let i = 0; i < 13; i++) {
+    const row = i < 7 ? 0 : 1, col = row ? i - 7 : i, n = row ? 6 : 7;
+    const x = 216 + (col - (n - 1) / 2) * 44, y = row ? 410 : 330;
+    const g = mk("g", { transform: `translate(${x} ${y})` }, FG);
+    const c = row ? "#f2b43c" : "#3fbf7f";
+    mk("circle", { cx: 0, cy: -40, r: 9, fill: c }, g); mk("path", { d: "M-14 0 L-14 -16 Q-14 -27 0 -27 Q14 -27 14 -16 L14 0 Z", fill: c }, g);
+    F.push({ g, i });
+  }
 
-  // flow icons
-  const FLOW = ["icShell", "icEye", "icTruck", "icShell", "icEye", "icTruck"].map((id, k) => {
-    const g = mk("g", {}, $("flow")); const u = mk("use", { href: "#" + id }, g); return { g, k }; });
+  // skyline (base y 540): PIF Tower (385 m), Al Faisaliah (267 m), Kingdom (302 m); scale 0.95 px/m
+  const SK = $("sky"); const base = 540, sc = 0.95;
+  const towers = [
+    { x: 66, name: "ARAMCO", date: "NOV 8", t: 13.9, shape: h => `M-18 0 L-18 ${-h} L18 ${-h} L18 0 Z`, h: 170 },
+    { x: 158, name: "PIF", date: "NOV 19, 24", t: 14.4, shape: h => `M-20 0 L-16 ${-h*0.9} L-6 ${-h} L6 ${-h} L16 ${-h*0.9} L20 0 Z`, h: 385 * sc },
+    { x: 250, name: "FAISALIAH", date: "DEC 6", t: 14.9, shape: h => `M-30 0 L-2 ${-h} L2 ${-h} L30 0 Z`, h: 267 * sc, ball: true },
+    { x: 342, name: "KINGDOM", date: "DEC 9", t: 15.4, shape: h => `M-22 0 C-21 ${-h*0.42} -15 ${-h*0.76} -8 ${-h} C-6 ${-h*0.87} -4 ${-h*0.71} 0 ${-h*0.69} C4 ${-h*0.71} 6 ${-h*0.87} 8 ${-h} C15 ${-h*0.76} 21 ${-h*0.42} 22 0 Z`, h: 302 * sc },
+  ];
+  towers.forEach(T => {
+    T.g = mk("g", { transform: `translate(${T.x} ${base})` }, SK);
+    T.body = mk("path", { d: T.shape(T.h), fill: "#121a33", stroke: "#3a4a78", "stroke-width": 1.5 }, T.g);
+    if (T.ball) T.ballN = mk("circle", { cx: 0, cy: -T.h * 0.78, r: 7, fill: "#1d2950", stroke: "#3a4a78", "stroke-width": 1.5 }, T.g);
+    T.ring = mk("circle", { cx: 0, cy: -T.h * 0.45, r: 20, fill: "none", stroke: "#ff4d4f", "stroke-width": 3 }, T.g);
+    T.dot = mk("circle", { cx: 0, cy: -T.h * 0.45, r: 6, fill: "#ff4d4f" }, T.g);
+    T.nm = mk("text", { x: 0, y: 24, "text-anchor": "middle", class: "sm", style: "font-size:11.5px;fill:#cfd6e6" }, T.g); T.nm.textContent = T.name;
+    T.dt = mk("text", { x: 0, y: 44, "text-anchor": "middle", class: "lbl", style: "fill:#ff4d4f" }, T.g); T.dt.textContent = T.date;
+  });
 
-  const E = {}; ["pill","g1","g2","g3","g4","g5","g6","dome","t1k","t1a","t1b","cal","clock","time","fundL","barFill","barCol","hh","mh",
-    "h3k","l60","n60","n60l","n53","price","memoG","stamp","row1","row2","ck1","ck2","pipeL","pipeR","vh","vbar","valve","legend","halt",
-    "n80","per","floorT","floorLine","howMany","endCard","calDay"].forEach(k => E[k] = $(k));
-  [E.ck1, E.ck2].forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.dataset.len = L; });
+  const E = {}; ["g1","g2","g3","g4","g5","t1k","t1n","t1a","t1b","towerG","tglow","bridge","chip2","card","warnArrow","chip3","clockT",
+    "lblDown","lblThru","impact","dark","w13","wK","leg","h5","endCard"].forEach(k => E[k] = $(k));
 
   function render(t) {
-    // ---- Scene 1: 0 - 2.6
-    op(E.g1, 1 - seg(t, 2.3, 2.7));
-    op(E.dome, seg(t, 0.1, 0.9));
-    E.dome.style.transform = `translateY(${(1 - eout(seg(t, 0.1, 1.0))) * 14}px)`;
-    op(E.t1k, seg(t, 0.3, 0.7)); op(E.t1a, seg(t, 0.5, 0.9)); op(E.t1b, seg(t, 0.8, 1.2));
-    const ttlY = (1 - eout(seg(t, 0.5, 1.1))) * 18; E.t1a.style.transform = `translateY(${ttlY}px)`; E.t1b.style.transform = `translateY(${ttlY}px)`;
-
-    // ---- Scene 2: 2.5 - 5.3  deadline
-    op(E.g2, win(t, 2.5, 2.9, 5.0, 5.4));
-    const calIn = eout(seg(t, 2.5, 3.0)); E.cal.style.transform = `translateY(${(1 - calIn) * -20}px)`;
-    op(E.clock, seg(t, 2.8, 3.2));
-    // clock spins from 6:00 to 11:59
-    const cf = eio(seg(t, 2.9, 4.4));
-    const mins = lerp(6 * 60, 11 * 60 + 59, cf);
-    const ma = (mins % 60) / 60 * 2 * Math.PI, ha = (mins / 60 % 12) / 12 * 2 * Math.PI;
-    E.mh.setAttribute("x2", (203 + 46 * Math.sin(ma)).toFixed(1)); E.mh.setAttribute("y2", (378 - 46 * Math.cos(ma)).toFixed(1));
-    E.hh.setAttribute("x2", (203 + 30 * Math.sin(ha)).toFixed(1)); E.hh.setAttribute("y2", (378 - 30 * Math.cos(ha)).toFixed(1));
-    op(E.time, seg(t, 4.3, 4.6));
-    op(E.fundL, seg(t, 3.1, 3.4));
-    const bar = 1 - 0.96 * eio(seg(t, 3.2, 4.8));
-    E.barFill.setAttribute("width", (274 * bar).toFixed(1));
-    E.barCol.setAttribute("fill", bar > 0.35 ? "#4fbf7a" : (bar > 0.15 ? "#f2b43c" : "#e5484d"));
-
-    // ---- Scene 3: 5.2 - 8.4  Senate
-    op(E.g3, win(t, 5.2, 5.5, 8.2, 8.6));
-    op(E.h3k, seg(t, 5.3, 5.6));
-    SEN.forEach(s => { const i = s.i;
-      const app = seg(t, 5.35 + i * 0.006, 5.6 + i * 0.006);
-      let fill = "#2a2f3a", r = 8 * app;
-      if (i < 53) fill = t > 5.75 + i * 0.008 ? "#e5484d" : "#2a2f3a";
-      else if (i < 60) { const f = seg(t, 6.5 + (i - 53) * 0.08, 6.7 + (i - 53) * 0.08); fill = f > 0 ? "#4c7dff" : "#2a2f3a";
-        s.node.setAttribute("fill-opacity", f > 0 ? (0.45 + 0.55 * f).toFixed(2) : 1);
-        const pulse = t > 6.5 && t < 8.2 ? 1 + 0.12 * Math.sin((t - 6.5) * 9) : 1; r = 8 * app * pulse; }
-      else fill = t > 5.75 ? "#26324f" : "#2a2f3a";
-      s.node.setAttribute("fill", fill); s.node.setAttribute("r", r.toFixed(2)); });
-    op(E.l60, seg(t, 6.2, 6.5));
-    op(E.n60, seg(t, 6.2, 6.5)); op(E.n60l, seg(t, 6.3, 6.6));
-    op(E.n53, 0);
-    op(E.price, seg(t, 7.2, 7.6)); E.price.style.transform = `translateY(${(1 - eout(seg(t, 7.2, 7.7))) * 12}px)`;
-    // shift 60/labels: keep
-    // ---- Scene 4: 8.4 - 11.5 memo
-    op(E.g4, win(t, 8.4, 8.6, 11.2, 11.6));
-    const mIn = eout(seg(t, 8.4, 9.1));
-    E.memoG.style.transform = `translateY(${(1 - mIn) * 80}px) rotate(${-1.5 * mIn}deg)`; E.memoG.style.transformOrigin = "203px 325px";
-    op(E.row1, seg(t, 9.0, 9.3)); op(E.row2, seg(t, 9.6, 9.9));
-    [[E.ck1, 9.3, 9.6], [E.ck2, 9.9, 10.2]].forEach(([p, a, b]) => { p.style.strokeDashoffset = (p.dataset.len * (1 - seg(t, a, b))).toFixed(2); });
-    const st = seg(t, 10.3, 10.5);
-    op(E.stamp, st); E.stamp.setAttribute("transform", `translate(276 420) rotate(-14) scale(${(lerp(1.8, 1, eout(st))).toFixed(3)})`);
-
-    // ---- persistent pill: 11.4 - 17.0
-    op(E.pill, win(t, 11.5, 11.8, 16.8, 17.1));
-
-    // ---- Scene 5: 11.5 - 14.5 supply pipe
-    op(E.g5, win(t, 11.5, 11.8, 14.3, 14.7));
-    op(E.legend, seg(t, 11.7, 12.1));
-    const closeF = eio(seg(t, 12.9, 13.3));
-    E.vh.setAttribute("transform", `rotate(${(90 * (1 - closeF)).toFixed(1)})`);
-    E.vbar.setAttribute("transform", `rotate(${(90 * closeF).toFixed(1)})`);
-    E.vbar.setAttribute("stroke", closeF > 0.5 ? "#e5484d" : "#f3efe6");
-    E.valve.querySelector("circle").setAttribute("stroke", closeF > 0.5 ? "#e5484d" : "#f3efe6");
-    E.pipeR.setAttribute("fill", closeF > 0.5 ? "#1b2029" : "#2b3a5a");
-    // flowing icons: travel x from 80 to 330, speed 150px/s, spaced; stop at valve after close
-    const tc = 12.9;
-    FLOW.forEach(f => {
-      const start = 11.6 + f.k * 0.36;
-      let x = 80 + 170 * Math.max(0, t - start);
-      const xc = 80 + 170 * Math.max(0, tc - start); // pos at close
-      if (xc < 186) x = Math.min(x, 174 - stackIdx(f.k) * 34);
-      const vis = t >= start && x <= 334 ? 1 : 0;
-      const dim = t > tc + 0.3 && x < 190 ? 0.45 : 1;
-      f.g.setAttribute("transform", `translate(${x.toFixed(1)} 266) scale(.7)`);
-      f.g.style.opacity = (vis * seg(t, start, start + 0.15) * dim * (x > 316 ? 1 - (x - 316) / 18 : 1)).toFixed(3);
+    // ---- tower (0 - 11)
+    const tIn = eout(seg(t, 0.0, 1.0));
+    op(E.towerG, tIn * (1 - seg(t, 10.6, 11.1)));
+    E.towerG.setAttribute("transform", `translate(310 ${(590 + (1 - tIn) * 30).toFixed(1)})`);
+    const hitT = 9.8;
+    W.forEach(w => {
+      let o = seg(t, 0.2 + w.r * 1.4, 0.5 + w.r * 1.4) * (0.35 + 0.65 * (w.r > 0.35 ? 1 : 0.3));
+      if (t > 3.6 && t < hitT) o *= 1 - 0.75 * seg(t, 3.8 + w.r * 2.2, 4.1 + w.r * 2.2); // lights go out as people leave
+      if (t >= hitT && w.lowHit) o = 0;
+      else if (t >= hitT) o *= 0.25 + 0.1 * Math.sin(t * 20 + w.r * 30) * (t < hitT + 0.6 ? 1 : 0);
+      w.n.setAttribute("opacity", clamp(o, 0, 1).toFixed(3));
     });
-    op(E.halt, seg(t, 13.3, 13.6)); E.halt.style.transform = `scale(${lerp(1.25, 1, eout(seg(t, 13.3, 13.6)))})`; E.halt.style.transformOrigin = "203px 505px";
+    op(E.tglow, seg(t, 0.4, 1.4) * (1 - 0.6 * seg(t, 4, 6)));
+    op(E.bridge, seg(t, 0.8, 1.2));
+    // people leave (scene 2)
+    P.forEach(p => { const f = eio(seg(t, p.start, p.start + 1.3)); const x = lerp(-38, p.endX, f);
+      p.g.setAttribute("transform", `translate(${x.toFixed(1)} 0)`); op(p.g, seg(t, p.start, p.start + 0.2) * (1 - seg(t, 6.2, 6.6))); });
+    // impact
+    const fi = seg(t, hitT, hitT + 0.15), fo = seg(t, hitT + 0.15, hitT + 1.0);
+    E.impact.setAttribute("opacity", (fi * (1 - fo)).toFixed(3));
+    E.impact.setAttribute("r", (lerp(10, 70, eout(seg(t, hitT, hitT + 0.5)))).toFixed(1));
+    E.dark.setAttribute("opacity", (0.8 * seg(t, hitT, hitT + 0.3)).toFixed(3));
+    const sf = seg(t, hitT, hitT + 1.1);
+    SH.forEach(s => { const e = eout(sf); const sx = -28 + s.dx * e, sy = -170 + s.dy * e + 70 * sf * sf; s.n.setAttribute("x", sx.toFixed(1)); s.n.setAttribute("y", sy.toFixed(1));
+      s.n.setAttribute("transform", `rotate(${(s.rot + 400 * sf).toFixed(0)} ${sx.toFixed(1)} ${sy.toFixed(1)})`);
+      s.n.setAttribute("opacity", (sf > 0 ? 1 - sf : 0).toFixed(3)); });
+    // shake
+    if (t > hitT && t < hitT + 0.4) { const k = (1 - seg(t, hitT, hitT + 0.4)) * 3; E.towerG.setAttribute("transform", `translate(${(310 + Math.sin(t * 90) * k).toFixed(1)} 590)`); }
 
-    // ---- Scene 6: 14.5 - 17.0 troops
-    op(E.g6, win(t, 14.5, 14.8, 16.8, 17.1));
-    TR.forEach(d => { const i = d.i;
-      const app = seg(t, 14.55 + i * 0.008, 14.8 + i * 0.008);
-      const extra = i >= 76;
-      let fill = extra ? (t > 15.4 ? "#f2b43c" : "#f3efe6") : "#f3efe6";
-      let o = app;
-      // "how many?" flicker: from 15.9 the last rows flicker uncertainly
-      if (t > 15.9 && (extra || i >= 56)) { const ph = Math.sin((t - 15.9) * 7 + i * 1.7); o *= extra ? 0.55 + 0.45 * ph : 0.75 + 0.25 * ph; }
-      d.node.setAttribute("fill", fill); d.node.setAttribute("opacity", clamp(o, 0, 1).toFixed(3));
-      d.node.setAttribute("r", (8 * eout(app)).toFixed(2)); });
-    op(E.n80, seg(t, 14.9, 15.2)); op(E.per, seg(t, 15.0, 15.3));
-    op(E.floorLine, seg(t, 15.3, 15.6)); op(E.floorT, seg(t, 15.4, 15.7));
-    op(E.howMany, seg(t, 15.9, 16.2));
+    // ---- Scene 1: 0 - 3.3
+    op(E.g1, 1 - seg(t, 3.0, 3.4));
+    op(E.t1k, seg(t, 0.3, 0.7)); op(E.t1n, seg(t, 0.5, 0.9));
+    op(E.t1a, seg(t, 0.7, 1.1)); op(E.t1b, seg(t, 1.4, 1.8));
+    E.t1a.style.transform = `translateY(${(1 - eout(seg(t, 0.7, 1.2))) * 16}px)`;
+    E.t1b.style.transform = `translateY(${(1 - eout(seg(t, 1.4, 1.9))) * 16}px)`;
 
-    // ---- End card 17.0 - 19.5
-    op(E.endCard, seg(t, 17.1, 17.6));
+    // ---- Scene 2: 3.3 - 6.6 warning
+    op(E.g2, win(t, 3.3, 3.6, 6.3, 6.7));
+    op(E.chip2, seg(t, 3.3, 3.6));
+    const cIn = eout(seg(t, 3.5, 4.0)); op(E.card, cIn); E.card.style.transform = `translateY(${(1 - cIn) * -18}px)`;
+    const pulse = t > 4.0 && t < 6.3 ? 0.65 + 0.35 * Math.cos((t - 4.0) * 7) : 1;
+    E.card.querySelector("rect").setAttribute("stroke-opacity", pulse.toFixed(2));
+    op(E.warnArrow, seg(t, 3.9, 4.2));
+
+    // ---- Scene 3: 6.6 - 10.8 strike
+    op(E.g3, win(t, 6.6, 6.9, 10.5, 10.9));
+    op(E.chip3, seg(t, 6.6, 6.9)); op(E.clockT, seg(t, 6.75, 7.05));
+    MS.forEach(m => {
+      const f = seg(t, m.tA, m.tB); const n = 18, pts = [];
+      const tail = Math.max(0, f - 0.35);
+      for (let i = 0; i <= n; i++) { const q = qb(m, lerp(tail, f, i / n)); pts.push(q[0].toFixed(1) + " " + q[1].toFixed(1)); }
+      const live = t >= m.tA && t < m.tB;
+      m.trail.setAttribute("d", "M" + pts.join(" L")); m.trail.setAttribute("opacity", live ? 0.9 : 0);
+      const h = qb(m, f); m.head.setAttribute("cx", h[0].toFixed(1)); m.head.setAttribute("cy", h[1].toFixed(1)); m.head.setAttribute("opacity", live ? 1 : 0);
+      const b = m.hit ? 0 : seg(t, m.tB, m.tB + 0.12) * (1 - 0.55 * seg(t, m.tB + 0.5, m.tB + 0.9));
+      m.burst.setAttribute("opacity", b.toFixed(3));
+    });
+    op(E.lblDown, seg(t, 8.3, 8.6)); op(E.lblThru, seg(t, 9.85, 10.15));
+
+    // ---- Scene 4: 10.9 - 13.6 wounded
+    op(E.g4, win(t, 10.9, 11.2, 13.3, 13.7));
+    op(E.w13, seg(t, 11.0, 11.4)); op(E.wK, seg(t, 11.2, 11.5));
+    F.forEach(f => { const a = eout(seg(t, 11.3 + f.i * 0.09, 11.6 + f.i * 0.09)); op(f.g, a);
+      const [x, y] = f.g.getAttribute("transform").match(/[-\d.]+/g).slice(0, 2); f.g.setAttribute("transform", `translate(${x} ${(f.i < 7 ? 330 : 410) + (1 - a) * 14})`); });
+    op(E.leg, seg(t, 12.5, 12.8));
+
+    // ---- Scene 5: 13.6 - 16.8 skyline
+    op(E.g5, win(t, 13.6, 13.9, 16.6, 17.0));
+    op(E.h5, seg(t, 13.7, 14.0));
+    towers.forEach((T, i) => {
+      const a = eout(seg(t, 13.6 + i * 0.12, 14.0 + i * 0.12)); op(T.g, a);
+      T.g.setAttribute("transform", `translate(${T.x} ${(base + (1 - a) * 20).toFixed(1)})`);
+      const h = seg(t, T.t, T.t + 0.25);
+      T.ring.setAttribute("opacity", h.toFixed(3)); T.ring.setAttribute("r", lerp(34, 18, eout(h)).toFixed(1));
+      op(T.dot, h); op(T.dt, seg(t, T.t + 0.1, T.t + 0.35));
+      T.body.setAttribute("stroke", h > 0.5 ? "#ff4d4f" : "#3a4a78");
+    });
+
+    // ---- End card 16.9 - 19.5
+    op(E.endCard, seg(t, 17.0, 17.5));
   }
-  // stack order for icons stopped before the valve (closest first)
-  function stackIdx(k) { const tc = 12.9; return FLOW.filter(g => 80 + 170 * Math.max(0, tc - (11.6 + g.k * 0.36)) < 186).map(g => g.k).indexOf(k); }
 
   const replay = $("replay");
   let raf = 0, t0 = null, playing = false;
