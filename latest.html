@@ -2,155 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Up Anyway</title>
-<meta name="claude:search" content="A short silent animated news explainer in portrait format. Trump's pressure messages push down on an interest-rate arrow, the Fed's 12 voters all light up and the arrow springs upward, a ball climbs rate steps from July to September to December, a thermometer shows core inflation at 3.3% against a 2% goal, and 18 dots show most Fed officials expect more hikes in 2027. Cream paper background with green and red accents.">
+<title>New Page</title>
+<meta name="claude:search" content="A 19.5-second portrait news animation. A 120-seat parliament fills with yes and no votes, a cream page shows a 30-year timeline filling to 19 years, then the page turns to reveal a new prime minister. Ends on a quote card with sources.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
 <style>
-/* Up Anyway (2026-12-10). Wed Dec 9, 2026: the Fed raised its target range a quarter point to 4.00-4.25% (from 3.75-4.00%),
-   12-0, second hike of 2026 (first Sept 16: 3.50-3.75 -> 3.75-4.00, first hike since 2023). Over the weekend Trump (via aide
-   Natalie Harp) emailed Fed board members for lower rates; Sunday he posted for a "GIANT" cut. Core PCE 3.3% (Oct), goal 2%.
-   Dot plot for 2027: 9 of 18 see two hikes, 8 see three, 1 sees two cuts (Warsh submitted no dot).
-   Beats: title -> pressure pushes rate arrow down -> 12-0 vote, arrow springs up -> steps Jul/Sep/Dec -> thermometer
-   -> 2027 dots -> end card + sources. Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+/* New Page. Thu Dec 10 2026 the Knesset approved Gadi Eisenkot's minority government 58-50 (11 abstained, 1 absent);
+   he was sworn in that night, ending Netanyahu's rule (19 of the last 30 years). Beats: title -> 120-seat Knesset fills
+   58 yes / 50 no / 11 abstain / 1 away, "61" mark, UNDER 61 / PASSES -> a paper page with a 1996-2026 timeline, Netanyahu's
+   three stints fill and count to 19 YEARS -> the page turns -> fresh page: EISENKOT, PM DEC 10 -> end card + sources.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
 :root {
-  --bg: #f1ece0; --ink: #16211c; --muted: #5d665f; --green: #1f7a4d; --red: #c8372d; --gold: #b8862b; --line: #cfc6b2;
+  --bg: #0a0f1c; --ink: #f2f0ea; --muted: #98a2b8; --dim: #273049;
+  --yes: #5b8cff; --no: #ff5a5f; --paper: #f1ead9; --pink: #1b2238;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   --serif: "Fraunces", Georgia, serif;
-  color-scheme: light;
+  color-scheme: dark;
 }
 html, body { height: 100%; margin: 0; }
-body { background: #e6dfcf; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
-#wrap { position: fixed; inset: 0; overflow: hidden; background: #e6dfcf; }
+body { background: #060912; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #060912; }
 #stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
-  background: radial-gradient(120% 80% at 50% 40%, #f6f2e8 0%, #efe9dc 60%, #e6dfcf 100%); }
+  background: radial-gradient(110% 65% at 50% 46%, #131b33 0%, #0a0f1c 72%); }
 .abs { position: absolute; }
 #sv { left: 0; top: 0; width: 432px; height: 768px; }
 svg text { font-family: var(--sans); }
 .k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
-.ttl { font: 800 62px var(--serif); fill: var(--ink); letter-spacing: -.015em; }
-.big { font: 800 54px var(--mono); fill: var(--ink); letter-spacing: -.02em; }
-.lbl { font: 800 14px var(--sans); letter-spacing: .14em; fill: var(--ink); }
-.num { font: 700 15px var(--mono); fill: var(--ink); }
+.ttl { font: 800 70px var(--serif); fill: var(--ink); letter-spacing: -.01em; }
+.lbl { font: 700 12px var(--sans); letter-spacing: .16em; fill: var(--muted); }
+.big { font: 800 58px var(--sans); letter-spacing: -.02em; }
+.mid { font: 800 22px var(--sans); fill: var(--ink); letter-spacing: .05em; }
 .sm { font: 600 12px var(--mono); letter-spacing: .06em; fill: var(--muted); }
-#endCard { left: 26px; top: 150px; width: 354px; text-align: center; opacity: 0; }
-#endCard .k2 { font: 700 12px var(--sans); letter-spacing: .22em; color: var(--muted); }
-#endCard .q { margin: 8px 0 0; font: 800 60px/1.0 var(--serif); color: var(--ink); }
-#endCard .q span { color: var(--green); }
-#endCard .rate { margin-top: 14px; font: 700 30px var(--mono); color: var(--ink); }
-#endCard .line { margin: 16px auto 0; max-width: 270px; padding: 9px 14px; border: 1.5px solid var(--green); border-radius: 6px;
-  font: 700 14px/1.35 var(--sans); color: var(--ink); letter-spacing: .08em; }
-#endCard .src { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
-#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #7d847c; }
+.pk { font: 700 12px var(--sans); letter-spacing: .18em; fill: #6b6352; }
+.pyr { font: 600 11.5px var(--mono); fill: #6b6352; }
+.pbig { font: 800 64px var(--serif); fill: #1a1a22; }
+.pmid { font: 800 20px var(--sans); fill: #1a1a22; letter-spacing: .06em; }
+#endCard { left: 26px; top: 168px; width: 354px; text-align: center; opacity: 0; }
+#endCard .q { margin: 0; font: 800 38px/1.08 var(--serif); color: var(--ink); }
+#endCard .q span { color: var(--yes); }
+#endCard .sub { margin-top: 16px; font: 600 13px/1.4 var(--mono); color: var(--muted); letter-spacing: .1em; }
+#endCard .line { margin: 22px auto 0; max-width: 250px; padding: 10px 14px; border: 1.5px solid var(--yes); border-radius: 6px;
+  font: 700 17px/1.35 var(--sans); color: var(--ink); }
+#endCard .src { margin-top: 24px; padding-top: 12px; border-top: 1px solid #273049; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #737c93; }
 #replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
-  border: 1.5px solid var(--ink); background: rgba(246,242,232,.92); color: var(--ink); font: 700 14px var(--sans); letter-spacing: .08em;
-  cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  border: 1.5px solid var(--ink); background: rgba(10,15,28,.85); color: var(--ink); font: 600 13px/1 var(--sans);
+  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 #replay[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
-<svg id="sv" class="abs" viewBox="0 0 432 768" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <path id="upArrow" d="M0 -60 L46 -10 L18 -10 L18 60 L-18 60 L-18 -10 L-46 -10 Z"/>
-    <path id="chev" d="M-12 -5 L0 6 L12 -5" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </defs>
-  <!-- faint grid paper (decoration) -->
-  <g id="grid" opacity=".35"></g>
-
-  <!-- Scene 1: title -->
-  <g id="g1">
-    <text id="t1k" class="k" x="203" y="200" text-anchor="middle">THE FED · DEC. 9</text>
-    <g id="t1arrow" transform="translate(203 360)"><use href="#upArrow" fill="#1f7a4d" transform="scale(1.35)"/></g>
-    <text id="t1a" class="ttl" x="203" y="510" text-anchor="middle">Up</text>
-    <text id="t1b" class="ttl" x="203" y="572" text-anchor="middle" style="fill:#1f7a4d">anyway.</text>
-  </g>
-
-  <!-- Scene 2: pressure -->
-  <g id="g2" opacity="0">
-    <text id="k2" class="k" x="203" y="140" text-anchor="middle">THIS WEEKEND</text>
-    <!-- White House -->
-    <g id="wh" transform="translate(104 452)">
-      <line x1="0" y1="-74" x2="0" y2="-104" stroke="#16211c" stroke-width="2"/>
-      <path d="M0 -104 L18 -99 L0 -94 Z" fill="#c8372d"/>
-      <rect x="-74" y="-50" width="148" height="50" fill="#fffaf0" stroke="#16211c" stroke-width="2.5"/>
-      <g fill="#16211c"><rect x="-64" y="-40" width="8" height="10"/><rect x="-48" y="-40" width="8" height="10"/><rect x="40" y="-40" width="8" height="10"/><rect x="56" y="-40" width="8" height="10"/>
-        <rect x="-64" y="-20" width="8" height="10"/><rect x="-48" y="-20" width="8" height="10"/><rect x="40" y="-20" width="8" height="10"/><rect x="56" y="-20" width="8" height="10"/></g>
-      <path d="M-30 -60 L0 -74 L30 -60 Z" fill="#fffaf0" stroke="#16211c" stroke-width="2.5" stroke-linejoin="round"/>
-      <rect x="-30" y="-60" width="60" height="60" fill="#fffaf0" stroke="#16211c" stroke-width="2.5"/>
-      <g stroke="#16211c" stroke-width="2"><line x1="-20" y1="-54" x2="-20" y2="0"/><line x1="-7" y1="-54" x2="-7" y2="0"/><line x1="7" y1="-54" x2="7" y2="0"/><line x1="20" y1="-54" x2="20" y2="0"/></g>
-      <rect x="-76" y="0" width="152" height="8" fill="#fffaf0" stroke="#16211c" stroke-width="2.5"/>
-      <text class="lbl" x="0" y="34" text-anchor="middle">TRUMP</text>
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <!-- Scene 1: title -->
+    <g id="g1">
+      <text id="t1k" class="k" x="203" y="236" text-anchor="middle">ISRAEL · DEC 10</text>
+      <text id="t1a" class="ttl" x="203" y="320" text-anchor="middle">New</text>
+      <text id="t1b" class="ttl" x="203" y="396" text-anchor="middle" style="fill:#5b8cff">Page</text>
+      <path id="t1p" d="M150 440 h106" stroke="#5b8cff" stroke-width="3" stroke-linecap="round"/>
     </g>
-    <!-- messages -->
-    <g id="msg1">
-      <rect x="-40" y="-26" width="80" height="52" rx="5" fill="#fffaf0" stroke="#c8372d" stroke-width="2.5"/>
-      <path d="M-40 -26 L0 4 L40 -26" fill="none" stroke="#c8372d" stroke-width="2.5" stroke-linejoin="round"/>
-      <text class="lbl" x="0" y="48" text-anchor="middle" style="fill:#c8372d">CUT</text>
+
+    <!-- Scene 2: hemicycle -->
+    <g id="g2">
+      <text id="h2k" class="lbl" x="203" y="160" text-anchor="middle">KNESSET · 120 SEATS</text>
+      <g id="seats"></g>
+      <g id="m61">
+        <line x1="203" y1="220" x2="203" y2="208" stroke="#f2f0ea" stroke-width="2"/>
+        <text class="sm" x="203" y="200" text-anchor="middle" style="fill:#f2f0ea">61</text>
+      </g>
+      <text id="nYes" class="big" x="112" y="486" text-anchor="middle" style="fill:#5b8cff">0</text>
+      <text id="lYes" class="lbl" x="112" y="508" text-anchor="middle">YES</text>
+      <text id="nNo" class="big" x="294" y="486" text-anchor="middle" style="fill:#ff5a5f">0</text>
+      <text id="lNo" class="lbl" x="294" y="508" text-anchor="middle">NO</text>
+      <text id="nAb" class="sm" x="203" y="410" text-anchor="middle">11 ABSTAIN · 1 AWAY</text>
+      <text id="pass" class="mid" x="203" y="562" text-anchor="middle">UNDER&#160;61.&#160;<tspan style="fill:#5b8cff">PASSES.</tspan></text>
     </g>
-    <g id="msg2">
-      <rect x="-26" y="-44" width="52" height="88" rx="9" fill="#fffaf0" stroke="#c8372d" stroke-width="2.5"/>
-      <rect x="-19" y="-34" width="38" height="62" rx="2" fill="#c8372d"/>
-      <text x="0" y="-8" text-anchor="middle" style="font:800 11px var(--sans);fill:#fff;letter-spacing:.04em">GIANT</text>
-      <text x="0" y="8" text-anchor="middle" style="font:800 11px var(--sans);fill:#fff;letter-spacing:.04em">CUT</text>
-      <circle cx="0" cy="36" r="3" fill="#c8372d"/>
+
+    <!-- Scene 3/4: the page -->
+    <g id="g3">
+      <!-- page underneath: the new page -->
+      <g id="newPage">
+        <rect x="44" y="150" width="318" height="424" rx="6" fill="#f1ead9"/>
+        <g id="np">
+          <text class="pk" x="203" y="208" text-anchor="middle">PRIME MINISTER</text>
+          <text id="npName" class="pbig" x="203" y="296" text-anchor="middle" style="font-size:52px">Eisenkot</text>
+          <!-- fresh timeline: starts at Dec 10 -->
+          <line x1="76" y1="392" x2="330" y2="392" stroke="#d9cfb8" stroke-width="2"/>
+          <line id="npLine" x1="76" y1="392" x2="76" y2="392" stroke="#5b8cff" stroke-width="10" stroke-linecap="round"/>
+          <circle id="npDot" cx="76" cy="392" r="9" fill="#5b8cff"/>
+          <text class="pyr" x="76" y="424" text-anchor="start">DEC 10, 2026</text>
+          <text id="np38" class="pmid" x="203" y="506" text-anchor="middle">38TH GOVERNMENT</text>
+        </g>
+      </g>
+      <!-- page on top: Netanyahu's 30 years, turns away -->
+      <g id="oldPage">
+        <rect id="opShadow" x="44" y="150" width="318" height="424" rx="6" fill="#000" opacity="0"/>
+        <g id="opFlip">
+          <rect id="opRect" x="44" y="150" width="318" height="424" rx="6" fill="#f1ead9"/>
+          <g id="op">
+            <text class="pk" x="203" y="208" text-anchor="middle">NETANYAHU · PRIME MINISTER</text>
+            <text id="yrs" class="pbig" x="203" y="300" text-anchor="middle" style="font-size:96px;fill:#c2403f">0</text>
+            <text class="pmid" x="203" y="336" text-anchor="middle">YEARS</text>
+            <line x1="76" y1="420" x2="330" y2="420" stroke="#d9cfb8" stroke-width="10" stroke-linecap="round"/>
+            <g id="stints"></g>
+            <g id="ticks"></g>
+            <text id="of30" class="pyr" x="203" y="500" text-anchor="middle" style="font-size:13px">OF THE LAST 30</text>
+          </g>
+        </g>
+      </g>
     </g>
-    <!-- rate arrow being pushed -->
-    <g id="rateG" transform="translate(300 450)">
-      <g id="rateArrow"><use href="#upArrow" fill="#1f7a4d"/></g>
-      <g id="press"></g>
-      <text id="rateLbl" class="lbl" x="0" y="96" text-anchor="middle">RATES</text>
-    </g>
-  </g>
+  </svg>
 
-  <!-- Scene 3: vote -->
-  <g id="g3" opacity="0">
-    <g id="seats"></g>
-    <g id="voteArrow" transform="translate(203 400)"><use href="#upArrow" fill="#1f7a4d" transform="scale(.9)"/></g>
-    <text id="v12" class="big" x="203" y="560" text-anchor="middle">12–0</text>
-  </g>
-
-  <!-- Scene 4: steps -->
-  <g id="g4" opacity="0">
-    <g id="steps"></g>
-    <circle id="ball" r="13" fill="#1f7a4d"/>
-    <text id="firstTag" class="sm" x="203" y="150" text-anchor="middle" style="fill:#b8862b;font-size:12px">SEP: FIRST HIKE SINCE 2023</text>
-  </g>
-
-  <!-- Scene 5: thermometer -->
-  <g id="g5" opacity="0">
-    <text id="k5" class="k" x="203" y="150" text-anchor="middle">CORE INFLATION</text>
-    <g transform="translate(160 0)">
-      <rect x="-20" y="180" width="40" height="330" rx="20" fill="#fffaf0" stroke="#16211c" stroke-width="2.5"/>
-      <circle cx="0" cy="528" r="34" fill="#fffaf0" stroke="#16211c" stroke-width="2.5"/>
-      <circle cx="0" cy="528" r="26" fill="#c8372d"/>
-      <rect id="merc" x="-11" y="420" width="22" height="100" fill="#c8372d"/>
-      <g id="ticks"></g>
-    </g>
-    <g id="goal"><line x1="130" y1="0" x2="300" y2="0" stroke="#1f7a4d" stroke-width="3" stroke-dasharray="7 6"/>
-      <text class="lbl" x="214" y="-10" style="fill:#1f7a4d">GOAL 2%</text></g>
-    <g id="now"><text class="big" x="196" y="0" style="fill:#c8372d;font-size:46px">3.3%</text></g>
-  </g>
-
-  <!-- Scene 6: 2027 dots -->
-  <g id="g6" opacity="0">
-    <text id="k6" class="ttl" x="203" y="290" text-anchor="middle" style="font-size:44px">2027</text>
-    <g id="cols"></g>
-  </g>
-</svg>
-
-<div id="endCard" class="abs">
-  <div class="k2">THE FED · DEC. 9</div>
-  <p class="q">Up <span>anyway.</span></p>
-  <div class="rate">4.00–4.25%</div>
-  <div class="line">2ND HIKE SINCE SEPT.</div>
-  <div class="src">Sources: Federal Reserve statement and projections (Dec. 9); Yahoo Finance; Fox Business; The Motley Fool; Wall Street Journal via Yahoo (aide's email); Trump on Truth Social. Core PCE: Commerce Dept., October.</div>
-  <div class="by">Animated by Claude</div>
-</div>
-<button id="replay" hidden>&#8635; Replay</button>
+  <div id="endCard" class="abs">
+    <p class="q">&#8220;This government turns a <span>new page</span>.&#8221;</p>
+    <div class="sub">PM GADI EISENKOT · DEC 10</div>
+    <div class="line">Netanyahu: opposition leader</div>
+    <div class="src">Sources: Times of Israel, Al Jazeera, Yahoo News, Jerusalem Post. Vote 58-50, 11 abstained, 1 absent.</div>
+    <div class="by">Animated by Claude · Dec 11, 2026</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
 </div></div>
 
 <script>
@@ -159,137 +132,106 @@ svg text { font-family: var(--sans); }
   const NS = "http://www.w3.org/2000/svg";
   const $ = id => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const lerp = (a, b, f) => a + (b - a) * f;
   const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
-  const eout = f => 1 - Math.pow(1 - f, 3);
-  const eio = f => f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
-  const eback = f => { const c = 1.9; return 1 + (c + 1) * Math.pow(f - 1, 3) + c * Math.pow(f - 1, 2); };
-  const op = (el, v) => { el.setAttribute("opacity", clamp(v, 0, 1).toFixed(3)); };
-  const win = (t, a, b, c, d) => seg(t, a, b) * (1 - seg(t, c, d));
-  const mk = (tag, attrs, parent, txt) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (txt != null) n.textContent = txt; if (parent) parent.appendChild(n); return n; };
+  const eout = x => 1 - Math.pow(1 - x, 3);
+  const einout = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const op = (el, v) => { el.style.opacity = v.toFixed(3); el.style.display = v <= 0.001 ? "none" : ""; };
+  const mk = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+  const C = { yes: "#5b8cff", no: "#ff5a5f", ab: "#98a2b8", off: "#273049", red: "#c2403f" };
 
-  // grid paper (decoration)
-  const GR = $("grid");
-  for (let x = 0; x <= 432; x += 24) mk("line", { x1: x, y1: 0, x2: x, y2: 768, stroke: "#d8cfbb", "stroke-width": .6 }, GR);
-  for (let y = 0; y <= 768; y += 24) mk("line", { x1: 0, y1: y, x2: 432, y2: y, stroke: "#d8cfbb", "stroke-width": .6 }, GR);
-
-  // pressure chevrons stacked on rate arrow
-  const PR = []; const PG = $("press");
-  for (let i = 0; i < 4; i++) PR.push(mk("use", { href: "#chev", stroke: "#c8372d" }, PG));
-
-  // 12 seats in an arc
-  const SEATS = []; const SG = $("seats");
-  for (let i = 0; i < 12; i++) {
-    const a = Math.PI * (1.08 - i * (1.16 / 11)); // left to right over top
-    const x = 203 + Math.cos(a) * 150, y = 400 - Math.sin(a) * 150;
-    const g = mk("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, SG);
-    const c = mk("circle", { r: 17, fill: "#fffaf0", stroke: "#16211c", "stroke-width": 2.5 }, g);
-    const ar = mk("path", { d: "M0 -9 L8 1 L3 1 L3 9 L-3 9 L-3 1 L-8 1 Z", fill: "#fff" }, g);
-    SEATS.push({ g, c, ar, i });
-  }
-
-  // steps: Jul 3.50-3.75, Sep 3.75-4.00, Dec 4.00-4.25
-  const STG = $("steps");
-  const STEPS = [
-    { m: "JUL", r: "3.50–3.75", x: 40, top: 470, w: 110 },
-    { m: "SEP", r: "3.75–4.00", x: 150, top: 380, w: 110 },
-    { m: "DEC", r: "4.00–4.25", x: 260, top: 290, w: 110 },
-  ];
-  STEPS.forEach((s, i) => {
-    s.g = mk("g", {}, STG);
-    s.rect = mk("rect", { x: s.x, y: s.top, width: s.w, height: 560 - s.top, fill: i === 2 ? "#1f7a4d" : (i === 1 ? "#5f9c7b" : "#b9cfbf"), stroke: "#16211c", "stroke-width": 2 }, s.g);
-    s.mo = mk("text", { x: s.x + s.w / 2, y: 585, "text-anchor": "middle", class: "lbl" }, s.g, s.m);
-    s.rt = mk("text", { x: s.x + s.w / 2, y: s.top - 38, "text-anchor": "middle", class: "num", style: "font-size:15px" }, s.g, s.r + "%");
+  // ---- hemicycle: 120 seats in 5 rows; yes fills from the left, no from the right, abstain + away in the middle ----
+  const seatsG = $("seats"), SEATS = [];
+  const radii = [90, 108, 126, 144, 162], tot = radii.reduce((a, b) => a + b, 0), pts = [];
+  let left = 120;
+  radii.forEach((r, ri) => {
+    const n = ri === radii.length - 1 ? left : Math.round(120 * r / tot); left -= n;
+    for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI; pts.push({ a, x: 203 + r * Math.cos(a), y: 390 - r * Math.sin(a) }); }
+  });
+  pts.sort((p, q) => q.a - p.a);
+  pts.forEach((p, i) => {
+    let kind, t0;
+    if (i < 58) { kind = "yes"; t0 = 3.0 + i * 0.03; }
+    else if (i >= 70) { kind = "no"; t0 = 3.0 + (119 - i) * 0.03; }
+    else if (i < 69) { kind = "ab"; t0 = 5.0 + (i - 58) * 0.05; }
+    else { kind = "away"; t0 = 99; }
+    SEATS.push({ node: mk("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 5.4, fill: C.off }, seatsG), kind, t0 });
   });
 
-  // thermometer ticks: scale 0% at y 520, 4% at y 200 -> 80px per point
-  const TY = v => 520 - v * 80;
-  const TK = $("ticks");
-  for (let v = 0; v <= 4; v++) { mk("line", { x1: -34, y1: TY(v), x2: -22, y2: TY(v), stroke: "#16211c", "stroke-width": 2 }, TK);
-    mk("text", { x: -40, y: TY(v) + 5, "text-anchor": "end", class: "sm", style: "font-size:13px;fill:#16211c" }, TK, v + "%"); }
-
-  // 2027 dot columns: 9 see two hikes, 8 see three, 1 sees two cuts
-  const CG = $("cols"); const COLS = [];
-  const defs = [ { n: 9, up: 2, x: 96, col: "#1f7a4d" }, { n: 8, up: 3, x: 203, col: "#1f7a4d" }, { n: 1, up: -2, x: 310, col: "#c8372d" } ];
-  defs.forEach((d, ci) => {
-    const g = mk("g", {}, CG); const dots = [];
-    for (let k = 0; k < d.n; k++) { const r = Math.floor(k / 3), c = k % 3;
-      dots.push(mk("circle", { cx: d.x + (c - 1) * 26, cy: 500 - r * 26, r: 10, fill: d.col }, g)); }
-    // arrow glyph label
-    const lg = mk("g", { transform: `translate(${d.x} 352)` }, g);
-    const cnt = Math.abs(d.up);
-    for (let a = 0; a < cnt; a++) { const yy = (a - (cnt - 1) / 2) * 13;
-      mk("use", { href: "#chev", stroke: d.col, transform: `translate(0 ${yy}) ${d.up > 0 ? "scale(1 -1)" : ""}` }, lg); }
-    mk("text", { x: d.x, y: 400, "text-anchor": "middle", class: "lbl", style: `fill:${d.col}` }, g, d.up > 0 ? `${cnt} HIKES` : `${cnt} CUTS`);
-    const num = mk("text", { x: d.x, y: 552, "text-anchor": "middle", class: "num", style: "font-size:20px" }, g, String(d.n));
-    COLS.push({ g, dots, num, lg, ci });
+  // ---- Netanyahu timeline on the old page: 1996.5 to 2026.95 mapped to x 76..330 ----
+  const X0 = 76, X1 = 330, Y0 = 1996.5, Y1 = 2026.95;
+  const yx = y => X0 + (y - Y0) / (Y1 - Y0) * (X1 - X0);
+  const STINTS = [[1996.46, 1999.52], [2009.25, 2021.45], [2022.99, 2026.94]]; // Jun 1996-Jul 1999, Mar 2009-Jun 2021, Dec 2022-Dec 2026
+  const stintG = $("stints");
+  const SL = STINTS.map(() => mk("line", { y1: 420, y2: 420, stroke: C.red, "stroke-width": 10, "stroke-linecap": "butt" }, stintG));
+  const tickG = $("ticks");
+  [[1996, 1996.5], [2009, 2009.25], [2021, 2021.45], [2026, 2026.94]].forEach(([lab, y], i) => {
+    const x = yx(y);
+    mk("line", { x1: x.toFixed(1), x2: x.toFixed(1), y1: 430, y2: 438, stroke: "#6b6352", "stroke-width": 1.5 }, tickG);
+    const tx = mk("text", { x: (i === 0 ? x - 2 : i === 3 ? x + 2 : x).toFixed(1), y: 456, class: "pyr", "text-anchor": i === 0 ? "start" : i === 3 ? "end" : "middle" }, tickG);
+    tx.textContent = lab;
   });
+  const total = STINTS.reduce((a, [s, e]) => a + (e - s), 0);
+  const FILL0 = 9.0, FILL1 = 12.6;
 
-  const E = {}; ["g1","g2","g3","g4","g5","g6","t1k","t1arrow","t1a","t1b","k2","wh","msg1","msg2","rateG","rateArrow","rateLbl",
-    "voteArrow","v12","ball","firstTag","k5","merc","goal","now","k6","endCard"].forEach(k => E[k] = $(k));
+  const E = {};
+  ["g1","t1k","t1a","t1b","t1p","g2","h2k","m61","nYes","lYes","nNo","lNo","nAb","pass","g3","newPage","np","npLine","npDot","np38","oldPage","opFlip","opShadow","op","yrs","of30","endCard"].forEach(id => E[id] = $(id));
 
   function render(t) {
-    // ---- Scene 1: 0 - 2.8
-    op(E.g1, 1 - seg(t, 2.5, 2.9));
-    op(E.t1k, seg(t, 0.2, 0.6));
-    const ta = eback(seg(t, 0.3, 1.1));
-    E.t1arrow.setAttribute("transform", `translate(203 ${(360 + (1 - ta) * 60).toFixed(1)})`); op(E.t1arrow, seg(t, 0.3, 0.6));
-    op(E.t1a, seg(t, 0.8, 1.2)); op(E.t1b, seg(t, 1.3, 1.7));
+    // Scene 1: 0 - 2.4
+    op(E.g1, 1 - seg(t, 2.1, 2.4));
+    op(E.t1k, seg(t, 0.1, 0.5));
+    op(E.t1a, seg(t, 0.25, 0.85)); E.t1a.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.25, 0.85))) * 14})`);
+    op(E.t1b, seg(t, 0.6, 1.2)); E.t1b.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 0.6, 1.2))) * 14})`);
+    const pl = eout(seg(t, 1.1, 1.7)); E.t1p.setAttribute("d", `M${203 - 53 * pl} 440 h${106 * pl}`); op(E.t1p, pl > 0 ? 1 : 0);
 
-    // ---- Scene 2: 2.8 - 6.0 pressure
-    op(E.g2, win(t, 2.8, 3.1, 5.7, 6.0));
-    op(E.k2, seg(t, 2.9, 3.2)); op(E.wh, seg(t, 2.9, 3.3));
-    const flight = (el, a, b, y0, dx) => { const f = eio(seg(t, a, b));
-      const x = lerp(104, 300 + dx, f), y = lerp(y0, 320, f) - Math.sin(f * Math.PI) * 50;
-      el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${lerp(1.2, .85, f).toFixed(3)})`);
-      op(el, seg(t, a - .2, a) * (1 - seg(t, b - .05, b + .15))); };
-    flight(E.msg1, 3.3, 4.2, 300, 0); flight(E.msg2, 3.9, 4.8, 290, 0);
-    // arrow gets pushed down as messages land
-    const push = 32 * eout(seg(t, 4.15, 4.4)) + 38 * eout(seg(t, 4.75, 5.0));
-    const sq = 1 - push / 160;
-    E.rateArrow.setAttribute("transform", `translate(0 ${(push * .5).toFixed(1)}) scale(1 ${sq.toFixed(3)})`);
-    PR.forEach((p, i) => { const on = i < 2 ? seg(t, 4.15, 4.3) : seg(t, 4.75, 4.9);
-      p.setAttribute("transform", `translate(0 ${(-78 - i * 13 + push * .5 + (1 - sq) * 60).toFixed(1)})`); op(p, on); });
-    op(E.rateG, seg(t, 2.9, 3.3)); op(E.rateLbl, seg(t, 3.0, 3.4));
+    // Scene 2: hemicycle 2.4 - 8.4
+    op(E.g2, seg(t, 2.4, 2.7) * (1 - seg(t, 8.1, 8.4)));
+    op(E.h2k, seg(t, 2.5, 2.9));
+    let y = 0, n = 0;
+    SEATS.forEach(s => {
+      const on = t >= s.t0;
+      if (on && s.kind === "yes") y++; if (on && s.kind === "no") n++;
+      if (s.kind === "ab") { s.node.setAttribute("fill", on ? "none" : C.off); s.node.setAttribute("stroke", on ? C.ab : "none"); s.node.setAttribute("stroke-width", "1.6"); }
+      else if (s.kind === "away") { s.node.setAttribute("fill", C.off); s.node.style.opacity = t > 5.6 ? "0.35" : "1"; }
+      else s.node.setAttribute("fill", on ? C[s.kind] : C.off);
+    });
+    E.nYes.textContent = y; E.nNo.textContent = n;
+    op(E.nYes, seg(t, 3.0, 3.3)); op(E.nNo, seg(t, 3.0, 3.3)); op(E.lYes, seg(t, 3.1, 3.4)); op(E.lNo, seg(t, 3.1, 3.4));
+    op(E.nAb, seg(t, 5.4, 5.8));
+    op(E.m61, seg(t, 6.0, 6.4));
+    op(E.pass, seg(t, 6.6, 7.0));
+    E.pass.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 6.6, 7.0))) * 10})`);
 
-    // ---- Scene 3: 6.0 - 8.9 vote
-    op(E.g3, win(t, 6.0, 6.3, 8.6, 8.9));
-    SEATS.forEach(s => { const on = seg(t, 6.4 + s.i * 0.1, 6.55 + s.i * 0.1);
-      s.c.setAttribute("fill", on > .5 ? "#1f7a4d" : "#fffaf0"); s.c.setAttribute("stroke", on > .5 ? "#1f7a4d" : "#16211c"); op(s.ar, on); });
-    const va = eback(seg(t, 7.6, 8.3));
-    E.voteArrow.setAttribute("transform", `translate(203 ${(470 - va * 70).toFixed(1)}) scale(${lerp(.6, .9, va).toFixed(3)})`); op(E.voteArrow, seg(t, 6.2, 6.5));
-    op(E.v12, seg(t, 7.6, 7.9));
+    // Scene 3: old page 8.4 - 13.6, turn 13.6 - 14.8, new page to 16.6
+    op(E.g3, seg(t, 8.4, 8.8) * (1 - seg(t, 16.3, 16.6)));
+    E.g3.setAttribute("transform", `translate(0 ${(1 - eout(seg(t, 8.4, 9.0))) * 24})`);
+    // stints fill in order, sharing the fill window by length
+    let acc = 0; const ff = seg(t, FILL0, FILL1) * total;
+    STINTS.forEach(([s, e], i) => {
+      const len = e - s, part = clamp(ff - acc, 0, len); acc += len;
+      SL[i].setAttribute("x1", yx(s).toFixed(1)); SL[i].setAttribute("x2", yx(s + part).toFixed(1));
+      SL[i].style.opacity = part > 0 ? "1" : "0";
+    });
+    E.yrs.textContent = Math.min(19, Math.floor(seg(t, FILL0, FILL1) * 19.3));
+    op(E.of30, seg(t, 12.4, 12.8));
+    // page turn: hinge at the left edge (x 44), scaleX 1 -> -1 with a slight lift
+    const tf = einout(seg(t, 13.6, 14.8));
+    const sx = Math.cos(tf * Math.PI);
+    E.opFlip.setAttribute("transform", `translate(44 0) scale(${sx.toFixed(4)} 1) translate(-44 0)`);
+    op(E.op, sx > 0.02 ? 1 : 0);
+    E.opFlip.style.opacity = (sx >= 0 ? 1 : clamp(1 + sx / 0.05, 0, 1)).toFixed(3);
+    $("opRect").setAttribute("fill", sx >= 0 ? "#f1ead9" : "#d8cfba");
+    op(E.oldPage, sx > -0.05 ? 1 : 0);
+    op(E.newPage, seg(t, 13.5, 13.6));
+    op(E.np, seg(t, 14.1, 14.6));
+    const lf = eout(seg(t, 14.7, 16.2));
+    E.npLine.setAttribute("x2", (76 + lf * 60).toFixed(1));
+    E.npDot.setAttribute("cx", (76 + lf * 60).toFixed(1));
+    op(E.np38, seg(t, 15.2, 15.6));
 
-    // ---- Scene 4: 8.9 - 12.3 steps
-    op(E.g4, win(t, 8.9, 9.2, 12.0, 12.3));
-    STEPS.forEach((s, i) => { const a = eout(seg(t, 9.0 + i * .15, 9.4 + i * .15)); op(s.g, a);
-      s.rect.setAttribute("y", lerp(560, s.top, a).toFixed(1)); s.rect.setAttribute("height", ((560 - s.top) * a).toFixed(1));
-      op(s.rt, seg(t, 9.5 + i * .7, 9.8 + i * .7)); });
-    // ball hops: on Jul at 9.6, to Sep at 10.3, to Dec at 11.0
-    const bx = i => STEPS[i].x + STEPS[i].w / 2, by = i => STEPS[i].top - 14;
-    let x = bx(0), y = by(0);
-    for (let i = 1; i < 3; i++) { const f = seg(t, 9.6 + i * .7 - .35, 9.6 + i * .7); if (f > 0) { x = lerp(bx(i - 1), bx(i), f); y = lerp(by(i - 1), by(i), f) - Math.sin(f * Math.PI) * 50; } }
-    E.ball.setAttribute("cx", x.toFixed(1)); E.ball.setAttribute("cy", y.toFixed(1)); op(E.ball, seg(t, 9.5, 9.7));
-    op(E.firstTag, seg(t, 10.4, 10.7));
-
-    // ---- Scene 5: 12.3 - 14.9 thermometer
-    op(E.g5, win(t, 12.3, 12.6, 14.6, 14.9));
-    op(E.k5, seg(t, 12.4, 12.7));
-    const level = 3.3 * eout(seg(t, 12.6, 13.7));
-    E.merc.setAttribute("y", TY(level).toFixed(1)); E.merc.setAttribute("height", (520 - TY(level)).toFixed(1));
-    E.goal.setAttribute("transform", `translate(0 ${TY(2)})`); op(E.goal, seg(t, 12.8, 13.1));
-    E.now.setAttribute("transform", `translate(0 ${(TY(level) + 14).toFixed(1)})`); op(E.now, seg(t, 13.5, 13.8));
-
-    // ---- Scene 6: 14.9 - 17.4 2027 dots
-    op(E.g6, win(t, 14.9, 15.2, 17.1, 17.4));
-    op(E.k6, seg(t, 15.0, 15.3));
-    COLS.forEach(c => { op(c.lg, seg(t, 15.2 + c.ci * .25, 15.5 + c.ci * .25));
-      c.dots.forEach((d, k) => op(d, seg(t, 15.4 + c.ci * .25 + k * .07, 15.55 + c.ci * .25 + k * .07)));
-      op(c.num, seg(t, 16.2, 16.5)); });
-    COLS.forEach(c => { const lbl = c.g.querySelector("text.lbl"); op(lbl, seg(t, 15.3 + c.ci * .25, 15.6 + c.ci * .25)); });
-
-    // ---- End card 17.4 - 19.5
-    E.endCard.style.opacity = seg(t, 17.5, 17.9).toFixed(3);
+    // End card 16.6 - 19.5
+    op(E.endCard, seg(t, 16.7, 17.2));
   }
 
   const replay = $("replay");
