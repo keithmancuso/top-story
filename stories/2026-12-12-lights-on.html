@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lights On</title>
+<meta name="claude:search" content="A short silent animated news explainer in portrait format. The Capitol dome lights up, a clock stops about three hours before a midnight funding deadline, a Senate dot grid fills 82 yes and 14 no, a big bill tagged NDAA, Farm Bill and military money falls away while a slim House bill is stamped passed, a draft Pentagon shutdown memo is stamped not triggered, and a calendar flips from Dec. 11 to March 19, 2027. Dark background with green, red and amber accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
+<style>
+/* Lights On (2026-12-12). Sequel to "The Shutdown Memo" (12-08). The Senate passed the House stopgap 82-14 on Fri Dec 11,
+   about three hours before the midnight deadline (AP, Courthouse News). House passed it 344-74 Wed Dec 9. Thune dropped
+   a bigger package (NDAA, Farm Bill, military supplemental; ABC). Funds most of government through March 19, 2027.
+   The draft Pentagon memo (halt Ukraine support, pull troops from Europe if shutdown) is not triggered. Goes to Trump,
+   who is expected to sign.
+   Beats: title (dome lights up) -> clock stops ~3h early, funding bar refills -> 10x10 Senate 82/14 -> big bill drops,
+   House bill stamped PASSED -> memo stamped NOT TRIGGERED -> calendar flips DEC 11 to MAR 19 -> end card + sources.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root {
+  --bg: #0b0d12; --ink: #f3efe6; --muted: #9aa0ad; --dim: #2a2f3a;
+  --red: #e5484d; --green: #4fbf7a; --amber: #f2b43c; --paper: #ece6d8;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: #07080c; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #07080c; }
+#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
+  background: radial-gradient(110% 65% at 50% 44%, #171b25 0%, #0b0d12 72%); }
+#glow { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 46%, rgba(242,180,60,.16), rgba(242,180,60,0) 70%); opacity: 0; }
+.abs { position: absolute; }
+#sv { left: 0; top: 0; width: 432px; height: 768px; }
+svg text { font-family: var(--sans); }
+.k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.ttl { font: 800 58px var(--serif); fill: var(--ink); letter-spacing: -.01em; }
+.lbl { font: 700 12px var(--sans); letter-spacing: .16em; fill: var(--muted); }
+.big { font: 800 56px var(--sans); fill: var(--ink); letter-spacing: -.02em; }
+.mid { font: 800 22px var(--sans); fill: var(--ink); letter-spacing: .04em; }
+.tag { font: 800 13px var(--sans); fill: #14161b; letter-spacing: .08em; }
+.memo { font: 700 14.5px var(--sans); fill: #1a1c22; letter-spacing: .03em; }
+.memok { font: 700 11.5px var(--mono); fill: #5a5648; letter-spacing: .12em; }
+#endCard { left: 26px; top: 170px; width: 354px; text-align: center; opacity: 0; }
+#endCard .k2 { font: 700 12px var(--sans); letter-spacing: .22em; color: var(--green); }
+#endCard .q { margin: 10px 0 0; font: 800 64px/1.0 var(--serif); color: var(--ink); }
+#endCard .q span { display: block; margin-top: 6px; font-size: 40px; color: var(--amber); }
+#endCard .line { margin: 22px auto 0; max-width: 230px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 6px;
+  font: 700 15px/1.35 var(--sans); color: var(--ink); letter-spacing: .08em; }
+#endCard .src { margin-top: 24px; padding-top: 12px; border-top: 1px solid #2a2f3a; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #767c89; }
+#replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: rgba(11,13,18,.85); color: var(--ink); font: 600 13px/1 var(--sans);
+  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#replay[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="glow"></div>
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <defs>
+      <clipPath id="barClip"><rect id="barFill" x="66" y="548" width="274" height="16" rx="3"/></clipPath>
+    </defs>
+
+    <!-- Scene 1: title, dome lights up -->
+    <g id="g1">
+      <g id="dome" transform="translate(0 -70)">
+        <path id="domeFill" d="M150 410 Q150 330 203 316 Q256 330 256 410 Z M140 410 H266 V430 H140 Z M128 430 H278 V470 H128 Z" fill="#f2b43c" opacity="0"/>
+        <g fill="none" stroke="#3a4150" stroke-width="2" id="domeLine">
+          <path d="M118 470 H288 M128 470 V430 H278 V470 M140 430 V410 H266 V430 M150 410 Q150 330 203 316 Q256 330 256 410 M203 316 V290 M196 290 H210"/>
+        </g>
+        <g id="wins"></g>
+      </g>
+      <text id="t1k" class="k" x="203" y="160" text-anchor="middle">SENATE · DEC 11</text>
+      <text id="t1a" class="ttl" x="203" y="490" text-anchor="middle">Lights</text>
+      <text id="t1b" class="ttl" x="203" y="556" text-anchor="middle" style="fill:#f2b43c;font-size:66px">On</text>
+    </g>
+
+    <!-- Scene 2: clock stops early -->
+    <g id="g2">
+      <g id="cal">
+        <rect x="143" y="140" width="120" height="132" rx="10" fill="#f3efe6"/>
+        <path d="M143 150 Q143 140 153 140 H253 Q263 140 263 150 V174 H143 Z" fill="#e5484d"/>
+        <text x="203" y="163" text-anchor="middle" style="font:800 14px var(--sans);letter-spacing:.2em;fill:#fff">DEC</text>
+        <text x="203" y="238" text-anchor="middle" style="font:800 58px var(--sans);fill:#14161b;letter-spacing:-.02em">11</text>
+        <text x="203" y="262" text-anchor="middle" style="font:700 12px var(--sans);letter-spacing:.2em;fill:#6b6658">FRI</text>
+      </g>
+      <g id="clock">
+        <path id="spare" d="M203 378 L163 378 A40 40 0 0 1 203 338 Z" fill="#4fbf7a" opacity="0"/>
+        <circle cx="203" cy="378" r="56" fill="none" stroke="#f3efe6" stroke-width="3"/>
+        <g id="ticks"></g>
+        <line id="hh" x1="203" y1="378" x2="203" y2="346" stroke="#f3efe6" stroke-width="5" stroke-linecap="round"/>
+        <line id="mh" x1="203" y1="378" x2="203" y2="332" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="203" cy="378" r="5" fill="#e5484d"/>
+        <text x="203" y="314" text-anchor="middle" class="lbl" style="fill:#f3efe6;font-size:11px">12</text>
+      </g>
+      <text id="spareT" class="mid" x="203" y="476" text-anchor="middle" style="font-size:26px;fill:#4fbf7a">~3 HRS TO SPARE</text>
+      <text id="fundL" class="lbl" x="66" y="538">FUNDING</text>
+      <rect x="66" y="548" width="274" height="16" rx="3" fill="none" stroke="#3a4150" stroke-width="1.5"/>
+      <rect x="66" y="548" width="274" height="16" rx="3" fill="#4fbf7a" clip-path="url(#barClip)" id="barCol"/>
+    </g>
+
+    <!-- Scene 3: Senate vote -->
+    <g id="g3">
+      <text id="h3k" class="lbl" x="203" y="140" text-anchor="middle">SENATE</text>
+      <g id="sen"></g>
+      <text id="n82" class="big" x="203" y="474" text-anchor="middle"><tspan style="fill:#4fbf7a">82</tspan><tspan style="fill:#5a606d">–</tspan><tspan style="fill:#e5484d">14</tspan></text>
+      <text id="n82l" class="lbl" x="203" y="498" text-anchor="middle"><tspan style="fill:#4fbf7a">YES</tspan>&#160;&#160;&#160;&#160;&#160;&#160;&#160;<tspan style="fill:#e5484d">NO</tspan></text>
+      <g id="house">
+        <rect x="96" y="530" width="214" height="40" rx="8" fill="none" stroke="#3a4150" stroke-width="1.5"/>
+        <text x="203" y="556" text-anchor="middle" style="font:700 15px var(--sans);letter-spacing:.1em;fill:#9aa0ad">HOUSE&#160;&#160;<tspan style="fill:#f3efe6">344–74</tspan></text>
+      </g>
+    </g>
+
+    <!-- Scene 4: big bill dropped, House bill passed -->
+    <g id="g4">
+      <g id="bigBill">
+        <rect x="76" y="170" width="254" height="250" rx="6" fill="#262b36" stroke="#4a5262" stroke-width="2"/>
+        <text x="203" y="210" text-anchor="middle" class="lbl" style="fill:#f3efe6;font-size:14px">BIG BILL</text>
+        <g transform="translate(108 236) rotate(-4)"><rect width="130" height="34" rx="4" fill="#f2b43c"/><text class="tag" x="65" y="22" text-anchor="middle">NDAA</text></g>
+        <g transform="translate(150 294) rotate(3)"><rect width="150" height="34" rx="4" fill="#9ccf7a"/><text class="tag" x="75" y="22" text-anchor="middle">FARM BILL</text></g>
+        <g transform="translate(100 352) rotate(-2)"><rect width="170" height="34" rx="4" fill="#8fb3ff"/><text class="tag" x="85" y="22" text-anchor="middle">MILITARY $</text></g>
+      </g>
+      <g id="xMark">
+        <line x1="96" y1="190" x2="310" y2="400" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/>
+        <line x1="310" y1="190" x2="96" y2="400" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/>
+      </g>
+      <g id="houseBill">
+        <rect x="143" y="210" width="120" height="170" rx="4" fill="#ece6d8"/>
+        <text x="203" y="244" text-anchor="middle" class="memok" style="font-size:12px">HOUSE BILL</text>
+        <line x1="161" y1="262" x2="245" y2="262" stroke="#b9b09b" stroke-width="2"/>
+        <line x1="161" y1="280" x2="245" y2="280" stroke="#b9b09b" stroke-width="2"/>
+        <line x1="161" y1="298" x2="225" y2="298" stroke="#b9b09b" stroke-width="2"/>
+      </g>
+      <g id="passed" transform="translate(203 342) rotate(-10)">
+        <rect x="-66" y="-22" width="132" height="44" rx="4" fill="rgba(11,13,18,.0)" stroke="#2f9e5a" stroke-width="3"/>
+        <text x="0" y="9" text-anchor="middle" style="font:800 25px var(--mono);fill:#2f9e5a;letter-spacing:.1em">PASSED</text>
+      </g>
+    </g>
+
+    <!-- Scene 5: memo not triggered -->
+    <g id="g5">
+      <g id="memoG">
+        <rect x="58" y="160" width="290" height="330" rx="4" fill="#ece6d8"/>
+        <text class="memok" x="82" y="196">PENTAGON DRAFT</text>
+        <line x1="82" y1="210" x2="324" y2="210" stroke="#b9b09b" stroke-width="1"/>
+        <text x="82" y="250" style="font:800 22px var(--serif);fill:#1a1c22">If shutdown:</text>
+        <rect x="82" y="282" width="22" height="22" rx="3" fill="none" stroke="#1a1c22" stroke-width="2"/>
+        <text class="memo" x="116" y="299">HALT UKRAINE SUPPORT</text>
+        <rect x="82" y="330" width="22" height="22" rx="3" fill="none" stroke="#1a1c22" stroke-width="2"/>
+        <text class="memo" x="116" y="347">PULL TROOPS</text>
+        <text class="memo" x="116" y="367">FROM EUROPE</text>
+      </g>
+      <g id="stamp" transform="translate(203 430) rotate(-8)">
+        <rect x="-118" y="-24" width="236" height="48" rx="4" fill="none" stroke="#2f9e5a" stroke-width="3"/>
+        <text x="0" y="9" text-anchor="middle" style="font:800 23px var(--mono);fill:#2f9e5a;letter-spacing:.08em">NOT TRIGGERED</text>
+      </g>
+    </g>
+
+    <!-- Scene 6: calendar flip -->
+    <g id="g6">
+      <text class="lbl" x="203" y="170" text-anchor="middle">NEXT DEADLINE</text>
+      <g id="calA">
+        <rect x="113" y="200" width="180" height="200" rx="12" fill="#f3efe6"/>
+        <path d="M113 212 Q113 200 125 200 H281 Q293 200 293 212 V240 H113 Z" fill="#e5484d"/>
+        <text x="203" y="227" text-anchor="middle" style="font:800 17px var(--sans);letter-spacing:.2em;fill:#fff">DEC</text>
+        <text x="203" y="350" text-anchor="middle" style="font:800 92px var(--sans);fill:#14161b;letter-spacing:-.03em">11</text>
+      </g>
+      <g id="calB">
+        <rect x="113" y="200" width="180" height="200" rx="12" fill="#f3efe6"/>
+        <path d="M113 212 Q113 200 125 200 H281 Q293 200 293 212 V240 H113 Z" fill="#2f9e5a"/>
+        <text x="203" y="227" text-anchor="middle" style="font:800 17px var(--sans);letter-spacing:.2em;fill:#fff">MAR</text>
+        <text x="203" y="350" text-anchor="middle" style="font:800 92px var(--sans);fill:#14161b;letter-spacing:-.03em">19</text>
+        <text x="203" y="384" text-anchor="middle" style="font:700 14px var(--sans);letter-spacing:.2em;fill:#6b6658">2027</text>
+      </g>
+      <g id="pages"></g>
+    </g>
+  </svg>
+
+  <div id="endCard" class="abs">
+    <div class="k2">SHUTDOWN AVERTED</div>
+    <p class="q">Open<span>till March 19</span></p>
+    <div class="line">TO TRUMP'S DESK</div>
+    <div class="src">Sources: AP; ABC News; Courthouse News; Roll Call (Dec. 9-11, 2026). Draft Pentagon memo: WSJ via AP (Dec. 8). Senate vote Fri. Dec. 11, about 3 hours before midnight.</div>
+    <div class="by">Animated by Claude</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+
+<script>
+(() => {
+  const DUR = 19.5;
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, f) => a + (b - a) * f;
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = f => 1 - Math.pow(1 - f, 3);
+  const ein = f => f * f * f;
+  const eio = f => f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+  const op = (el, v) => { el.style.opacity = clamp(v, 0, 1).toFixed(3); };
+  const win = (t, a, b, c, d) => seg(t, a, b) * (1 - seg(t, c, d));
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  // dome windows (lit one by one)
+  const WIN = [];
+  [[166, 444], [184, 444], [203, 444], [222, 444], [240, 444], [176, 380], [203, 372], [230, 380], [160, 414], [246, 414]].forEach(([x, y], k) => {
+    WIN.push({ k, node: mk("rect", { x: x - 5, y: y - 8, width: 10, height: 16, rx: 2, fill: "#3a4150" }, $("wins")) }); });
+
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6;
+    mk("line", { x1: 203 + 46 * Math.sin(a), y1: 378 - 46 * Math.cos(a), x2: 203 + 52 * Math.sin(a), y2: 378 - 52 * Math.cos(a), stroke: "#9aa0ad", "stroke-width": 2 }, $("ticks")); }
+
+  // Senate 10x10: 0-81 yes, 82-95 no, 96-99 not voting
+  const SEN = [];
+  for (let i = 0; i < 100; i++) { const r = Math.floor(i / 10), c = i % 10;
+    SEN.push({ i, node: mk("circle", { cx: 86 + c * 26, cy: 176 + r * 23, r: 8 }, $("sen")) }); }
+
+  const E = {}; ["glow","g1","g2","g3","g4","g5","g6","dome","domeFill","domeLine","t1k","t1a","t1b","cal","clock","spare","spareT","fundL",
+    "barFill","barCol","hh","mh","h3k","n82","n82l","house","bigBill","xMark","houseBill","passed","memoG","stamp","calA","calB","endCard"].forEach(k => E[k] = $(k));
+
+  function render(t) {
+    // ---- Scene 1: 0 - 2.6
+    op(E.g1, 1 - seg(t, 2.3, 2.7));
+    op(E.dome, seg(t, 0.05, 0.6));
+    WIN.forEach(w => { const on = t > 0.7 + w.k * 0.09; w.node.setAttribute("fill", on ? "#f2b43c" : "#3a4150"); });
+    E.domeFill.setAttribute("opacity", (0.18 * seg(t, 1.5, 2.0)).toFixed(3));
+    E.domeLine.setAttribute("stroke", t > 1.5 ? "#8a7a52" : "#3a4150");
+    op(E.glow, win(t, 1.4, 2.0, 2.3, 2.7) * 1);
+    op(E.t1k, seg(t, 0.3, 0.7)); op(E.t1a, seg(t, 0.6, 1.0)); op(E.t1b, seg(t, 1.5, 1.8));
+    E.t1a.style.transform = `translateY(${(1 - eout(seg(t, 0.6, 1.2))) * 18}px)`;
+    E.t1b.style.transform = `scale(${lerp(1.3, 1, eout(seg(t, 1.5, 1.9)))})`; E.t1b.style.transformOrigin = "203px 536px";
+
+    // ---- Scene 2: 2.5 - 5.6
+    op(E.g2, win(t, 2.5, 2.9, 5.3, 5.7));
+    E.cal.style.transform = `translateY(${(1 - eout(seg(t, 2.5, 3.0))) * -20}px)`;
+    op(E.clock, seg(t, 2.8, 3.2));
+    const cf = eout(seg(t, 2.9, 4.2));
+    const mins = lerp(5 * 60, 9 * 60, cf);
+    const ma = (mins % 60) / 60 * 2 * Math.PI, ha = (mins / 60 % 12) / 12 * 2 * Math.PI;
+    E.mh.setAttribute("x2", (203 + 46 * Math.sin(ma)).toFixed(1)); E.mh.setAttribute("y2", (378 - 46 * Math.cos(ma)).toFixed(1));
+    E.hh.setAttribute("x2", (203 + 30 * Math.sin(ha)).toFixed(1)); E.hh.setAttribute("y2", (378 - 30 * Math.cos(ha)).toFixed(1));
+    E.spare.setAttribute("opacity", (0.55 * seg(t, 4.2, 4.5)).toFixed(3));
+    op(E.spareT, seg(t, 4.3, 4.6));
+    op(E.fundL, seg(t, 3.0, 3.3));
+    // bar drains as the clock runs, then snaps full when the vote lands
+    const drain = 1 - 0.8 * eio(seg(t, 3.0, 4.2));
+    const refill = eout(seg(t, 4.3, 4.9));
+    const bar = lerp(drain, 1, refill);
+    E.barFill.setAttribute("width", (274 * bar).toFixed(1));
+    E.barCol.setAttribute("fill", refill > 0 ? "#4fbf7a" : (bar > 0.45 ? "#4fbf7a" : (bar > 0.28 ? "#f2b43c" : "#e5484d")));
+
+    // ---- Scene 3: 5.5 - 9.0
+    op(E.g3, win(t, 5.5, 5.8, 8.8, 9.2));
+    op(E.h3k, seg(t, 5.6, 5.9));
+    SEN.forEach(s => { const i = s.i;
+      const app = seg(t, 5.6 + i * 0.005, 5.85 + i * 0.005);
+      let fill = "#2a2f3a";
+      if (i < 82) { if (t > 6.0 + i * 0.012) fill = "#4fbf7a"; }
+      else if (i < 96) { if (t > 7.0 + (i - 82) * 0.03) fill = "#e5484d"; }
+      s.node.setAttribute("fill", fill); s.node.setAttribute("r", (8 * eout(app)).toFixed(2)); });
+    op(E.n82, seg(t, 7.3, 7.6)); E.n82.style.transform = `scale(${lerp(1.2, 1, eout(seg(t, 7.3, 7.7)))})`; E.n82.style.transformOrigin = "203px 456px";
+    op(E.n82l, seg(t, 7.4, 7.7));
+    op(E.house, seg(t, 7.9, 8.2)); E.house.style.transform = `translateY(${(1 - eout(seg(t, 7.9, 8.3))) * 10}px)`;
+
+    // ---- Scene 4: 9.0 - 12.4
+    op(E.g4, win(t, 9.0, 9.2, 12.1, 12.5));
+    const bIn = eout(seg(t, 9.0, 9.5));
+    const fall = ein(seg(t, 10.5, 11.2));
+    E.bigBill.style.transformOrigin = "203px 295px";
+    E.bigBill.style.transform = `translateY(${(1 - bIn) * 40 + fall * 260}px) rotate(${fall * 22}deg)`;
+    op(E.bigBill, bIn * (1 - seg(t, 10.8, 11.2)));
+    op(E.xMark, win(t, 10.0, 10.15, 10.5, 10.8));
+    const hb = eout(seg(t, 11.0, 11.4));
+    E.houseBill.style.transform = `translateY(${(1 - hb) * 40}px)`; op(E.houseBill, hb);
+    const ps = seg(t, 11.5, 11.7);
+    op(E.passed, ps); E.passed.setAttribute("transform", `translate(203 342) rotate(-10) scale(${lerp(1.8, 1, eout(ps)).toFixed(3)})`);
+
+    // ---- Scene 5: 12.4 - 15.4
+    op(E.g5, win(t, 12.4, 12.6, 15.1, 15.5));
+    const mIn = eout(seg(t, 12.4, 13.0));
+    E.memoG.style.transformOrigin = "203px 325px";
+    E.memoG.style.transform = `translateY(${(1 - mIn) * 80}px) rotate(${-1.5 * mIn}deg)`;
+    const st = seg(t, 13.9, 14.1);
+    op(E.stamp, st); E.stamp.setAttribute("transform", `translate(203 430) rotate(-8) scale(${lerp(1.8, 1, eout(st)).toFixed(3)})`);
+
+    // ---- Scene 6: 15.4 - 17.4 calendar flip
+    op(E.g6, win(t, 15.4, 15.7, 17.2, 17.5));
+    const f1 = eio(seg(t, 15.9, 16.2)), f2 = eout(seg(t, 16.2, 16.55));
+    E.calA.style.transformOrigin = "203px 300px"; E.calB.style.transformOrigin = "203px 300px";
+    E.calA.style.transform = `scaleY(${(1 - f1).toFixed(3)})`; op(E.calA, t < 16.2 ? 1 : 0);
+    E.calB.style.transform = `scaleY(${f2.toFixed(3)})`; op(E.calB, t >= 16.2 ? 1 : 0);
+
+    // ---- End card 17.4 - 19.5
+    op(E.endCard, seg(t, 17.5, 18.0));
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
