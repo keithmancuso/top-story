@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Full House</title>
+<meta name="claude:search" content="A short silent animated news explainer in portrait format. A 435-seat House hemicycle fills in blue and red with two empty seats; Louisiana's two December 12 runoffs fill them red, completing the count at 435 of 435. The chamber rewinds to the 2024 split of 215 Democrats and 220 Republicans, then a wave of 45 seats turns blue to 260 versus 175. A bar chart of majority size at every new House since 1990 shows 260 as the biggest since 1990. Dark navy background with blue, red and amber accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
+<style>
+/* Full House (2026-12-13). Republicans won both Louisiana House runoffs on Sat Dec 12 (LA-5 Firment 58-42 over Moore,
+   LA-6 Miguez 56-44 over Banks; AP via Roll Call/WION), the last two House contests of the 2026 midterms. Final House
+   for the 120th Congress: Democrats 260, Republicans 175 (CBS/AP), the largest House majority for either party since the
+   1990 elections (D 267). 2024 result: R 220, D 215. Majority-party seats at each new Congress from history.house.gov.
+   New Congress convenes Jan 3, 2027.
+   Beats: title + 435-seat hemicycle with 2 empty seats (433/435) -> Louisiana chips, seats fill red, 435/435 ->
+   rewind to 2024 (215/220) and a 45-seat blue wave to 260/175 -> majority-size bars 1990-2026 -> end card + sources.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root {
+  --bg: #0a0e18; --ink: #f3efe6; --muted: #9aa3b5; --dim: #263043;
+  --d: #4f8cff; --r: #e5484d; --amber: #f2b43c;
+  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: #060910; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #060910; }
+#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
+  background: radial-gradient(110% 65% at 50% 50%, #141b2b 0%, #0a0e18 72%); }
+.abs { position: absolute; }
+#sv { left: 0; top: 0; width: 432px; height: 768px; }
+svg text { font-family: var(--sans); }
+.k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.ttl { font: 800 56px var(--serif); fill: var(--ink); letter-spacing: -.01em; }
+.yr { font: 800 54px var(--serif); fill: var(--ink); }
+.cnt { font: 800 46px var(--sans); fill: var(--ink); letter-spacing: -.02em; }
+.cnts { font: 700 22px var(--sans); fill: var(--muted); }
+.lbl { font: 700 12px var(--sans); letter-spacing: .18em; fill: var(--muted); }
+.chipT { font: 800 15px var(--sans); fill: var(--ink); letter-spacing: .06em; }
+.chipN { font: 700 13px var(--mono); fill: var(--ink); }
+.num { font: 800 44px var(--sans); letter-spacing: -.02em; }
+.ax { font: 600 11px var(--mono); fill: var(--muted); }
+.barv { font: 800 16px var(--sans); }
+#endCard { left: 26px; top: 176px; width: 354px; text-align: center; opacity: 0; }
+#endCard .k2 { font: 700 12px var(--sans); letter-spacing: .22em; color: var(--muted); }
+#endCard .q { margin: 10px 0 0; font: 800 62px/1.0 var(--serif); color: var(--ink); }
+#endCard .score { margin-top: 18px; font: 800 52px/1 var(--sans); letter-spacing: -.02em; }
+#endCard .score .d { color: var(--d); } #endCard .score .r { color: var(--r); } #endCard .score .s { color: #5b6578; margin: 0 8px; }
+#endCard .line { margin: 20px auto 0; display: inline-block; padding: 9px 14px; border: 1.5px solid var(--ink); border-radius: 6px;
+  font: 700 14px/1.3 var(--sans); color: var(--ink); letter-spacing: .12em; }
+#endCard .src { margin-top: 22px; padding-top: 12px; border-top: 1px solid #263043; font: 500 11.5px/1.55 var(--sans); color: var(--muted); }
+#endCard .by { margin-top: 6px; font: 500 11px/1.4 var(--sans); color: #737c8e; }
+#replay { position: absolute; left: 50%; top: 548px; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: rgba(10,14,24,.85); color: var(--ink); font: 600 13px/1 var(--sans);
+  letter-spacing: .08em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#replay[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <!-- Hemicycle (scenes 1-3) -->
+    <g id="hemi">
+      <g id="seats"></g>
+      <g id="rings"></g>
+      <g id="maj" opacity="0">
+        <path d="M203 254 l-6 -9 h12 z" fill="#f3efe6"/>
+        <text class="lbl" x="203" y="236" text-anchor="middle" style="fill:#f3efe6">218 TO WIN</text>
+      </g>
+    </g>
+
+    <!-- Scene 1: title + counter -->
+    <g id="g1">
+      <text id="t1k" class="k" x="203" y="140" text-anchor="middle">U.S. HOUSE · 435 SEATS</text>
+      <text id="t1" class="ttl" x="203" y="205" text-anchor="middle">Full House</text>
+    </g>
+    <g id="cntG">
+      <text id="cntN" class="cnt" x="196" y="512" text-anchor="end">433</text>
+      <text class="cnts" x="204" y="512">/ 435</text>
+      <text id="cntL" class="lbl" x="203" y="540" text-anchor="middle">DECIDED</text>
+    </g>
+
+    <!-- Scene 2: Louisiana chips -->
+    <g id="g2" opacity="0">
+      <text class="k" x="203" y="140" text-anchor="middle">LOUISIANA · DEC 12</text>
+      <g id="lead1" fill="none" stroke="#f2b43c" stroke-width="1.5" stroke-dasharray="3 3"><path id="l1"/></g>
+      <g id="lead2" fill="none" stroke="#f2b43c" stroke-width="1.5" stroke-dasharray="3 3"><path id="l2"/></g>
+      <g id="chip1">
+        <rect x="58" y="160" width="132" height="58" rx="8" fill="#121a2a" stroke="#f2b43c" stroke-width="1.5"/>
+        <text class="chipT" x="74" y="184">LA-5</text>
+        <rect x="74" y="196" width="100" height="8" rx="2" fill="#4f8cff"/>
+        <rect id="b1" x="74" y="196" width="58" height="8" rx="2" fill="#e5484d"/>
+        <text class="chipN" x="174" y="184" text-anchor="end">58–42</text>
+      </g>
+      <g id="chip2">
+        <rect x="216" y="160" width="132" height="58" rx="8" fill="#121a2a" stroke="#f2b43c" stroke-width="1.5"/>
+        <text class="chipT" x="232" y="184">LA-6</text>
+        <rect x="232" y="196" width="100" height="8" rx="2" fill="#4f8cff"/>
+        <rect id="b2" x="232" y="196" width="56" height="8" rx="2" fill="#e5484d"/>
+        <text class="chipN" x="332" y="184" text-anchor="end">56–44</text>
+      </g>
+    </g>
+
+    <!-- Scene 3: 2024 -> 2026 -->
+    <g id="g3" opacity="0">
+      <g id="yrA"><text class="yr" x="203" y="200" text-anchor="middle">2024</text></g>
+      <g id="yrB"><text class="yr" x="203" y="200" text-anchor="middle" style="fill:#4f8cff">2026</text></g>
+      <text id="nD" class="num" x="60" y="512" style="fill:#4f8cff">215</text>
+      <text id="nR" class="num" x="346" y="512" text-anchor="end" style="fill:#e5484d">220</text>
+      <text class="lbl" x="60" y="538">DEM</text>
+      <text class="lbl" x="346" y="538" text-anchor="end">REP</text>
+    </g>
+
+    <!-- Scene 4: majority size since 1990 -->
+    <g id="g4" opacity="0">
+      <text class="k" x="203" y="140" text-anchor="middle">MAJORITY SIZE, EACH NEW HOUSE</text>
+      <g id="grid">
+        <line x1="54" x2="370" y1="375" y2="375" stroke="#3a4458" stroke-width="1" stroke-dasharray="2 4"/>
+        <text class="ax" x="28" y="379">250</text>
+        <text class="ax" x="28" y="544">200</text>
+        <line x1="54" x2="370" y1="540" y2="540" stroke="#3a4458" stroke-width="1"/>
+      </g>
+      <line id="ref" x1="54" x2="370" y1="0" y2="0" stroke="#4f8cff" stroke-width="1.5" stroke-dasharray="2 4" opacity="0"/>
+      <g id="bars"></g>
+      <text class="ax" x="62" y="560" text-anchor="middle">1990</text>
+      <text class="ax" x="360" y="560" text-anchor="middle">2026</text>
+      <text id="v267" class="barv" x="55" y="0" text-anchor="start" style="fill:#9aa3b5">267</text>
+      <text id="v260" class="barv" x="360" y="0" text-anchor="middle" style="fill:#4f8cff">260</text>
+      <g id="since" opacity="0">
+        <rect x="96" y="170" width="214" height="40" rx="6" fill="none" stroke="#f3efe6" stroke-width="1.5"/>
+        <text x="203" y="196" text-anchor="middle" style="font:800 15px var(--sans);fill:#f3efe6;letter-spacing:.12em">BIGGEST SINCE 1990</text>
+      </g>
+    </g>
+  </svg>
+
+  <div id="endCard" class="abs">
+    <div class="k2">LAST TWO SEATS FILLED</div>
+    <div class="q">Full house.</div>
+    <div class="score"><span class="d">260</span><span class="s">–</span><span class="r">175</span></div>
+    <div class="line">SWORN IN JAN 3</div>
+    <div class="src">Sources: CBS News; AP via Roll Call/WION; U.S. House History Office (majority sizes)</div>
+    <div class="by">Animated by Claude</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+
+<script>
+(() => {
+  const DUR = 19.5;
+  const $ = id => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = p => 1 - Math.pow(1 - p, 3);
+  const ein = p => p * p * p;
+  const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const win = (t, a, b, c, d) => Math.min(seg(t, a, b), 1 - seg(t, c, d));
+  const op = (el, v) => { el.style.opacity = v.toFixed(3); };
+
+  // ---- Hemicycle geometry: 435 seats, 10 rows, sorted left -> right by angle
+  const CX = 203, CY = 440, R0 = 74, R1 = 172, ROWS = 10, N = 435;
+  const radii = [...Array(ROWS)].map((_, i) => R0 + i * (R1 - R0) / (ROWS - 1));
+  const sumR = radii.reduce((a, b) => a + b, 0);
+  let counts = radii.map(r => Math.round(N * r / sumR));
+  let diff = N - counts.reduce((a, b) => a + b, 0); counts[ROWS - 1] += diff;
+  const seats = [];
+  radii.forEach((r, row) => { const n = counts[row];
+    for (let j = 0; j < n; j++) { const th = Math.PI - j * Math.PI / (n - 1);
+      seats.push({ row, th, x: CX + r * Math.cos(th), y: CY - r * Math.sin(th) }); } });
+  seats.sort((a, b) => (b.th - a.th) || (a.row - b.row));
+  seats.forEach((s, i) => s.i = i);
+  const D26 = 260, D24 = 215;
+  // the two Louisiana seats: outer-row Republican seats near the right side
+  const outerR = seats.filter(s => s.row === ROWS - 1 && s.i >= D26);
+  const pick = a => outerR.reduce((best, s) => Math.abs(s.th - a) < Math.abs(best.th - a) ? s : best);
+  const LA = [pick(0.95), pick(0.42)];
+  LA.forEach(s => s.la = true);
+  const gS = $("seats"), gR = $("rings");
+  seats.forEach(s => { const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", s.x.toFixed(2)); c.setAttribute("cy", s.y.toFixed(2)); c.setAttribute("r", "0");
+    gS.appendChild(c); s.dot = c; });
+  LA.forEach(s => { const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", s.x.toFixed(2)); c.setAttribute("cy", s.y.toFixed(2)); c.setAttribute("r", "6");
+    c.setAttribute("fill", "none"); c.setAttribute("stroke", "#f2b43c"); c.setAttribute("stroke-width", "1.6");
+    gR.appendChild(c); s.ring = c; });
+  $("l1").setAttribute("d", `M124 218 L${LA[0].x.toFixed(1)} ${(LA[0].y - 7).toFixed(1)}`);
+  $("l2").setAttribute("d", `M282 218 L${LA[1].x.toFixed(1)} ${(LA[1].y - 7).toFixed(1)}`);
+
+  // ---- Bars: majority-party seats at the start of each Congress (history.house.gov), 2026 from CBS/AP
+  const BARS = [[1990,"d",267],[1992,"d",258],[1994,"r",230],[1996,"r",226],[1998,"r",223],[2000,"r",221],[2002,"r",229],
+    [2004,"r",232],[2006,"d",233],[2008,"d",257],[2010,"r",242],[2012,"r",234],[2014,"r",247],[2016,"r",241],[2018,"d",235],
+    [2020,"d",222],[2022,"r",222],[2024,"r",220],[2026,"d",260]];
+  const BY = v => 540 - (v - 200) * 3.3;   // axis starts at 200 seats (218 line labeled)
+  const BW = 13, BX0 = 55.5, BSTEP = (360 - 62) / (BARS.length - 1);
+  const gB = $("bars");
+  BARS.forEach((b, i) => { const r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", (BX0 + i * BSTEP).toFixed(2)); r.setAttribute("width", BW); r.setAttribute("rx", 2);
+    r.setAttribute("fill", b[1] === "d" ? "#4f8cff" : "#e5484d"); gB.appendChild(r); b.node = r; b.i = i; });
+  $("v267").setAttribute("y", (BY(267) - 8).toFixed(1));
+  $("v260").setAttribute("y", (BY(260) - 8).toFixed(1));
+  $("ref").setAttribute("y1", BY(267).toFixed(1)); $("ref").setAttribute("y2", BY(267).toFixed(1));
+
+  const E = {}; ["g1","t1","t1k","cntG","cntN","cntL","g2","chip1","chip2","lead1","lead2","b1","b2","g3","yrA","yrB","nD","nR","maj",
+    "hemi","g4","since","v267","v260","ref","endCard"].forEach(id => E[id] = $(id));
+
+  const DC = "#4f8cff", RC = "#e5484d";
+  function render(t) {
+    // ---- Hemicycle visibility
+    op(E.hemi, 1 - seg(t, 11.4, 11.8));
+    E.hemi.style.transformOrigin = "203px 440px";
+    E.hemi.style.transform = `scale(${lerp(1, 0.94, seg(t, 11.4, 11.8))})`;
+
+    // seat colors: 2026 layout in scenes 1-2; 2024 then wave in scene 3
+    const inRewind = t >= 7.6;
+    seats.forEach(s => {
+      const app = eout(seg(t, 0.35 + s.i * 0.0035, 0.75 + s.i * 0.0035));
+      let r = 3.7 * app, fill;
+      if (!inRewind) {
+        fill = s.i < D26 ? DC : RC;
+        if (s.la) { const k = s === LA[0] ? 0 : 1; const f = eout(seg(t, 5.3 + k * 0.5, 5.6 + k * 0.5));
+          r = 3.7 * f * (1 + 0.6 * Math.sin(Math.PI * f)); fill = RC; }
+      } else {
+        // 2024 layout: first 215 blue; wave turns seats 215-259 blue
+        if (s.i < D24) fill = DC;
+        else if (s.i < D26) { const w = seg(t, 9.0 + (s.i - D24) * 0.03, 9.15 + (s.i - D24) * 0.03); fill = w > 0.5 ? DC : RC;
+          r = 3.7 * (1 + 0.5 * Math.sin(Math.PI * w)); }
+        else fill = RC;
+        // dip for the rewind
+        const dip = 1 - 0.75 * Math.sin(Math.PI * seg(t, 7.4, 7.8));
+        r *= t < 7.8 ? dip : 1;
+      }
+      s.dot.setAttribute("r", r.toFixed(2)); s.dot.setAttribute("fill", fill);
+    });
+    // empty rings pulse until filled
+    LA.forEach((s, k) => { const filled = seg(t, 5.3 + k * 0.5, 5.6 + k * 0.5);
+      const appear = seg(t, 1.8, 2.2); const pulse = 1 + 0.25 * Math.sin(t * 6 + k);
+      s.ring.setAttribute("r", (6 * pulse).toFixed(2)); op(s.ring, appear * (1 - filled)); });
+
+    // ---- Scene 1: 0 - 3.6
+    op(E.g1, 1 - seg(t, 3.3, 3.6));
+    op(E.t1k, seg(t, 0.1, 0.5));
+    op(E.t1, seg(t, 0.4, 0.9)); E.t1.style.transform = `translateY(${(1 - eout(seg(t, 0.4, 1.0))) * 12}px)`;
+    op(E.cntG, seg(t, 2.2, 2.6) * (1 - seg(t, 7.2, 7.5)));
+    const n = 433 + (t >= 5.45 ? 1 : 0) + (t >= 5.95 ? 1 : 0);
+    E.cntN.textContent = n;
+    E.cntN.style.fill = n === 435 ? "#f2b43c" : "#f3efe6";
+    E.cntL.textContent = n === 435 ? "ALL DECIDED" : "DECIDED";
+
+    // ---- Scene 2: 3.6 - 7.4 Louisiana
+    op(E.g2, win(t, 3.6, 3.9, 7.0, 7.4));
+    [[E.chip1, E.lead1, 3.8], [E.chip2, E.lead2, 4.1]].forEach(([c, l, a]) => {
+      op(c, seg(t, a, a + 0.3)); c.style.transform = `translateY(${(1 - eout(seg(t, a, a + 0.4))) * 10}px)`;
+      op(l, seg(t, a + 0.3, a + 0.6)); });
+    E.b1.setAttribute("width", (58 * eout(seg(t, 4.2, 4.8))).toFixed(1));
+    E.b2.setAttribute("width", (56 * eout(seg(t, 4.5, 5.1))).toFixed(1));
+
+    // ---- Scene 3: 7.4 - 11.6 2024 -> 2026
+    op(E.g3, win(t, 7.5, 7.8, 11.3, 11.6));
+    const wave = seg(t, 9.0, 9.0 + 45 * 0.03 + 0.15);
+    const flip = seg(t, 10.2, 10.5);
+    op(E.yrA, 1 - flip); op(E.yrB, flip);
+    E.yrA.style.transform = `translateY(${-flip * 14}px)`; E.yrB.style.transform = `translateY(${(1 - flip) * 14}px)`;
+    const moved = Math.round(45 * wave);
+    E.nD.textContent = 215 + moved; E.nR.textContent = 220 - moved;
+    op(E.maj, win(t, 8.2, 8.5, 11.2, 11.5));
+
+    // ---- Scene 4: 11.6 - 16.0 bars
+    op(E.g4, win(t, 11.7, 12.0, 15.8, 16.1));
+    BARS.forEach(b => { const last = b.i === BARS.length - 1;
+      const a = last ? 13.6 : 12.0 + b.i * 0.07; const g = eout(seg(t, a, a + (last ? 0.7 : 0.35)));
+      const h = (540 - BY(b[2])) * g; b.node.setAttribute("y", (540 - h).toFixed(2)); b.node.setAttribute("height", Math.max(0, h).toFixed(2));
+      b.node.setAttribute("opacity", last ? 1 : (t > 14.3 ? (b.i === 0 ? 0.9 : 0.4) : 1)); });
+    op(E.v267, seg(t, 12.4, 12.7));
+    op(E.ref, seg(t, 12.6, 13.0) * 0.9);
+    op(E.v260, seg(t, 14.2, 14.5));
+    op(E.since, seg(t, 14.5, 14.9)); E.since.style.transformOrigin = "203px 190px";
+    E.since.style.transform = `scale(${lerp(1.15, 1, eout(seg(t, 14.5, 14.9)))})`;
+
+    // ---- End card 16.0 - 19.5
+    op(E.endCard, seg(t, 16.1, 16.6));
+    E.endCard.style.transform = `translateY(${(1 - eout(seg(t, 16.1, 16.7))) * 10}px)`;
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
