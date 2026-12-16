@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eight of Ten</title>
+<meta name="claude:search" content="A short silent animated news explainer in portrait format about the murder charges filed December 15, 2026 against Border Patrol agent Jesus Ochoa in the January 24, 2026 shooting of Alex Pretti, a 37-year-old VA ICU nurse, in Minneapolis. Per the complaint his gun had already been taken and he held a phone and glasses; ten shots, eight attributed to Ochoa; Ochoa the only involved officer without a body camera; a calendar flips 325 days from Jan 24 to Dec 15; two counts of second-degree murder, $1M bail, not in custody, DHS calls it politically motivated. Charged, not convicted.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=block">
+<style>
+/* Eight of Ten (2026-12-16). Hennepin County Attorney Mary Moriarty charged U.S. Border Patrol agent Jesus Ochoa, 44,
+   on Tue Dec 15 2026 with two counts of second-degree murder (intentional; unintentional while committing a felony) in the
+   killing of Alex Pretti, 37, an ICU nurse at the Minneapolis VA, shot about 9 a.m. Jan 24 2026 on Nicollet Ave near 26th St.
+   Per the complaint (CBS Minnesota): another agent had already taken Pretti's handgun; he was on his knees holding a phone and
+   his glasses; the medical examiner found 10 gunshot wounds; Ochoa fired 8 including the first, CBP officer Raymundo Gutierrez
+   fired 2 (no charging decision); Ochoa was the only involved officer not wearing a body camera. Judge set $1M bail, nationwide
+   warrant, Ochoa not in custody. DHS called the charge "politically motivated retaliation". 325 days Jan 24 -> Dec 15.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root {
+  --bg: #0c1220; --ink: #f2eee6; --muted: #93a0b8; --amber: #f2a93b; --grey: #6b778d; --red: #e5484d; --green: #4cc38a;
+  --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: #060a14; color: var(--ink); overflow: hidden; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; background: #060a14; }
+#stage { position: absolute; left: 50%; top: 50%; width: 432px; height: 768px; transform: translate(-50%, -50%); overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 42%, #18223a 0%, #0c1220 62%, #080c17 100%); }
+.abs { position: absolute; }
+#sv { left: 0; top: 0; width: 432px; height: 768px; }
+svg text { font-family: var(--sans); }
+.k { font: 700 12px var(--sans); letter-spacing: .22em; fill: var(--muted); }
+.lbl { font: 700 13px var(--sans); letter-spacing: .16em; fill: var(--ink); }
+.title { font: 800 58px var(--serif); fill: var(--ink); }
+.big { font: 800 64px var(--serif); fill: var(--ink); }
+.mono { font: 700 15px var(--mono); }
+#endCard { left: 26px; top: 128px; width: 354px; text-align: center; opacity: 0; }
+#endCard .doc { position: relative; margin: 0 auto; width: 250px; padding: 16px 14px 18px; background: #efe9dc; border-radius: 4px; color: #1b2233;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+#endCard .doc .cap { font: 700 11px var(--mono); letter-spacing: .08em; color: #4a5468; }
+#endCard .doc .rule { height: 6px; margin: 9px 18px 0; border-top: 2px solid #c9c1b0; border-bottom: 2px solid #c9c1b0; }
+#endCard .doc .lines i { display: block; height: 5px; margin: 8px 6px 0; background: #d6cfbf; border-radius: 3px; }
+#stamp { position: absolute; left: 50%; top: 50%; padding: 7px 10px; border: 3px solid var(--red); border-radius: 6px; color: var(--red);
+  font: 800 15px/1.15 var(--sans); letter-spacing: .05em; background: rgba(239,233,220,.85); white-space: nowrap; }
+#endCard .row { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+#endCard .chip { padding: 8px 11px; border: 1.5px solid var(--amber); border-radius: 6px; font: 700 13px var(--sans); letter-spacing: .1em; color: var(--amber); }
+#endCard .chip.g { border-color: #3a465e; color: var(--muted); }
+#endCard .dhs { margin-top: 12px; font: 600 12px var(--sans); letter-spacing: .12em; color: var(--muted); }
+#endCard .q { margin: 14px 0 0; font: 800 34px/1.05 var(--serif); color: var(--ink); }
+#endCard .src { margin-top: 14px; padding-top: 10px; border-top: 1px solid #27324a; font: 500 11px/1.5 var(--sans); color: var(--muted); }
+#replay { position: absolute; left: 50%; top: 556px; transform: translateX(-50%); padding: 9px 18px; border-radius: 999px;
+  border: 1.5px solid #3a465e; background: #121a2c; color: var(--ink); font: 700 13px var(--sans); letter-spacing: .08em; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+#replay[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <defs>
+      <g id="cop">
+        <circle cx="0" cy="-44" r="13" fill="currentColor"/>
+        <path d="M-24 -24 Q-24 -30 -18 -30 L18 -30 Q24 -30 24 -24 L24 30 L-24 30 Z" fill="currentColor"/>
+        <rect x="-15" y="30" width="12" height="34" rx="3" fill="currentColor"/>
+        <rect x="3" y="30" width="12" height="34" rx="3" fill="currentColor"/>
+      </g>
+    </defs>
+    <!-- Decorative street grid (background only) -->
+    <g id="deco" opacity=".5" stroke="#141d31" stroke-width="18" fill="none">
+      <path d="M-20 650 L460 610"/><path d="M90 790 L150 -20"/><path d="M-20 90 L460 60"/>
+    </g>
+
+    <!-- Scene 1: who / where / when -->
+    <g id="g1">
+      <text class="k" x="203" y="140" text-anchor="middle">MINNEAPOLIS · JAN 24, 2026</text>
+      <text id="title" class="title" x="203" y="300" text-anchor="middle">Eight of Ten</text>
+      <g id="badge" transform="translate(203 392)">
+        <circle r="34" fill="#121a2c" stroke="#3a465e" stroke-width="2"/>
+        <path d="M-6 -20 H6 V-6 H20 V6 H6 V20 H-6 V6 H-20 V-6 H-6 Z" fill="var(--ink)"/>
+      </g>
+      <text id="who1" class="lbl" x="203" y="462" text-anchor="middle" style="font-size:18px">ALEX PRETTI, 37</text>
+      <text id="who2" class="k" x="203" y="488" text-anchor="middle">VA ICU NURSE</text>
+    </g>
+
+    <!-- Scene 2: per the complaint, gun taken, phone + glasses in hands -->
+    <g id="g2" opacity="0">
+      <text class="k" x="203" y="140" text-anchor="middle">PER THE COMPLAINT</text>
+      <g id="gun" transform="translate(130 250)">
+        <rect x="-38" y="-18" width="78" height="16" rx="3" fill="var(--muted)"/>
+        <path d="M-8 -2 H6 Q12 -2 12 5 Q12 13 4 13 H-4" fill="none" stroke="var(--muted)" stroke-width="3.5"/>
+        <path d="M-38 -2 H-10 L-16 34 Q-17 38 -21 38 H-36 Q-40 38 -39 34 Z" fill="var(--muted)"/>
+      </g>
+      <path id="arrow" d="M170 204 H300 M290 196 L302 204 L290 212" stroke="var(--grey)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text id="taken" class="lbl" x="203" y="322" text-anchor="middle">GUN ALREADY TAKEN</text>
+      <g id="hands">
+        <g transform="translate(150 438)">
+          <rect x="-22" y="-40" width="44" height="80" rx="8" fill="none" stroke="var(--ink)" stroke-width="4"/>
+          <rect x="-14" y="-30" width="28" height="54" rx="2" fill="#2a3550"/>
+          <circle cx="0" cy="32" r="3" fill="var(--ink)"/>
+        </g>
+        <g transform="translate(262 438)" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round">
+          <circle cx="-22" cy="0" r="18"/><circle cx="22" cy="0" r="18"/>
+          <path d="M-5 -3 Q0 -9 5 -3"/><path d="M-40 -4 L-52 -14"/><path d="M40 -4 L52 -14"/>
+        </g>
+        <text class="lbl" x="203" y="526" text-anchor="middle">IN HIS HANDS</text>
+      </g>
+    </g>
+
+    <!-- Scene 3: ten shots -->
+    <g id="g3" opacity="0">
+      <text id="shotN" class="big" x="203" y="214" text-anchor="middle">0</text>
+      <text class="k" x="203" y="244" text-anchor="middle">SHOTS</text>
+      <g id="dots"></g>
+      <g id="legend">
+        <circle cx="96" cy="452" r="8" fill="var(--amber)"/>
+        <text class="lbl" x="112" y="457">OCHOA</text>
+        <text class="mono" x="186" y="457" fill="var(--amber)">8</text>
+        <circle cx="96" cy="484" r="8" fill="var(--grey)"/>
+        <text class="lbl" x="112" y="489" fill="var(--muted)">OTHER OFFICER</text>
+        <text class="mono" x="246" y="489" fill="var(--muted)">2</text>
+      </g>
+    </g>
+
+    <!-- Scene 4: body cams -->
+    <g id="g4" opacity="0">
+      <g id="cops"></g>
+      <rect id="ring" x="0" y="0" width="14" height="11" rx="2" fill="none" stroke="#0c1220" stroke-width="2" stroke-dasharray="3 2.5"/>
+      <text id="nocam" class="lbl" x="203" y="470" text-anchor="middle" style="fill:var(--amber)">NO BODY CAM</text>
+      <text id="ochoaLbl" class="k" x="0" y="420" text-anchor="middle" style="fill:var(--amber)">OCHOA</text>
+    </g>
+
+    <!-- Scene 5: calendar -->
+    <g id="g5" opacity="0">
+      <g id="cal" transform="translate(203 320)">
+        <rect x="-90" y="-100" width="180" height="190" rx="12" fill="#efe9dc"/>
+        <rect x="-90" y="-100" width="180" height="48" rx="12" fill="var(--red)"/>
+        <rect x="-90" y="-64" width="180" height="12" fill="var(--red)"/>
+        <text id="mon" x="0" y="-66" text-anchor="middle" style="font:800 24px var(--sans);letter-spacing:.2em" fill="#fff">JAN</text>
+        <g id="dayG"><text id="day" x="0" y="54" text-anchor="middle" style="font:800 92px var(--serif)" fill="#1b2233">24</text></g>
+      </g>
+      <text id="days" class="big" x="203" y="520" text-anchor="middle">0</text>
+      <text class="k" x="203" y="548" text-anchor="middle">DAYS</text>
+    </g>
+  </svg>
+
+  <div id="endCard" class="abs">
+    <div class="doc">
+      <div class="cap">STATE OF MINNESOTA v. OCHOA</div>
+      <div class="rule"></div>
+      <div class="lines"><i></i><i style="width:80%"></i><i></i><i style="width:64%"></i></div>
+      <div id="stamp">2 COUNTS · 2ND-DEGREE MURDER</div>
+    </div>
+    <div class="row"><span class="chip">$1M BAIL</span><span class="chip g">NOT IN CUSTODY</span></div>
+    <div class="dhs">DHS: “POLITICALLY MOTIVATED”</div>
+    <div class="q">Charged, not convicted.</div>
+    <div class="src">Sources: Hennepin County Attorney criminal complaint (Dec 15, 2026); CBS News Minnesota; MPR News; Fox News</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+<script>
+(() => {
+  const DUR = 19.5;
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const win = (t, a, b, c, d) => Math.min(seg(t, a, b), 1 - seg(t, c, d));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const eout = p => 1 - Math.pow(1 - p, 3);
+  const ein = p => p * p * p;
+  const op = (el, v) => { el.style.opacity = (+v).toFixed(3); };
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  const E = {}; ["deco","g1","title","badge","who1","who2","g2","gun","arrow","taken","hands","g3","shotN","dots","legend","g4","cops","ring","nocam","ochoaLbl",
+    "g5","cal","mon","day","dayG","days","endCard","stamp"].forEach(id => E[id] = $(id));
+
+  // Ten shot dots: 2 rows of 5; first 8 (including the first) Ochoa, last 2 other officer (order is illustrative)
+  const shots = [];
+  for (let i = 0; i < 10; i++) {
+    const cx = 103 + (i % 5) * 50, cy = 310 + Math.floor(i / 5) * 56;
+    mk("circle", { cx, cy, r: 18, fill: "none", stroke: "#2b3650", "stroke-width": 2 }, E.dots);
+    const f = mk("circle", { cx, cy, r: 18, fill: i < 8 ? "var(--amber)" : "var(--grey)" }, E.dots);
+    shots.push(f);
+  }
+
+  // Six officers; Ochoa at index 2 has no camera
+  const OCH = 2, copsArr = [];
+  for (let i = 0; i < 6; i++) {
+    const x = 58 + i * 58, y = 340;
+    const g = mk("g", { transform: `translate(${x} ${y})`, style: "color:#56627a" }, E.cops);
+    const u = mk("use", { href: "#cop" }, g);
+    let cam = null;
+    if (i !== OCH) cam = mk("rect", { x: -6, y: -20, width: 12, height: 9, rx: 2, fill: "var(--green)" }, g);
+    copsArr.push({ g, cam, x, y });
+  }
+  E.ring.setAttribute("x", copsArr[OCH].x - 7); E.ring.setAttribute("y", copsArr[OCH].y - 21);
+  E.ochoaLbl.setAttribute("x", copsArr[OCH].x);
+
+  function render(t) {
+    // ---- Scene 1 (0-3.2)
+    op(E.g1, 1 - seg(t, 2.9, 3.2));
+    op(E.title, seg(t, 0.2, 0.7));
+    E.title.style.transform = `translateY(${((1 - eout(seg(t, 0.2, 0.8))) * 10).toFixed(1)}px)`;
+    op(E.badge, seg(t, 0.9, 1.3)); op(E.who1, seg(t, 1.1, 1.5)); op(E.who2, seg(t, 1.3, 1.7));
+
+    // ---- Scene 2 (3.2-7.0)
+    op(E.g2, win(t, 3.2, 3.5, 6.7, 7.0));
+    const gp = eout(seg(t, 3.8, 4.6));
+    E.gun.setAttribute("transform", `translate(${lerp(130, 330, gp).toFixed(1)} 250)`);
+    op(E.gun, 1 - 0.65 * gp);
+    op(E.arrow, seg(t, 3.6, 3.9) * (1 - seg(t, 4.5, 4.8)));
+    op(E.taken, seg(t, 4.3, 4.7));
+    op(E.hands, seg(t, 5.1, 5.5));
+
+    // ---- Scene 3 (7.0-10.8)
+    op(E.g3, win(t, 7.0, 7.3, 10.5, 10.8));
+    let n = 0;
+    shots.forEach((s, i) => { const a = 7.5 + i * 0.22, p = seg(t, a, a + 0.12); if (t >= a) n = i + 1;
+      s.setAttribute("opacity", p.toFixed(3)); s.setAttribute("r", (18 * (0.4 + 0.6 * eout(p))).toFixed(2)); });
+    E.shotN.textContent = String(n);
+    op(E.legend, seg(t, 9.8, 10.1));
+
+    // ---- Scene 4 (10.8-13.6)
+    op(E.g4, win(t, 10.8, 11.1, 13.3, 13.6));
+    const dim = seg(t, 11.7, 12.0);
+    copsArr.forEach((c, i) => {
+      if (i === OCH) c.g.style.color = dim > 0 ? "var(--amber)" : "#56627a";
+      else op(c.g, 1 - 0.55 * dim);
+    });
+    op(E.ring, seg(t, 11.8, 12.1)); E.ring.setAttribute("stroke-dashoffset", (t * 10).toFixed(1));
+    op(E.ochoaLbl, seg(t, 11.9, 12.2));
+    op(E.nocam, seg(t, 12.1, 12.4));
+
+    // ---- Scene 5 (13.6-16.2): calendar Jan 24 -> Dec 15, 325 days
+    op(E.g5, win(t, 13.6, 13.9, 15.9, 16.2));
+    const cp = seg(t, 14.1, 15.3);
+    const dayN = Math.round(325 * (cp < 0.5 ? 2 * cp * cp : 1 - Math.pow(-2 * cp + 2, 2) / 2));
+    E.days.textContent = String(dayN);
+    const d = new Date(Date.UTC(2026, 0, 24) + dayN * 86400000);
+    E.mon.textContent = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getUTCMonth()];
+    E.day.textContent = String(d.getUTCDate());
+    const flick = cp > 0 && cp < 1 ? 0.75 + 0.25 * Math.abs(Math.cos(t * 40)) : 1;
+    E.dayG.setAttribute("transform", `scale(1 ${flick.toFixed(3)})`);
+    E.days.style.fill = cp >= 1 ? "var(--amber)" : "var(--ink)";
+
+    // ---- End card (16.3-19.5)
+    op(E.deco, 0.5 * (1 - 0.5 * seg(t, 16.0, 16.4)));
+    op(E.endCard, seg(t, 16.3, 16.7));
+    E.endCard.style.transform = `translateY(${((1 - eout(seg(t, 16.3, 16.9))) * 10).toFixed(1)}px)`;
+    const sp = seg(t, 16.8, 17.1);
+    op(E.stamp, sp);
+    E.stamp.style.transform = `translate(-50%, -50%) rotate(-8deg) scale(${(1.5 - 0.5 * eout(sp)).toFixed(3)})`;
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
