@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Above the Range</title>
+<meta name="claude:search" content="A short silent portrait news animation about a federal prison sentence in a high-profile Manhattan killing case. A vertical years ruler compares the defense request, sentencing guidelines, the prosecution request and the sentence imposed, then shows the pending state trial and closes on a quote. Plays once with a replay button.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0f1114;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#efe7d6}
+#stage{position:fixed;left:50%;top:50%;width:432px;height:768px;transform:translate(-50%,-50%);transform-origin:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 40%,#1d2128 0%,#121418 60%,#0c0d10 100%)}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+.lbl{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sm{font-size:12px;color:#b9b1a2}
+.amber{color:#f0a63a}
+svg{overflow:visible}
+#replay{position:absolute;left:50%;top:572px;transform:translateX(-50%);font:700 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;
+ color:#efe7d6;background:rgba(255,255,255,.08);border:1px solid rgba(239,231,214,.35);border-radius:14px;padding:7px 16px;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+</style></head><body>
+<div id="stage">
+ <div class="grain"></div>
+
+ <!-- S1 title -->
+ <svg id="gavel" class="a" style="left:156px;top:200px" width="120" height="120" viewBox="0 0 120 120">
+  <g id="gavelHead" style="transform-origin:96px 100px">
+   <rect x="22" y="22" width="56" height="26" rx="5" fill="#efe7d6" transform="rotate(-35 50 35)"/>
+   <rect x="48" y="40" width="9" height="62" rx="4" fill="#c9a66b" transform="rotate(-35 50 35)"/>
+  </g>
+  <rect x="34" y="102" width="62" height="10" rx="3" fill="#8a7a5c"/>
+ </svg>
+ <svg id="shock" class="a" style="left:116px;top:280px" width="200" height="60" viewBox="0 0 200 60">
+  <ellipse cx="100" cy="30" rx="90" ry="18" fill="none" stroke="#f0a63a" stroke-width="2"/></svg>
+ <div id="t1" class="a lbl" style="left:26px;width:354px;top:348px;text-align:center;font-size:40px;letter-spacing:.04em;line-height:1">THE SENTENCE</div>
+ <div id="t2" class="a lbl sm" style="left:26px;width:354px;top:402px;text-align:center;font-size:13px">Federal court · NYC · Dec 18</div>
+
+ <!-- S2 timeline -->
+ <svg id="tline" class="a" style="left:0;top:0" width="432" height="768"><line id="tl" x1="78" y1="340" x2="328" y2="340" stroke="#5b5f66" stroke-width="2" stroke-dasharray="250" stroke-dashoffset="250"/></svg>
+ <div id="n1" class="a" style="left:48px;top:310px;width:60px;height:60px">
+  <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#1b1e24" stroke="#c0504a" stroke-width="2"/>
+   <circle cx="30" cy="22" r="7" fill="#efe7d6"/><path d="M17 46c1-10 7-14 13-14s12 4 13 14z" fill="#efe7d6"/><rect x="27" y="32" width="6" height="11" fill="#1b1e24"/><path d="M28.5 32l1.5 9 1.5-9z" fill="#c0504a"/></svg></div>
+ <div id="n2" class="a" style="left:173px;top:310px;width:60px;height:60px">
+  <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#1b1e24" stroke="#8ea3b8" stroke-width="2"/>
+   <circle cx="22" cy="33" r="8" fill="none" stroke="#efe7d6" stroke-width="3.5"/><circle cx="38" cy="33" r="8" fill="none" stroke="#efe7d6" stroke-width="3.5"/><path d="M29 27q1-6 2 0" stroke="#efe7d6" stroke-width="3" fill="none"/></svg></div>
+ <div id="n3" class="a" style="left:298px;top:310px;width:60px;height:60px">
+  <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#1b1e24" stroke="#f0a63a" stroke-width="2"/>
+   <rect x="19" y="14" width="22" height="30" rx="2" fill="#efe7d6"/><path d="M23 22h14M23 27h14M23 32h9" stroke="#1b1e24" stroke-width="2"/><path d="M33 40l4 4 9-11" stroke="#f0a63a" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+ <div id="l1" class="a lbl" style="left:28px;width:100px;top:382px;text-align:center;font-size:15px">Dec 4 '24<div class="sm" style="margin-top:4px">CEO shot</div></div>
+ <div id="l2" class="a lbl" style="left:153px;width:100px;top:382px;text-align:center;font-size:15px">+5 days<div class="sm" style="margin-top:4px">Arrested</div></div>
+ <div id="l3" class="a lbl" style="left:272px;width:108px;top:382px;text-align:center;font-size:15px">Aug '26<div class="sm" style="margin-top:4px">Pleads guilty</div></div>
+
+ <!-- S3 ruler -->
+ <svg id="ruler" class="a" style="left:0;top:0" width="432" height="768">
+  <rect id="col" x="170" y="190" width="40" height="370" rx="4" fill="#1b1e24" stroke="#3a3e45" stroke-width="1.5"/>
+    <rect id="fill" x="174" y="556" width="32" height="0" rx="2" fill="#f0a63a"/>
+  <rect id="band" x="170" y="282.5" width="40" height="55.5" fill="#8ea3b8" opacity="0"/>
+  <g id="ticks" stroke="#5b5f66" stroke-width="1.5"></g>
+  <line id="lifeLine" x1="190" y1="186" x2="190" y2="146" stroke="#c0504a" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+ </svg>
+ <div id="zero" class="a lbl sm" style="left:126px;width:36px;top:552px;text-align:right">0</div>
+ <div id="gl" class="a lbl" style="left:30px;width:130px;top:288px;text-align:right;font-size:13px;color:#8ea3b8;line-height:1.25">Guidelines<br><span style="font-size:22px">24–30</span></div>
+ <div id="df" class="a lbl" style="left:224px;width:150px;top:316px;font-size:13px;color:#8ea3b8;line-height:1.25">◀ Defense<br><span style="font-size:22px">25</span></div>
+ <div id="pr" class="a lbl" style="left:124px;width:132px;top:116px;text-align:center;font-size:13px;color:#c0504a;line-height:1.2">Prosecutors<br><span style="font-size:22px">LIFE</span></div>
+ <div id="big" class="a lbl amber" style="transform-origin:0 50%;left:224px;width:136px;top:196px;font-size:64px;letter-spacing:0;line-height:1">35+<div style="font-size:16px;letter-spacing:.1em;margin-top:2px">Years</div></div>
+ <div id="np" class="a lbl" style="left:226px;top:290px;font-size:11px;padding:4px 8px;border:1.5px solid #efe7d6;border-radius:4px">No parole</div>
+
+ <!-- S4 two courts -->
+ <div id="c1" class="a" style="left:40px;top:290px;width:150px;text-align:center">
+  <svg width="110" height="100" viewBox="0 0 110 100"><path d="M8 34L55 8l47 26z" fill="#efe7d6"/><rect x="12" y="36" width="86" height="6" fill="#efe7d6"/>
+   <g fill="#efe7d6"><rect x="18" y="46" width="10" height="36"/><rect x="38" y="46" width="10" height="36"/><rect x="62" y="46" width="10" height="36"/><rect x="82" y="46" width="10" height="36"/></g><rect x="8" y="84" width="94" height="8" fill="#efe7d6"/></svg>
+  <div class="lbl" style="font-size:16px;margin-top:10px">Federal</div></div>
+ <svg id="check" class="a" style="left:118px;top:266px" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#f0a63a"/><path d="M20 36l10 10 21-22" stroke="#121418" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div id="c2" class="a" style="left:222px;top:290px;width:150px;text-align:center">
+  <svg width="110" height="100" viewBox="0 0 110 100"><path d="M8 34L55 8l47 26z" fill="#5b5f66"/><rect x="12" y="36" width="86" height="6" fill="#5b5f66"/>
+   <g fill="#5b5f66"><rect x="18" y="46" width="10" height="36"/><rect x="38" y="46" width="10" height="36"/><rect x="62" y="46" width="10" height="36"/><rect x="82" y="46" width="10" height="36"/></g><rect x="8" y="84" width="94" height="8" fill="#5b5f66"/></svg>
+  <div class="lbl" style="font-size:16px;margin-top:10px">State</div></div>
+ <div id="cal" class="a" style="left:316px;top:256px;width:62px;height:70px;background:#efe7d6;border-radius:6px;overflow:hidden;text-align:center;color:#121418">
+  <div class="lbl" style="background:#c0504a;color:#efe7d6;font-size:12px;padding:4px 0">Feb</div><div style="font:800 34px/44px 'Helvetica Neue',Arial,sans-serif">9</div></div>
+ <div id="mt" class="a lbl sm" style="left:222px;width:150px;top:440px;text-align:center;font-size:13px;color:#efe7d6">Murder trial</div>
+
+ <!-- S5 end -->
+ <div id="q1" class="a" style="left:34px;width:340px;top:196px;font:italic 400 27px/1.3 Georgia,'Times New Roman',serif;color:#d8d0c0">“The killer did not murder a symbol.</div>
+ <div id="q2" class="a" style="left:34px;width:340px;top:290px;font:italic 700 40px/1.15 Georgia,'Times New Roman',serif;color:#efe7d6">He murdered Brian.”</div>
+ <div id="qa" class="a lbl sm" style="left:34px;width:340px;top:398px;font-size:12px">— Paulette Thompson, widow</div>
+ <div id="rule" class="a" style="left:34px;top:430px;width:60px;height:3px;background:#f0a63a"></div>
+ <div id="src" class="a" style="left:34px;width:340px;top:504px;font-size:11px;line-height:1.45;color:#9d968a">Sources: AP via PBS NewsHour; ABC7 New York; Al Jazeera; CBS News; Axios. Sentencing Dec 18, 2026, U.S. District Court, Manhattan.</div>
+ <button id="replay">↻ REPLAY</button>
+</div>
+<script>
+(function(){
+const D=19.5, $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const r=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// window in/out
+function win(t,a,b,fi=.4,fo=.4){return Math.min(eo(r(t,a,a+fi)), 1-r(t,b-fo,b));}
+function set(id,o,tf){const e=$(id);e.style.opacity=o;e.style.transform=tf||'';}
+// ticks
+const tg=$('ticks');for(let y=0;y<=40;y+=5){const yy=560-y*9.25;const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+ l.setAttribute('x1',y%10?163:158);l.setAttribute('x2',170);l.setAttribute('y1',yy);l.setAttribute('y2',yy);tg.appendChild(l);}
+function render(t){
+ // S1 0-3
+ const s1=win(t,0,3.0,.3,.4);
+ const drop=eo(r(t,.1,.7));
+ set('gavel',s1,`translateY(${-30*(1-drop)}px)`);
+ const sw=r(t,.75,.95), hit=r(t,.7,.85);
+ $('gavelHead').style.transform=`rotate(${-28*(1-eo(hit))+ (t>.85? 0:0)}deg)`;
+ const sh=r(t,.8,1.6); set('shock',(t>.8&&t<1.6?1-sh:0)*s1,`scale(${.4+sh*.9})`);
+ set('t1',win(t,1.0,3.0,.4,.4),`translateY(${12*(1-eo(r(t,1.0,1.5)))}px)`);
+ set('t2',win(t,1.4,3.0,.4,.4));
+ // S2 3.0-6.6
+ const s2=win(t,3.0,6.6,.3,.4);
+ set('tline',s2); $('tl').style.strokeDashoffset=250*(1-eio(r(t,3.4,5.4)));
+ [['n1','l1',3.2],['n2','l2',4.1],['n3','l3',5.0]].forEach(([n,l,a])=>{
+  const p=r(t,a,a+.45); set(n,Math.min(eo(p),s2),`scale(${.6+.4*back(p)})`);
+  set(l,Math.min(eo(r(t,a+.2,a+.6)),s2),`translateY(${8*(1-eo(r(t,a+.2,a+.6)))}px)`);});
+ // S3 6.6-14.4
+ const s3=win(t,6.6,14.4,.4,.4);
+ const grow=eio(r(t,6.6,7.4));
+ set('ruler',s3); $('col').setAttribute('y',560-370*grow); $('col').setAttribute('height',370*grow);
+ tg.style.opacity=grow; set('zero',s3*grow);
+ const bandO=eo(r(t,7.6,8.1)); $('band').setAttribute('opacity',.45*bandO);
+ set('gl',Math.min(bandO,s3),`translateX(${-10*(1-bandO)}px)`);
+ const dO=eo(r(t,8.4,8.9)); set('df',Math.min(dO,s3)*(1-.55*r(t,11.0,11.4)),`translateX(${10*(1-dO)}px)`);
+ const pO=eo(r(t,9.2,9.7)); set('pr',Math.min(pO,s3),`translateY(${8*(1-pO)}px)`); $('lifeLine').setAttribute('opacity',pO);
+ const yrs=35.33*eio(r(t,10.1,12.3)); $('fill').setAttribute('y',556-yrs*9.25+ (yrs>0?0:0)); $('fill').setAttribute('height',Math.max(0,yrs*9.25-4));
+ const bg=r(t,12.2,12.6); set('big',Math.min(eo(bg),s3),`scale(${1.12-.12*eo(bg)})`);
+ set('np',Math.min(eo(r(t,12.9,13.3)),s3));
+ // S4 14.4-16.9
+ const s4=win(t,14.4,16.9,.4,.4);
+ set('c1',s4,`translateY(${10*(1-eo(r(t,14.4,14.9)))}px)`);
+ const ck=r(t,14.8,15.2); set('check',Math.min(eo(ck),s4),`scale(${1.4-.4*back(ck)})`);
+ set('c2',Math.min(eo(r(t,15.2,15.6)),s4),`translateY(${10*(1-eo(r(t,15.2,15.7)))}px)`);
+ const cf=r(t,15.6,16.0); set('cal',Math.min(eo(cf),s4),`perspective(300px) rotateX(${-80*(1-eo(cf))}deg)`);
+ set('mt',Math.min(eo(r(t,15.8,16.2)),s4));
+ // S5 16.9-19.5
+ set('q1',eo(r(t,17.0,17.5)),`translateY(${10*(1-eo(r(t,17.0,17.5)))}px)`);
+ set('q2',eo(r(t,17.6,18.1)),`translateY(${10*(1-eo(r(t,17.6,18.1)))}px)`);
+ set('qa',eo(r(t,18.0,18.4))); set('rule',eo(r(t,18.0,18.4)),`scaleX(${eo(r(t,18.0,18.4))})`);
+ set('src',eo(r(t,18.2,18.6)));
+}
+let start=null,raf=null,playing=false;
+function loop(ts){if(start===null)start=ts;const t=(ts-start)/1000;render(Math.min(t,D));
+ if(t<D)raf=requestAnimationFrame(loop);else{playing=false;$('replay').style.display='block';}}
+function play(){cancelAnimationFrame(raf);start=null;playing=true;$('replay').style.display='none';raf=requestAnimationFrame(loop);}
+$('replay').onclick=play;
+function fit(){const de=document.documentElement,s=Math.min(de.clientWidth/432,de.clientHeight/768);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+window.__story={duration:D,seek(t){cancelAnimationFrame(raf);playing=false;render(cl(t,0,D));}};
+render(0);play();
+})();
+</script></body></html>
