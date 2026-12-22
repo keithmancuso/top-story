@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of Gas</title>
+<meta name="claude:search" content="A short silent portrait news animation about Iran's third nationwide energy shutdown in December 2026. Iran holds about 16 percent of the world's proven gas reserves, but Israeli strikes in March damaged four South Pars gas-processing plants, the war adds a daily gas gap of about 130 million cubic meters, and a one-day closure of offices and schools saves only 20 to 30 million. Shutdowns on December 9, 12 and 22 with offices closed and classes online, scheduled power cuts of up to two hours, restrictions expected into March. Plays once with a replay button.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#070a10;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#eef2f7}
+#stage{position:fixed;left:50%;top:50%;width:432px;height:768px;transform:translate(-50%,-50%);transform-origin:center;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 44%,#141b2a 0%,#0c111b 60%,#06080d 100%)}
+.a{position:absolute;opacity:0;will-change:transform,opacity}
+.lbl{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.c{left:26px;width:354px;text-align:center}
+.sm{font-size:13px;color:#9aa6b8}
+svg{overflow:visible}
+#replay{position:absolute;left:50%;top:566px;transform:translateX(-50%);font:700 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;
+ color:#eef2f7;background:rgba(255,255,255,.08);border:1px solid rgba(238,242,247,.35);border-radius:14px;padding:7px 16px;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+</style></head><body>
+<div id="stage">
+ <svg id="snow" style="position:absolute;left:0;top:0" width="432" height="768"></svg>
+ <div class="grain"></div>
+
+ <!-- S1 title: burner -->
+ <svg id="burner" class="a" style="left:136px;top:150px" width="160" height="160" viewBox="0 0 160 160">
+  <ellipse cx="80" cy="128" rx="62" ry="14" fill="none" stroke="#3a4458" stroke-width="6"/>
+  <g id="flames"></g>
+ </svg>
+ <div id="t1" class="a lbl c" style="top:342px;font-size:48px;letter-spacing:.05em;line-height:1;white-space:nowrap">OUT OF GAS</div>
+ <div id="t2" class="a lbl c sm" style="top:404px;font-size:14px">Iran · Dec 22</div>
+
+ <!-- S2 reserves dot grid -->
+ <div id="pct" class="a lbl c" style="top:120px;font-size:56px;line-height:1;color:#62b0ff">16%</div>
+ <div id="pctS" class="a lbl c sm" style="top:182px">World gas reserves</div>
+ <svg id="grid" class="a" style="left:0;top:0" width="432" height="768"><g id="dots"></g></svg>
+ <div id="iran" class="a lbl" style="left:70px;top:478px;font-size:15px;color:#62b0ff">■ Iran</div>
+
+ <!-- S3 South Pars -->
+ <div id="sp" class="a lbl c" style="top:124px;font-size:34px;line-height:1">South Pars</div>
+ <div id="spS" class="a lbl c sm" style="top:166px">Israeli strikes · March</div>
+ <svg id="plants" class="a" style="left:0;top:0" width="432" height="768"><g id="pl"></g></svg>
+ <div id="hit" class="a lbl c" style="top:430px;font-size:30px;color:#ff6a4d;line-height:1">4 plants hit</div>
+
+ <!-- S4 gap blocks -->
+ <div id="gap" class="a lbl c" style="top:116px;font-size:18px;line-height:1.1">War-added daily gap</div>
+ <div id="gapN" class="a lbl c" style="top:142px;font-size:40px;line-height:1;color:#ff6a4d">130M <span style="text-transform:none">m³</span></div>
+ <svg id="tank" class="a" style="left:0;top:0" width="432" height="768"><g id="blocks"></g></svg>
+ <div id="off" class="a lbl" style="left:262px;top:506px;width:118px;font-size:15px;line-height:1.25;color:#62b0ff">1 day off<br><span style="font-size:26px">20–30M</span></div>
+
+ <!-- S5 calendar -->
+ <div id="dec" class="a lbl c" style="top:118px;font-size:34px;line-height:1">December</div>
+ <div id="decS" class="a lbl c sm" style="top:160px">Offices shut · classes online</div>
+ <svg id="cal" class="a" style="left:0;top:0" width="432" height="768"><g id="days"></g></svg>
+ <div id="third" class="a lbl c" style="top:470px;font-size:30px;color:#ff6a4d;line-height:1">3rd shutdown</div>
+
+ <!-- S6 skyline -->
+ <svg id="city" class="a" style="left:0;top:0" width="432" height="768"><g id="bld"></g></svg>
+ <div id="cut" class="a lbl c" style="top:128px;font-size:26px;line-height:1;color:#f2b84b;white-space:nowrap">Up to 2-hr power cuts</div>
+ <div id="mar" class="a lbl c sm" style="top:170px;font-size:15px">Into March</div>
+
+ <!-- End -->
+ <div id="e1" class="a lbl c" style="top:200px;font-size:46px;line-height:1.05;color:#62b0ff">Gas-rich.</div>
+ <div id="e2" class="a lbl c" style="top:254px;font-size:46px;line-height:1.05;color:#ff6a4d">Gas-short.</div>
+ <div id="rule" class="a" style="left:186px;top:328px;width:60px;height:3px;background:#3a4458"></div>
+ <div id="src" class="a" style="left:40px;width:340px;top:420px;font-size:11px;line-height:1.5;color:#8b96a8;text-align:center">Sources: Iran Interior Ministry via IRNA, The National, Al Jazeera (Dec 20), Fox News, CBS News/AFP, JNS; reserves share: US EIA. Block and calendar graphics to scale; skyline illustrative.</div>
+ <button id="replay">↻ REPLAY</button>
+</div>
+<script>
+(function(){
+const D=19.5, $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const r=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+function win(t,a,b,fi=.4,fo=.4){return Math.min(eo(r(t,a,a+fi)),1-r(t,b-fo,b));}
+function set(id,o,tf){const e=$(id);e.style.opacity=o;e.style.transform=tf||'';}
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
+let s=20261222;const rnd=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;
+const BLUE='#62b0ff',RED='#ff6a4d',AMB='#f2b84b',DIM='#2a3242';
+
+// snow (decoration, deterministic)
+const SN=[];for(let i=0;i<46;i++){const c=mk('circle',{r:(1+rnd()*1.6).toFixed(2),fill:'#dfe8f5'},$('snow'));SN.push({c,x:rnd()*432,v:18+rnd()*26,ph:rnd()*768,w:rnd()*6.28,o:.15+rnd()*.35});}
+
+// burner flames: 9 tongues around ring
+const FL=[];for(let i=0;i<9;i++){const p=mk('path',{fill:BLUE},$('flames'));FL.push({p,x:28+i*13,ph:rnd()*6.28});}
+
+// S2 dot grid 10x10, 16 Iran
+const DOTS=[];for(let k=0;k<100;k++){const col=k%10,row=(k/10)|0;
+ const c=mk('circle',{cx:81+col*30,cy:222+row*25,r:9,fill:DIM},$('dots'));DOTS.push(c);}
+
+// S3 plants
+const PL=[];for(let i=0;i<4;i++){const x=58+i*82,g=mk('g',{},$('pl'));
+ const tank=mk('rect',{x:x,y:300,width:50,height:80,rx:10,fill:'#1a2333',stroke:BLUE,'stroke-width':4},g);
+ mk('line',{x1:x+4,y1:330,x2:x+46,y2:330,stroke:BLUE,'stroke-width':3,opacity:.6},g);
+ const stack=mk('rect',{x:x+56,y:250,width:8,height:130,fill:'#1a2333',stroke:BLUE,'stroke-width':3},g);
+ const fl=mk('path',{fill:BLUE},g);
+ const boom=mk('circle',{cx:x+30,cy:320,r:0,fill:RED,opacity:0},g);
+ const xg=mk('g',{opacity:0},g);mk('line',{x1:x+12,y1:318,x2:x+38,y2:344,stroke:RED,'stroke-width':6,'stroke-linecap':'round'},xg);mk('line',{x1:x+38,y1:318,x2:x+12,y2:344,stroke:RED,'stroke-width':6,'stroke-linecap':'round'},xg);
+ PL.push({tank,stack,fl,boom,xg,x,t0:7.0+i*.42});}
+mk('line',{x1:50,y1:392,x2:378,y2:392,stroke:'#3a4458','stroke-width':3},$('pl'));
+
+// S4 13 blocks of 10M, stacked
+const BL=[];for(let k=0;k<13;k++){const y=590-(k+1)*30;
+ const b=mk('rect',{x:120,y:y+3,width:120,height:24,rx:4,fill:'none',stroke:RED,'stroke-width':2.5,'stroke-dasharray':'6 4'},$('blocks'));BL.push(b);}
+const hatch=mk('rect',{x:120,y:503,width:120,height:24,rx:4,fill:BLUE,opacity:0},$('blocks'));
+
+// S5 calendar Dec 2026 (Dec 1 = Tuesday), Sun-first
+const DAYS={};const SHUT=[9,12,22];
+for(let d=1;d<=31;d++){const idx=d+1,col=idx%7,row=(idx/7)|0;const x=58+col*46,y=202+row*50;
+ const g=mk('g',{},$('days'));const bx=mk('rect',{x:x,y:y,width:40,height:42,rx:6,fill:'#161e2c',stroke:'#2a3446','stroke-width':1.5},g);
+ const tx=mk('text',{x:x+20,y:y+27,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#8b96a8','font-family':'Helvetica Neue,Arial,sans-serif'},g);tx.textContent=d;
+ DAYS[d]={bx,tx,x,y};}
+const STAMPS=SHUT.map((d,i)=>{const D0=DAYS[d];const g=mk('g',{opacity:0},$('days'));
+ mk('rect',{x:D0.x-3,y:D0.y-3,width:46,height:48,rx:7,fill:'none',stroke:RED,'stroke-width':4},g);
+ // padlock
+ mk('rect',{x:D0.x+11,y:D0.y+20,width:18,height:14,rx:2,fill:RED},g);
+ mk('path',{d:`M${D0.x+14} ${D0.y+20} v-5 a6 6 0 0 1 12 0 v5`,fill:'none',stroke:RED,'stroke-width':3},g);
+ return {g,d,t0:[13.6,14.0,14.5][i]};});
+
+// S6 skyline: 4 buildings with windows
+const WIN=[];const B=[[40,300,80,260],[132,250,84,310],[228,320,70,240],[310,270,66,290]];
+B.forEach((b,bi)=>{const [x,y,w,h]=b;mk('rect',{x,y,width:w,height:h,fill:'#121927'},$('bld'));
+ for(let yy=y+16;yy<y+h-24;yy+=26)for(let xx=x+10;xx<x+w-14;xx+=20){const q=mk('rect',{x:xx,y:yy,width:11,height:14,rx:1.5,fill:AMB},$('bld'));WIN.push({q,bi,ph:rnd()});}});
+mk('rect',{x:40,y:560,width:336,height:4,fill:'#2a3242'},$('bld'));
+
+function flame(x,base,h,w){return `M${x-w} ${base} Q${x-w} ${base-h*.55} ${x} ${base-h} Q${x+w} ${base-h*.55} ${x+w} ${base} Z`;}
+
+function render(t){
+ // snow
+ for(const f of SN){const y=(f.ph+t*f.v)%800-20;f.c.setAttribute('cx',(f.x+Math.sin(t*.8+f.w)*8).toFixed(1));f.c.setAttribute('cy',y.toFixed(1));f.c.setAttribute('opacity',f.o);}
+
+ // S1 0-2.8 burner sputters down
+ const s1=win(t,.1,2.8,.4,.4);set('burner',s1);
+ const sput=t<1.2?1:Math.max(0,1-r(t,1.2,2.4));
+ FL.forEach((f,i)=>{const fl=.75+.25*Math.sin(t*14+f.ph);const h=34*fl*sput*(t>1.6?(Math.sin(t*25+i)>0?1:.4):1);
+  f.p.setAttribute('d',flame(f.x,120,Math.max(0,h),5));f.p.setAttribute('opacity',sput>0?.9:0);});
+ set('t1',win(t,.5,2.8,.4,.4),`translateY(${12*(1-eo(r(t,.5,1.0)))}px)`);
+ set('t2',win(t,.9,2.8,.4,.4));
+
+ // S2 2.8-6.0
+ const s2=win(t,2.8,6.0,.4,.4);
+ set('grid',s2);set('pct',Math.min(eo(r(t,3.6,4.0)),s2),`scale(${.85+.15*eo(r(t,3.6,4.0))})`);set('pctS',Math.min(eo(r(t,3.8,4.2)),s2));
+ set('iran',Math.min(eo(r(t,4.0,4.4)),s2));
+ const lit=r(t,3.1,3.9)*16;
+ DOTS.forEach((c,k)=>{const ap=cl(r(t,2.8+k*.006,3.1+k*.006));c.setAttribute('opacity',ap);
+  if(k<16){const p=cl(lit-k);c.setAttribute('fill',p>.5?BLUE:DIM);c.setAttribute('r',9+2*Math.sin(Math.PI*cl(p)));}else c.setAttribute('fill',DIM);});
+
+ // S3 6.0-9.4
+ const s3=win(t,6.0,9.4,.4,.4);
+ set('plants',s3);set('sp',s3,`translateY(${8*(1-eo(r(t,6.0,6.4)))}px)`);set('spS',Math.min(eo(r(t,6.3,6.7)),s3));
+ PL.forEach((p,i)=>{const hp=r(t,p.t0,p.t0+.45);const dead=t>=p.t0+.2;
+  const col=dead?'#4a5366':BLUE;p.tank.setAttribute('stroke',col);p.stack.setAttribute('stroke',col);
+  const fh=dead?0:(20+5*Math.sin(t*12+i));p.fl.setAttribute('d',flame(p.x+60,250,fh,6));
+  p.boom.setAttribute('r',hp>0&&hp<1?8+34*eo(hp):0);p.boom.setAttribute('opacity',hp>0&&hp<1?.75*(1-hp):0);
+  p.xg.setAttribute('opacity',eo(r(t,p.t0+.2,p.t0+.45)));});
+ set('hit',Math.min(eo(r(t,8.5,8.85)),s3),`translateY(${10*(1-eo(r(t,8.5,8.85)))}px)`);
+
+ // S4 9.4-13.0
+ const s4=win(t,9.4,13.0,.4,.4);
+ set('tank',s4);set('gap',s4);set('gapN',Math.min(eo(r(t,9.7,10.1)),s4));
+ BL.forEach((b,k)=>{const ap=eo(r(t,9.6+k*.06,9.9+k*.06));b.setAttribute('opacity',ap);
+  const filled=k<2&&t>=11.0+k*.3;b.setAttribute('fill',filled?BLUE:'none');b.setAttribute('stroke',filled?BLUE:RED);b.setAttribute('stroke-dasharray',filled?'':'6 4');});
+ hatch.setAttribute('opacity',.35*eo(r(t,11.6,11.9)));
+ set('off',Math.min(eo(r(t,11.0,11.4)),s4),`translateX(${-10*(1-eo(r(t,11.0,11.4)))}px)`);
+
+ // S5 13.0-16.0
+ const s5=win(t,13.0,16.0,.4,.4);
+ set('cal',s5);set('dec',s5);set('decS',Math.min(eo(r(t,13.3,13.7)),s5));
+ STAMPS.forEach(st=>{const p=r(t,st.t0,st.t0+.25);st.g.setAttribute('opacity',eo(p));
+  st.g.setAttribute('transform',`translate(${DAYS[st.d].x+20} ${DAYS[st.d].y+21}) scale(${1.5-.5*eo(p)}) translate(${-DAYS[st.d].x-20} ${-DAYS[st.d].y-21})`);
+  DAYS[st.d].tx.setAttribute('fill',p>0?'#0c111b':'#8b96a8');DAYS[st.d].bx.setAttribute('fill',p>0?'#2a1410':'#161e2c');});
+ set('third',Math.min(eo(r(t,14.8,15.1)),s5),`translateY(${10*(1-eo(r(t,14.8,15.1)))}px)`);
+
+ // S6 16.0-17.8
+ const s6=win(t,16.0,17.9,.35,.4);
+ set('city',s6);set('cut',Math.min(eo(r(t,16.2,16.5)),s6));set('mar',Math.min(eo(r(t,16.5,16.8)),s6));
+ const phase=Math.floor(r(t,16.4,17.9)*6);
+ WIN.forEach(w=>{const dark=t>=16.4&&((w.bi+phase)%4<2);w.q.setAttribute('fill',dark?'#1b2232':AMB);w.q.setAttribute('opacity',dark?1:.75+.25*w.ph);});
+
+ // End 17.8-19.5
+ set('e1',eo(r(t,17.85,18.2)),`translateY(${10*(1-eo(r(t,17.85,18.2)))}px)`);
+ set('e2',eo(r(t,18.1,18.45)),`translateY(${10*(1-eo(r(t,18.1,18.45)))}px)`);
+ set('rule',eo(r(t,18.3,18.6)));
+ set('src',eo(r(t,18.4,18.8)));
+}
+let start=null,raf=null;
+function loop(ts){if(start===null)start=ts;const t=(ts-start)/1000;render(Math.min(t,D));
+ if(t<D)raf=requestAnimationFrame(loop);else{$('replay').style.display='block';}}
+function play(){cancelAnimationFrame(raf);start=null;$('replay').style.display='none';raf=requestAnimationFrame(loop);}
+$('replay').onclick=play;
+function fit(){const de=document.documentElement,sc=Math.min(de.clientWidth/432,de.clientHeight/768);$('stage').style.transform=`translate(-50%,-50%) scale(${sc})`;}
+addEventListener('resize',fit);fit();
+window.__story={duration:D,seek(t){cancelAnimationFrame(raf);$('replay').style.display='none';render(cl(t,0,D));}};
+render(0);play();
+})();
+</script></body></html>
