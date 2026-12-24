@@ -1,74 +1,78 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Both Sides of the Camera</title>
-<meta name="claude:search" content="A short silent portrait animation marking the death of Clint Eastwood, who died December 22, 2026 at his home in Carmel, California, aged 96 (born 1930). In front of the camera: debut 1955, Rawhide 1959 (217 episodes), the Dollars westerns from 1964, Dirty Harry 1971. Behind it: 40 films directed from Play Misty for Me (1971) to Juror No. 2 (2024), released when he was 94. Four Oscars: Best Picture and Best Director for Unforgiven (1992) and Million Dollar Baby (2004). Plays once with a replay button.">
+<title>48 Hours of Quiet</title>
+<meta name="claude:search" content="A short silent portrait animation on the US-brokered Russia-Ukraine Christmas truce, which began at 23:01 Kyiv time on December 23, 2026 (00:01 Moscow time, December 24) after a night in which Russia fired 36 ballistic and 40 cruise missiles and more than 240 drones, killing at least 17 people. It is the first of three 48-hour holiday pauses: Christmas (Dec 24-26), New Year (Dec 31-Jan 2) and Orthodox Christmas (Jan 6-8), Moscow time. Past truces were followed by thousands of claimed violations: Easter 2025 (30 hours, 2,935 claimed by Ukraine), Easter 2026 (32 hours, 10,721 claimed by Ukraine), May 2026 (3 days, more than 1,000 claimed by Russia). Plays once with a replay button.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:#0b0806;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#f4ead8}
+html,body{width:100%;height:100%;background:#05070d;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#eef2f8}
 #stage{position:fixed;left:50%;top:50%;width:432px;height:768px;transform:translate(-50%,-50%);transform-origin:center;overflow:hidden;
- background:linear-gradient(180deg,#120c0a 0%,#1d120c 55%,#0b0806 100%)}
+ background:linear-gradient(180deg,#070b16 0%,#0d1526 60%,#070a12 100%)}
 .a{position:absolute;opacity:0;will-change:transform,opacity}
 .lbl{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .c{left:26px;width:354px;text-align:center}
-.sm{font-size:13px;color:#b9a68c}
+.sm{font-size:13px;color:#8e9bb3}
 svg{overflow:visible}
 #replay{position:absolute;left:50%;top:566px;transform:translateX(-50%);font:700 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;
- color:#f4ead8;background:rgba(255,255,255,.08);border:1px solid rgba(244,234,216,.35);border-radius:14px;padding:7px 16px;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+ color:#eef2f8;background:rgba(255,255,255,.08);border:1px solid rgba(238,242,248,.35);border-radius:14px;padding:7px 16px;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}
 </style></head><body>
 <div id="stage">
- <!-- sunset backdrop (decoration) -->
- <svg id="sky" style="position:absolute;left:0;top:0" width="432" height="768">
-  <defs><radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a"/><stop offset=".55" stop-color="#f08a3c"/><stop offset="1" stop-color="#f08a3c" stop-opacity="0"/></radialGradient>
-  <clipPath id="above"><rect x="0" y="0" width="432" height="470"/></clipPath></defs>
-  <g clip-path="url(#above)"><circle id="sun" cx="216" cy="360" r="120" fill="url(#sg)"/></g>
-  <path id="hills" d="M0 470 L60 452 L120 462 L190 440 L260 458 L330 446 L432 466 L432 768 L0 768Z" fill="#0b0806"/>
+ <svg id="bg" style="position:absolute;left:0;top:0" width="432" height="768"><g id="stars"></g></svg>
+ <svg id="fx" style="position:absolute;left:0;top:0" width="432" height="768">
+  <defs><clipPath id="safe"><rect x="26" y="108" width="354" height="492"/></clipPath>
+   <radialGradient id="fl" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#ff9a3c" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+  <g clip-path="url(#safe)"><g id="sky"></g></g>
  </svg>
- <div class="grain"></div>
 
  <!-- S1 title -->
- <svg id="hat" class="a" style="left:116px;top:300px" width="200" height="110" viewBox="0 0 200 110">
-  <path d="M8 78 C30 96 170 96 192 78 C176 70 160 72 150 74 C148 40 140 18 124 14 C112 12 106 22 100 22 C94 22 88 12 76 14 C60 18 52 40 50 74 C40 72 24 70 8 78Z" fill="#0b0806"/>
-  <path d="M52 64 C80 70 120 70 148 64 L148 72 C120 78 80 78 52 72Z" fill="#3a2a1e"/>
+ <div id="t1" class="a lbl c" style="top:250px;font-size:72px;letter-spacing:.02em;line-height:1">48</div>
+ <div id="t1b" class="a lbl c" style="top:326px;font-size:30px;letter-spacing:.2em;line-height:1">HOURS</div>
+ <div id="t2" class="a lbl c sm" style="top:380px;font-size:15px;color:#f2c063;letter-spacing:.16em">Russia · Ukraine truce</div>
+
+ <!-- S2 barrage -->
+ <div id="nb" class="a lbl c" style="top:120px;font-size:20px;color:#ff6b5b">Hours before</div>
+ <div id="cnt" class="a" style="left:26px;top:450px;width:354px;height:110px">
+  <div class="lbl" style="position:absolute;left:0;width:118px;text-align:center;top:0"><div id="n1" style="font-size:34px;color:#ff6b5b">0</div><div class="sm" style="font-size:12px;margin-top:4px">ballistic</div></div>
+  <div class="lbl" style="position:absolute;left:118px;width:118px;text-align:center;top:0"><div id="n2" style="font-size:34px;color:#ffa24a">0</div><div class="sm" style="font-size:12px;margin-top:4px">cruise</div></div>
+  <div class="lbl" style="position:absolute;left:236px;width:118px;text-align:center;top:0"><div id="n3" style="font-size:34px;color:#d9dfeb">0</div><div class="sm" style="font-size:12px;margin-top:4px">drones</div></div>
+ </div>
+ <div id="kill" class="a lbl c" style="top:540px;font-size:16px;color:#eef2f8;letter-spacing:.12em">17+ killed</div>
+
+ <!-- S3 clock -->
+ <svg id="clock" class="a" style="left:136px;top:200px" width="160" height="160" viewBox="0 0 160 160">
+  <circle cx="80" cy="80" r="72" fill="#0f1a30" stroke="#f2c063" stroke-width="4"/>
+  <g id="ticks"></g>
+  <line id="hh" x1="80" y1="80" x2="80" y2="38" stroke="#eef2f8" stroke-width="7" stroke-linecap="round"/>
+  <line id="mh" x1="80" y1="80" x2="80" y2="22" stroke="#f2c063" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="80" cy="80" r="6" fill="#f2c063"/>
  </svg>
- <div id="t1" class="a lbl c" style="top:154px;font-size:36px;letter-spacing:.03em;line-height:1;white-space:nowrap">CLINT EASTWOOD</div>
- <div id="t2" class="a lbl c" style="top:204px;font-size:22px;color:#f0b25c;letter-spacing:.14em">1930 – 2026</div>
+ <div id="dig" class="a lbl c" style="top:388px;font-size:40px;letter-spacing:.06em;line-height:1">23:01</div>
+ <div id="dig2" class="a lbl c sm" style="top:436px;font-size:14px;letter-spacing:.14em">Kyiv · Dec 23</div>
+ <div id="sil" class="a lbl c" style="top:500px;font-size:24px;color:#f2c063;letter-spacing:.3em">Silence</div>
 
- <!-- S2 in front: film strip -->
- <div id="front" class="a lbl c" style="top:120px;font-size:20px;line-height:1.1;white-space:nowrap">In front of the camera</div>
- <svg id="strip" class="a" style="left:0;top:0" width="432" height="768"><g id="frames"></g></svg>
+ <!-- S4 calendar -->
+ <div id="cal1" class="a lbl c" style="top:124px;font-size:28px;line-height:1">3 × 48 h</div>
+ <div id="cal2" class="a lbl c sm" style="top:160px;font-size:12px">Moscow time</div>
+ <svg id="cal" class="a" style="left:0;top:0" width="432" height="768"><g id="cg"></g></svg>
 
- <!-- S3 behind: clappers -->
- <div id="behind" class="a lbl c" style="top:116px;font-size:30px;line-height:1;color:#f0b25c">Behind it</div>
- <svg id="claps" class="a" style="left:0;top:0" width="432" height="768"><g id="cl"></g></svg>
- <div id="n40" class="a lbl c" style="top:470px;font-size:30px;line-height:1"><span id="cnt">0</span> films directed</div>
- <div id="range" class="a lbl c sm" style="top:510px;font-size:15px">1971 → 2024 · age 94</div>
-
- <!-- S4 oscars -->
- <div id="osc" class="a lbl c" style="top:116px;font-size:40px;line-height:1;color:#f0b25c">4 Oscars</div>
- <div id="oscS" class="a lbl c sm" style="top:164px;font-size:14px">Best Picture + Director, twice</div>
- <svg id="stat" class="a" style="left:0;top:0" width="432" height="768"><g id="st"></g></svg>
- <div id="f1" class="a lbl" style="left:40px;width:160px;top:470px;text-align:center;font-size:15px;line-height:1.3">Unforgiven<br><span class="sm" style="font-size:14px">1992</span></div>
- <div id="f2" class="a lbl" style="left:212px;width:168px;top:470px;text-align:center;font-size:15px;line-height:1.3">Million Dollar Baby<br><span class="sm" style="font-size:14px">2004</span></div>
-
- <!-- S5 empty chair -->
- <svg id="chair" class="a" style="left:146px;top:250px" width="140" height="170" viewBox="0 0 140 170">
-  <g stroke="#f4ead8" stroke-width="6" stroke-linecap="round" fill="none">
-   <line x1="22" y1="10" x2="22" y2="160"/><line x1="118" y1="10" x2="118" y2="160"/>
-   <line x1="28" y1="100" x2="112" y2="160"/><line x1="112" y1="100" x2="28" y2="160"/>
-   <line x1="12" y1="100" x2="128" y2="100"/>
-  </g>
-  <rect x="18" y="14" width="104" height="38" rx="3" fill="#f0b25c"/>
-  <text x="70" y="40" text-anchor="middle" font-family="Helvetica Neue,Arial" font-weight="800" font-size="15" letter-spacing="2" fill="#1d120c">DIRECTOR</text>
- </svg>
- <div id="carm" class="a lbl c sm" style="top:486px;font-size:15px">Carmel, Calif. · Dec 22</div>
+ <!-- S5 past truces -->
+ <div id="pt" class="a lbl c" style="top:120px;font-size:24px;line-height:1">Past truces</div>
+ <div id="pt2" class="a lbl c sm" style="top:152px;font-size:13px">Claimed violations · 1 dot = 250</div>
+ <svg id="past" class="a" style="left:0;top:0" width="432" height="768"><g id="pg"></g></svg>
 
  <!-- End -->
- <div id="e1" class="a lbl c" style="top:190px;font-size:32px;line-height:1.1;white-space:nowrap">Seven decades.</div>
- <div id="e2" class="a lbl c" style="top:240px;font-size:30px;line-height:1.15;color:#f0b25c">Both sides of<br>the camera.</div>
- <div id="rule" class="a" style="left:186px;top:340px;width:60px;height:3px;background:#5a4430"></div>
- <div id="src" class="a" style="left:40px;width:340px;top:420px;font-size:11px;line-height:1.5;color:#a8977f;text-align:center">Sources: AP via ABC7, Al Jazeera, Forbes (citing NYT), IBTimes UK; family spokesperson Susie Arons. Icons illustrative; 40 directed films per AP and IBTimes.</div>
+ <svg id="hg" class="a" style="left:176px;top:150px" width="80" height="130" viewBox="0 0 80 130">
+  <defs><clipPath id="top"><path d="M10 10 L70 10 L42 63 L38 63Z"/></clipPath><clipPath id="bot"><path d="M38 67 L42 67 L70 120 L10 120Z"/></clipPath></defs>
+  <path d="M10 10 L70 10 L42 63 L42 67 L70 120 L10 120 L38 67 L38 63Z" fill="none" stroke="#8e9bb3" stroke-width="3" stroke-linejoin="round"/>
+  <rect id="sandT" x="0" y="20" width="80" height="50" fill="#f2c063" clip-path="url(#top)"/>
+  <rect id="sandB" x="0" y="120" width="80" height="0" fill="#f2c063" clip-path="url(#bot)"/>
+  <line id="stream" x1="40" y1="63" x2="40" y2="120" stroke="#f2c063" stroke-width="2"/>
+  <line x1="4" y1="8" x2="76" y2="8" stroke="#eef2f8" stroke-width="5" stroke-linecap="round"/>
+  <line x1="4" y1="122" x2="76" y2="122" stroke="#eef2f8" stroke-width="5" stroke-linecap="round"/>
+ </svg>
+ <div id="e1" class="a lbl c" style="top:318px;font-size:38px;line-height:1.1">Will it hold?</div>
+ <div id="rule" class="a" style="left:186px;top:384px;width:60px;height:3px;background:#2c3a55"></div>
+ <div id="src" class="a" style="left:40px;width:340px;top:420px;font-size:11px;line-height:1.5;color:#8e9bb3;text-align:center">Sources: Al Jazeera/AFP, CBS News, The Defense Post, Meduza (Russian MoD schedule, Moscow time), Zelenskyy via Eastern Herald, Kyiv Independent. Death toll per AP via CBS. Violation counts are each side's claims, not verified. Strike paths illustrative.</div>
  <button id="replay">↻ REPLAY</button>
 </div>
 <script>
@@ -80,90 +84,138 @@ const eo=x=>1-Math.pow(1-x,3);
 function win(t,a,b,fi=.4,fo=.4){return Math.min(eo(r(t,a,a+fi)),1-r(t,b-fo,b));}
 function set(id,o,tf){const e=$(id);e.style.opacity=o;e.style.transform=tf||'';}
 function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
-const GOLD='#f0b25c',CREAM='#f4ead8',DIM='#3a2a1e',FILM='#1a1310';
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const GOLD='#f2c063',RED='#ff6b5b',ORG='#ffa24a',INK='#eef2f8',DIM='#1b2740';
 
-// S2 film strip: 4 frames
-const FR=[{y:'1955',l:'Debut',ic:'reel'},{y:'1959',l:'Rawhide',ic:'tv'},{y:'1964',l:'Westerns',ic:'hat'},{y:'1971',l:'Dirty Harry',ic:'badge'}];
-const FG=[];const SX=40,SW=340;
-const stripBg=mk('rect',{x:SX,y:160,width:SW,height:400,fill:FILM,rx:4},$('frames'));
-for(let i=0;i<20;i++){mk('rect',{x:SX+8,y:168+i*19.6,width:10,height:10,rx:2,fill:'#3d2e22'},$('frames'));mk('rect',{x:SX+SW-18,y:168+i*19.6,width:10,height:10,rx:2,fill:'#3d2e22'},$('frames'));}
-FR.forEach((f,i)=>{const y=170+i*96,g=mk('g',{opacity:0},$('frames'));
- mk('rect',{x:SX+30,y:y,width:SW-60,height:84,rx:3,fill:'#2a1e16',stroke:'#4a3828','stroke-width':2},g);
- const cx=SX+76,cy=y+42,ic=mk('g',{fill:'none',stroke:CREAM,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},g);
- if(f.ic==='reel'){mk('circle',{cx,cy,r:24},ic);for(let k=0;k<5;k++){const a=k*1.2566;mk('circle',{cx:cx+13*Math.cos(a),cy:cy+13*Math.sin(a),r:5},ic);}mk('circle',{cx,cy,r:2.5,fill:CREAM},ic);}
- if(f.ic==='tv'){mk('rect',{x:cx-26,y:cy-14,width:52,height:36,rx:5},ic);mk('line',{x1:cx,y1:cy-14,x2:cx-12,y2:cy-28},ic);mk('line',{x1:cx,y1:cy-14,x2:cx+12,y2:cy-28},ic);mk('rect',{x:cx-19,y:cy-8,width:30,height:24,rx:3},ic);}
- if(f.ic==='hat'){mk('path',{d:`M${cx-30} ${cy+10} C${cx-18} ${cy+20} ${cx+18} ${cy+20} ${cx+30} ${cy+10} C${cx+22} ${cy+6} ${cx+16} ${cy+7} ${cx+14} ${cy+8} C${cx+13} ${cy-8} ${cx+9} ${cy-18} ${cx+3} ${cy-18} L${cx} ${cy-14} L${cx-3} ${cy-18} C${cx-9} ${cy-18} ${cx-13} ${cy-8} ${cx-14} ${cy+8} C${cx-16} ${cy+7} ${cx-22} ${cy+6} ${cx-30} ${cy+10}Z`},ic);}
- if(f.ic==='badge'){mk('path',{d:`M${cx} ${cy-26} L${cx+22} ${cy-16} C${cx+22} ${cy+6} ${cx+12} ${cy+20} ${cx} ${cy+26} C${cx-12} ${cy+20} ${cx-22} ${cy+6} ${cx-22} ${cy-16}Z`},ic);mk('path',{d:`M${cx} ${cy-10} l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z`,fill:CREAM,'stroke-width':1},ic);}
- const ty=mk('text',{x:SX+122,y:y+38,'font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':28,fill:GOLD},g);ty.textContent=f.y;
- const tl=mk('text',{x:SX+122,y:y+64,'font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':15,'letter-spacing':1.5,fill:CREAM},g);tl.textContent=f.l.toUpperCase();
- FG.push({g,t0:3.6+i*.7});});
+// stars (decor)
+const STARS=[];for(let i=0;i<70;i++){STARS.push(mk('circle',{cx:rnd()*432,cy:rnd()*620,r:.6+rnd()*1.1,fill:'#c9d4ea',opacity:.5},$('stars')));}
+// ground line for strikes (decor) + skyline
+const sky=$('sky');
+const ground=mk('path',{d:'M26 430 L60 430 L60 414 L74 414 L74 430 L100 430 L100 404 L112 404 L112 396 L124 396 L124 430 L170 430 L170 410 L196 410 L196 430 L230 430 L230 400 L240 392 L250 400 L250 430 L290 430 L290 412 L318 412 L318 430 L344 430 L344 406 L360 406 L360 430 L380 430 L380 440 L26 440Z',fill:'#16213a'},sky);
+// strikes: 36 ballistic, 40 cruise, 240 drones over 3.2..7.0
+const SK=[];const T0=3.3,T1=6.9;
+function addStrike(type,i,n){
+ const DU=type==='b'?.45:type==='c'?.9:1.2;
+ const tt=T0+(7.2-DU-T0-.25)*(i/n)+rnd()*.25;
+ const tx=40+rnd()*326, ty=418+rnd()*12;
+ let sx,sy,dur,col,w;
+ if(type==='b'){sx=tx+40+rnd()*60;sy=110;dur=.45;col=RED;w=2.2;}
+ else if(type==='c'){sx=390;sy=200+rnd()*120;dur=.9;col=ORG;w=1.6;}
+ else {sx=390;sy=260+rnd()*130;dur=1.2;col='#cfd6e4';w=0;}
+ const g=mk('g',{opacity:0},sky);
+ let line=null,dot;
+ if(w){line=mk('line',{x1:sx,y1:sy,x2:sx,y2:sy,stroke:col,'stroke-width':w,'stroke-linecap':'round',opacity:.85},g);dot=mk('circle',{cx:sx,cy:sy,r:w+.8,fill:col},g);}
+ else dot=mk('path',{d:'M-3 0 L3 -2 L3 2Z',fill:col},g);
+ const fl=mk('circle',{cx:tx,cy:ty,r:0,fill:'url(#fl)',opacity:0},sky);
+ SK.push({type,tt,sx,sy,tx,ty,dur,g,line,dot,fl});}
+for(let i=0;i<36;i++)addStrike('b',i,36);
+for(let i=0;i<40;i++)addStrike('c',i,40);
+for(let i=0;i<240;i++)addStrike('d',i,240);
 
-// S3 40 clapperboards, 5x8
-const CL=[];const CW=52,CH=30,GX=(432-5*CW-4*12)/2,GY=168;
-for(let k=0;k<40;k++){const col=k%5,row=(k/5)|0,x=GX+col*(CW+12),y=GY+row*36;
- const hi=(k===0||k===39);const g=mk('g',{opacity:0},$('cl'));
- mk('rect',{x:x,y:y+8,width:CW,height:CH-8,rx:2,fill:hi?GOLD:'#2a1e16',stroke:hi?GOLD:'#6b5440','stroke-width':1.5},g);
- const bar=mk('g',{},g);mk('rect',{x:x,y:y,width:CW,height:7,fill:hi?GOLD:CREAM},bar);
- for(let s=0;s<4;s++){const sx=x+5+s*11;mk('polygon',{points:`${sx},${y+7} ${sx+5},${y} ${sx+11},${y} ${sx+6},${y+7}`,fill:'#1d120c'},bar);}
- CL.push({g,bar,x,y,t0:8.1+k*.065});}
+// clock ticks
+for(let k=0;k<12;k++){const a=k*Math.PI/6;mk('line',{x1:80+60*Math.sin(a),y1:80-60*Math.cos(a),x2:80+66*Math.sin(a),y2:80-66*Math.cos(a),stroke:'#5b6a88','stroke-width':3,'stroke-linecap':'round'},$('ticks'));}
 
-// S4 statuettes
-function statue(x,base,parent){const g=mk('g',{},parent);
- mk('rect',{x:x-20,y:base-18,width:40,height:18,rx:2,fill:'#5a4430'},g);
- mk('rect',{x:x-14,y:base-30,width:28,height:12,fill:'#7a5c3a'},g);
- mk('path',{d:`M${x-8} ${base-30} L${x-6} ${base-90} C${x-12} ${base-96} ${x-12} ${base-118} ${x-8} ${base-124} L${x+8} ${base-124} C${x+12} ${base-118} ${x+12} ${base-96} ${x+6} ${base-90} L${x+8} ${base-30}Z`,fill:GOLD},g);
- mk('circle',{cx:x,cy:base-134,r:10,fill:GOLD},g);
- mk('line',{x1:x-9,y1:base-108,x2:x+9,y2:base-108,stroke:'#b37a30','stroke-width':3},g);
- return g;}
-const STS=[[90,0],[150,0],[275,1],[335,1]].map(([x,p],i)=>{const clipId='sc'+i;
- const cp=mk('clipPath',{id:clipId},$('st'));const cr=mk('rect',{x:x-30,y:280,width:60,height:180},cp);
- const holder=mk('g',{'clip-path':`url(#${clipId})`},$('st'));const g=statue(x,458,holder);return{g,t0:13.0+i*.35};});
-const glow=mk('ellipse',{cx:216,cy:458,rx:180,ry:10,fill:GOLD,opacity:0},$('st'));
+// calendar: Dec 24..31 row1, Jan 1..8 row2
+const cg=$('cg');const CELL=36,GAP=5,CX=(432-8*CELL-7*GAP)/2;
+const days=[];for(let i=0;i<16;i++){const row=i<8?0:1,col=i%8,d=row?i-7:24+i;const x=CX+col*(CELL+GAP),y=(row?372:216);
+ const lit=[0,1,7,8,13,14].includes(i);const grp=lit?(i<2?0:i<9?1:2):-1;
+ const g=mk('g',{opacity:0},cg);const rc=mk('rect',{x,y,width:CELL,height:CELL,rx:5,fill:DIM,stroke:'#2c3a55','stroke-width':1.5},g);
+ const tx=mk('text',{x:x+CELL/2,y:y+CELL/2+5,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':14,fill:'#7d8aa5'},g);tx.textContent=d;
+ days.push({g,rc,tx,grp,i});}
+const mDec=mk('text',{x:CX,y:206,'font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':13,'letter-spacing':2,fill:'#8e9bb3',opacity:0},cg);mDec.textContent='DEC';
+const mJan=mk('text',{x:CX,y:362,'font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':13,'letter-spacing':2,fill:'#8e9bb3',opacity:0},cg);mJan.textContent='JAN';
+// icons + labels for the three windows
+function tree(x,y,p){const g=mk('g',{},p);mk('path',{d:`M${x} ${y-26} L${x+16} ${y} L${x-16} ${y}Z`,fill:'#3fae6a'},g);mk('path',{d:`M${x} ${y-36} L${x+12} ${y-16} L${x-12} ${y-16}Z`,fill:'#4cc27a'},g);mk('rect',{x:x-3,y:y,width:6,height:6,fill:'#7a5a3a'},g);mk('circle',{cx:x,cy:y-38,r:3,fill:GOLD},g);return g;}
+function fw(x,y,p){const g=mk('g',{},p);for(let k=0;k<10;k++){const a=k*Math.PI/5;mk('line',{x1:x+6*Math.cos(a),y1:y-18+6*Math.sin(a),x2:x+17*Math.cos(a),y2:y-18+17*Math.sin(a),stroke:k%2?GOLD:'#ff8fb1','stroke-width':2.5,'stroke-linecap':'round'},g);}return g;}
+function star(x,y,p){const g=mk('g',{},p);let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?7:17;d+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y-18+rr*Math.sin(a)).toFixed(1);}mk('path',{d:d+'Z',fill:GOLD},g);return g;}
+const WIN=[
+ {x:CX+CELL+GAP/2, y:300, ic:tree, lab:'Christmas', ly:302},
+ {x:CX+7*(CELL+GAP)+CELL+GAP/2, y:300, ic:fw, lab:'New Year', ly:302},
+ {x:CX+5*(CELL+GAP)+CELL+GAP/2, y:426, ic:star, lab:'Orthodox Christmas', ly:428}
+];
+// place icons above/below rows: Christmas icon below row1 cells 0-1; New Year spans Dec31 (row1 col7) and Jan1 (row2 col0) -> put icon on right edge between rows
+WIN[0]=Object.assign(WIN[0],{icx:CX+CELL+GAP/2,icy:300,lx:CX+CELL+GAP/2,lyy:322,anc:'middle'});
+WIN[1]=Object.assign(WIN[1],{icx:CX+7*(CELL+GAP)+CELL/2,icy:300,lx:CX+7*(CELL+GAP)+CELL,lyy:322,anc:'end',lab:'New Year'});
+WIN[2]=Object.assign(WIN[2],{icx:CX+5*(CELL+GAP)+CELL+GAP/2,icy:456,lx:CX+5*(CELL+GAP)+CELL+GAP/2,lyy:478,anc:'middle',lab:'Orthodox|Christmas'});
+WIN.forEach((w,k)=>{const g=mk('g',{opacity:0},cg);w.ic(w.icx,w.icy,g);
+ w.lab.split('|').forEach((ln,j)=>{const t=mk('text',{x:w.lx,y:w.lyy+j*15,'text-anchor':w.anc,'font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':12,'letter-spacing':1.2,fill:INK},g);t.textContent=ln.toUpperCase();});w.g=g;w.t0=11.0+k*.6;});
+// New Year link arrow from Dec 31 to Jan 1 (decorative connector)
+// move NY icon/label: put it in middle between rows, fine.
+// Christmas label collides with NY label? Christmas at x~ CX+41, NY at 216: ok.
+
+// S5 past truces: three candles + dots
+const pg=$('pg');
+const PT=[{x:96,yr:"Easter ’25",h:'30 h',n:12,who:'per Ukraine',lab:'2,935'},{x:216,yr:"Easter ’26",h:'32 h',n:43,who:'per Ukraine',lab:'10,721'},{x:336,yr:"May ’26",h:'3 days',n:4,who:'per Russia',lab:'1,000+'}];
+PT.forEach((p,k)=>{const g=mk('g',{opacity:0},pg);const base=470;
+ mk('rect',{x:p.x-11,y:base-70,width:22,height:70,rx:3,fill:'#e9e1cf'},g);
+ mk('line',{x1:p.x,y1:base-70,x2:p.x,y2:base-78,stroke:'#333','stroke-width':2},g);
+ const flame=mk('path',{d:`M${p.x} ${base-104} C${p.x+9} ${base-92} ${p.x+8} ${base-80} ${p.x} ${base-78} C${p.x-8} ${base-80} ${p.x-9} ${base-92} ${p.x} ${base-104}Z`,fill:GOLD},g);
+ const glow=mk('circle',{cx:p.x,cy:base-90,r:26,fill:'url(#fl)',opacity:.7},g);
+ const smoke=mk('path',{d:`M${p.x} ${base-80} C${p.x-6} ${base-96} ${p.x+6} ${base-108} ${p.x} ${base-124}`,fill:'none',stroke:'#8e9bb3','stroke-width':2,opacity:0},g);
+ const dots=[];for(let i=0;i<p.n;i++){const col=i%7,row=(i/7)|0;dots.push(mk('circle',{cx:p.x-33+col*11,cy:base-120-row*11,r:4,fill:k===2?ORG:RED,opacity:0},g));}
+ const t1=mk('text',{x:p.x,y:base+28,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':22,fill:INK},g);t1.textContent=p.lab;
+ const t2=mk('text',{x:p.x,y:base+50,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':12,'letter-spacing':1.2,fill:'#8e9bb3'},g);t2.textContent=p.yr.toUpperCase();
+ const t4=mk('text',{x:p.x,y:base+66,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':12,'letter-spacing':1.2,fill:'#8e9bb3'},g);t4.textContent=p.h.toUpperCase();
+ const t3=mk('text',{x:p.x,y:base+84,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':700,'font-size':11,'letter-spacing':1,fill:'#6f7c97'},g);t3.textContent=p.who.toUpperCase();
+ p.g=g;p.flame=flame;p.glow=glow;p.smoke=smoke;p.dots=dots;p.t0=13.6+k*.75;});
 
 function render(t){
- // sky: sun sets slowly over whole piece, decor only
- $('sun').setAttribute('cy',330+150*r(t,0,19.5));
- $('sun').setAttribute('opacity',(.9-.5*r(t,3,8)+.4*r(t,15.8,17))*(1-r(t,17.5,18.1)));
- $('hills').setAttribute('opacity',1);
-
- // S1 0-3.0
+ // stars twinkle, decor
+ STARS.forEach((s,i)=>s.setAttribute('opacity',.25+.3*(.5+.5*Math.sin(t*1.3+i))));
+ // S1 0-3.1
  const s1=win(t,0,3.1,.5,.4);
- set('hat',s1,`translateY(${30*(1-eo(r(t,.2,1.2)))}px)`);
- set('t1',Math.min(eo(r(t,.6,1.1)),s1),`translateY(${10*(1-eo(r(t,.6,1.1)))}px)`);
- set('t2',Math.min(eo(r(t,1.1,1.6)),s1));
-
- // S2 3.0-7.6
- const s2=win(t,3.0,7.6,.4,.4);
- set('front',s2,`translateY(${8*(1-eo(r(t,3.0,3.4)))}px)`);
- set('strip',s2,`translateY(${-14*r(t,3.0,7.6)}px)`);
- FG.forEach(f=>{const p=eo(r(t,f.t0,f.t0+.35));f.g.setAttribute('opacity',p);f.g.setAttribute('transform',`translate(${(1-p)*24} 0)`);});
-
- // S3 7.6-12.4
- const s3=win(t,7.6,12.4,.4,.4);
- set('claps',s3);set('behind',s3,`translateY(${8*(1-eo(r(t,7.6,8.0)))}px)`);
- let n=0;
- CL.forEach(c=>{const p=r(t,c.t0,c.t0+.22);c.g.setAttribute('opacity',eo(r(t,c.t0,c.t0+.1)));
-  const ang=-24*(1-eo(p));c.bar.setAttribute('transform',`rotate(${ang} ${c.x} ${c.y+7})`);if(p>=1)n++;});
- $('cnt').textContent=n;
- set('n40',Math.min(eo(r(t,8.1,8.4)),s3));
- set('range',Math.min(eo(r(t,10.9,11.3)),s3));
-
- // S4 12.4-16.0
- const s4=win(t,12.4,16.0,.4,.4);
- set('stat',s4);set('osc',s4,`scale(${.9+.1*eo(r(t,12.5,12.9))})`);set('oscS',Math.min(eo(r(t,12.8,13.2)),s4));
- STS.forEach(s=>{const p=eo(r(t,s.t0,s.t0+.55));s.g.setAttribute('transform',`translate(0 ${(1-p)*170})`);});
- glow.setAttribute('opacity',.18*eo(r(t,14.4,14.8)));
- set('f1',Math.min(eo(r(t,13.6,14.0)),s4));set('f2',Math.min(eo(r(t,14.3,14.7)),s4));
-
- // S5 16.0-17.8
- const s5=win(t,16.0,17.8,.4,.4);
- set('chair',s5,`translateY(${10*(1-eo(r(t,16.0,16.5)))}px)`);set('carm',Math.min(eo(r(t,16.3,16.7)),s5));
-
- // End 17.8-19.5
- set('e1',eo(r(t,17.85,18.2)),`translateY(${10*(1-eo(r(t,17.85,18.2)))}px)`);
- set('e2',eo(r(t,18.1,18.45)),`translateY(${10*(1-eo(r(t,18.1,18.45)))}px)`);
- set('rule',eo(r(t,18.3,18.6)));
- set('src',eo(r(t,18.4,18.8)));
+ set('t1',Math.min(eo(r(t,.1,.7)),s1),`translateY(${12*(1-eo(r(t,.1,.9)))}px)`);
+ set('t1b',Math.min(eo(r(t,.5,1.0)),s1));
+ set('t2',Math.min(eo(r(t,1.0,1.5)),s1));
+ // S2 3.1-7.6 strikes; freeze at 7.6 (23:01), fade out by 9
+ const s2=win(t,3.1,7.6,.4,.35);
+ set('nb',s2);set('cnt',s2);set('kill',Math.min(eo(r(t,6.0,6.4)),s2));
+ const freeze=Math.min(t,7.6);const skyOp=t<7.6?1:1-r(t,7.6,8.6);
+ sky.setAttribute('opacity',(t<3.1?0:1)*skyOp);
+ let c1=0,c2=0,c3=0;
+ SK.forEach(s=>{const p=r(freeze,s.tt,s.tt+s.dur);
+  if(p<=0){s.g.setAttribute('opacity',0);s.fl.setAttribute('opacity',0);return;}
+  const x=s.sx+(s.tx-s.sx)*p,y=s.sy+(s.ty-s.sy)*(s.type==='b'?p*p:p);
+  s.g.setAttribute('opacity',p<1?1:0);
+  if(s.line){const tp=Math.max(0,p-.35);s.line.setAttribute('x1',s.sx+(s.tx-s.sx)*tp);s.line.setAttribute('y1',s.sy+(s.ty-s.sy)*(s.type==='b'?tp*tp:tp));s.line.setAttribute('x2',x);s.line.setAttribute('y2',y);s.dot.setAttribute('cx',x);s.dot.setAttribute('cy',y);}
+  else s.dot.setAttribute('transform',`translate(${x} ${y+Math.sin(p*20)*2})`);
+  const fp=r(freeze,s.tt+s.dur,s.tt+s.dur+.5);
+  s.fl.setAttribute('r',(s.type==='d'?7:12)*eo(fp));s.fl.setAttribute('opacity',p>=1?(1-fp)*.9:0);
+  if(p>=1){if(s.type==='b')c1++;else if(s.type==='c')c2++;else c3++;}
+ });
+ $('n1').textContent=c1;$('n2').textContent=c2;$('n3').textContent=c3>=240?'240+':c3;
+ // S3 7.6-10.6 clock
+ const s3=win(t,7.4,10.6,.4,.4);
+ const cp=eo(r(t,7.4,8.0));const mins=(1-cp)*(-6)+1; // minute hand sweeps to :01
+ $('mh').setAttribute('transform',`rotate(${mins*6} 80 80)`);$('hh').setAttribute('transform',`rotate(${(11+mins/60)*30} 80 80)`);
+ set('clock',s3,`scale(${.92+.08*eo(r(t,7.4,7.9))})`);
+ set('dig',Math.min(eo(r(t,7.7,8.1)),s3));set('dig2',Math.min(eo(r(t,7.9,8.3)),s3));
+ set('sil',Math.min(eo(r(t,8.8,9.4)),s3),`translateY(0) `);
+ // S4 10.6-13.4 calendar
+ const s4=win(t,10.6,13.4,.4,.35);
+ set('cal',s4);set('cal2',Math.min(eo(r(t,10.8,11.1)),s4));set('cal1',s4,`translateY(${8*(1-eo(r(t,10.6,11.0)))}px)`);
+ mDec.setAttribute('opacity',eo(r(t,10.7,11.0)));mJan.setAttribute('opacity',eo(r(t,10.7,11.0)));
+ days.forEach(d=>{d.g.setAttribute('opacity',eo(r(t,10.6+d.i*.02,10.9+d.i*.02)));
+  const on=d.grp>=0?eo(r(t,11.0+d.grp*.6,11.3+d.grp*.6)):0;
+  d.rc.setAttribute('fill',on?`rgba(242,192,99,${.95*on})`:DIM);d.rc.setAttribute('stroke',on?GOLD:'#2c3a55');d.tx.setAttribute('fill',on>.5?'#1a1406':'#7d8aa5');});
+ WIN.forEach(w=>{const p=eo(r(t,w.t0+.15,w.t0+.5));w.g.setAttribute('opacity',p);w.g.setAttribute('transform',`translate(0 ${(1-p)*8})`);});
+ 
+ // S5 13.4-16.9 past truces
+ const s5=win(t,13.4,16.9,.4,.35);
+ set('past',s5);set('pt',s5);set('pt2',Math.min(eo(r(t,13.7,14.0)),s5));
+ PT.forEach(p=>{p.g.setAttribute('opacity',eo(r(t,p.t0-.2,p.t0+.1)));
+  const out=r(t,p.t0+.3,p.t0+.5);p.flame.setAttribute('opacity',1-out);p.glow.setAttribute('opacity',.7*(1-out));
+  p.smoke.setAttribute('opacity',.7*Math.min(out,1-r(t,p.t0+1.2,p.t0+2)));
+  p.dots.forEach((d,i)=>{const tt=p.t0+.45+i*.025;d.setAttribute('opacity',eo(r(t,tt,tt+.12)));});});
+ // End 16.9-19.5
+ const sE=eo(r(t,16.9,17.3));
+ set('hg',sE,`translateY(${8*(1-sE)}px)`);
+ const sand=r(t,17.0,19.5);
+ $('sandT').setAttribute('y',20+43*sand);$('sandB').setAttribute('y',120-40*sand);$('sandB').setAttribute('height',40*sand);
+ $('stream').setAttribute('opacity',t>17.0&&t<19.45?1:0);
+ set('e1',eo(r(t,17.3,17.7)),`translateY(${10*(1-eo(r(t,17.3,17.7)))}px)`);
+ set('rule',eo(r(t,17.6,17.9)));
+ set('src',eo(r(t,17.8,18.2)));
 }
 let start=null,raf=null;
 function loop(ts){if(start===null)start=ts;const t=(ts-start)/1000;render(Math.min(t,D));
