@@ -1,60 +1,88 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mine or Missile?</title>
-<meta name="claude:search" content="A short silent portrait animation on Iran's claim, on December 24-25 2026, that 14 vessels hit naval mines in and around the Strait of Hormuz in two days. US Treasury Secretary Scott Bessent rejected the claim. An AFP review of about 200 attacks on ships found no incident report of a vessel striking a mine; shipping experts such as BIMCO say ships are being hit by drones and anti-ship missiles. Plays once with a replay button.">
+<title>One Hour Later</title>
+<meta name="claude:search" content="A short silent portrait animation on Russia's missile and drone attack on Kyiv about an hour after the 48-hour US-brokered Christmas truce ended at 23:01 Kyiv time on December 25, 2026. Ukraine's air force said Russia fired ballistic missiles and at least 73 drones across Ukraine, 56 of which were downed; one person was killed and 13 wounded in Kyiv, with power and water cut. Ukraine claimed 7,383 Russian truce violations, Russia claimed 5,924 by Ukraine. Two more 48-hour pauses are planned: New Year (Dec 31-Jan 2) and Orthodox Christmas (Jan 6-8), Moscow time. Plays once with a replay button.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:#04080f;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#eef2f8}
+html,body{width:100%;height:100%;background:#05070d;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#eef2f8}
 #stage{position:fixed;left:50%;top:50%;width:432px;height:768px;transform:translate(-50%,-50%);transform-origin:center;overflow:hidden;
- background:linear-gradient(180deg,#06101d 0%,#0a1a2e 55%,#050c16 100%)}
+ background:linear-gradient(180deg,#070b16 0%,#0d1526 60%,#070a12 100%)}
 .a{position:absolute;opacity:0;will-change:transform,opacity}
 .lbl{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .c{left:26px;width:354px;text-align:center}
-.sm{font-size:13px;color:#8fa0bb}
+.sm{font-size:13px;color:#8e9bb3}
 svg{overflow:visible}
 #replay{position:absolute;left:50%;top:566px;transform:translateX(-50%);font:700 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;
  color:#eef2f8;background:rgba(255,255,255,.08);border:1px solid rgba(238,242,248,.35);border-radius:14px;padding:7px 16px;cursor:pointer;display:none;-webkit-tap-highlight-color:transparent}
 </style></head><body>
 <div id="stage">
- <svg id="bg" style="position:absolute;left:0;top:0" width="432" height="768"><g id="waves"></g></svg>
-
-
- <!-- S1 title -->
- <svg id="mine" class="a" style="left:166px;top:150px" width="100" height="100" viewBox="-50 -50 100 100"><g id="mineg"></g></svg>
- <div id="t1" class="a lbl c" style="top:290px;font-size:46px;letter-spacing:.03em;line-height:1">Mine</div>
- <div id="t1b" class="a lbl c" style="top:342px;font-size:22px;letter-spacing:.3em;line-height:1;color:#8fa0bb">or</div>
- <div id="t1c" class="a lbl c" style="top:374px;font-size:46px;letter-spacing:.03em;line-height:1;color:#ff8a3d">Missile?</div>
- <div id="t2" class="a lbl c sm" style="top:446px;font-size:14px;color:#7fc3e8;letter-spacing:.2em">Strait of Hormuz</div>
-
- <!-- S2/S3 map -->
- <svg id="map" class="a" style="left:0;top:0" width="432" height="768">
-  <defs><radialGradient id="fl" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ff8a3d" stop-opacity=".6"/><stop offset="1" stop-color="#ff5a2a" stop-opacity="0"/></radialGradient></defs>
-  <g id="land"></g><g id="ships"></g>
+ <svg id="bg" style="position:absolute;left:0;top:0" width="432" height="768"><g id="stars"></g></svg>
+ <svg id="fx" style="position:absolute;left:0;top:0" width="432" height="768">
+  <defs><clipPath id="safe"><rect x="26" y="108" width="354" height="492"/></clipPath>
+   <radialGradient id="fl" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#ff9a3c" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+  <g clip-path="url(#safe)"><g id="sky"><g id="city"></g><g id="win"></g><g id="strk"></g></g></g>
  </svg>
- <div id="cl1" class="a lbl c sm" style="top:486px;font-size:14px;letter-spacing:.18em;color:#ffb36b">Iran says</div>
- <div id="cnum" class="a lbl c" style="top:506px;font-size:56px;line-height:1;letter-spacing:.02em">0</div>
- <div id="cl2" class="a lbl c sm" style="top:566px;font-size:12px;letter-spacing:.14em">ships hit mines · 2 days</div>
- <div id="stamp" class="a lbl" style="left:96px;top:268px;width:240px;text-align:center;font-size:34px;letter-spacing:.06em;color:#ff5d57;border:4px solid #ff5d57;border-radius:8px;padding:8px 0;background:rgba(6,16,29,.85)">US: Denied</div>
 
- <!-- S4 AFP grid -->
- <div id="g1" class="a lbl c" style="top:124px;font-size:26px;line-height:1">~200 ship attacks</div>
- <div id="g2" class="a lbl c sm" style="top:158px;font-size:12px;letter-spacing:.16em">AFP review of incident reports</div>
- <svg id="grid" class="a" style="left:0;top:0" width="432" height="768"><g id="gg"></g></svg>
- <div id="leg" class="a lbl c sm" style="top:404px;font-size:12px;letter-spacing:.14em"><span style="color:#ff8a3d">●</span> = 1 attack</div>
- <div id="m0" class="a lbl c" style="top:452px;font-size:20px;line-height:1;letter-spacing:.12em;color:#8fa0bb">Ships hitting mines</div>
- <div id="m0n" class="a lbl" style="left:156px;width:120px;text-align:center;top:480px;font-size:72px;line-height:1;color:#7fc3e8">0</div>
+ <!-- S1 ring countdown -->
+ <svg id="ring" class="a" style="left:116px;top:190px" width="200" height="200" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#1b2740" stroke-width="12"/>
+  <circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="#f2c063" stroke-width="12" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="552.9" stroke-dashoffset="0"/>
+ </svg>
+ <div id="hrs" class="a lbl c" style="top:248px;font-size:70px;letter-spacing:.02em;line-height:1">48</div>
+ <div id="hrsl" class="a lbl c sm" style="top:322px;font-size:15px;letter-spacing:.24em">hours</div>
+ <div id="t2" class="a lbl c" style="top:420px;font-size:34px;color:#ff6b5b;letter-spacing:.1em;line-height:1">Truce over</div>
+ <div id="t3" class="a lbl c sm" style="top:466px;font-size:14px;color:#f2c063;letter-spacing:.16em">Russia · Ukraine</div>
 
- <!-- S5 hulls -->
- <svg id="hull" class="a" style="left:0;top:0" width="432" height="768"><g id="hg"></g></svg>
- <div id="q1" class="a lbl c" style="top:500px;font-size:19px;line-height:1.25;letter-spacing:.04em;text-transform:none">“Ships are not hitting mines.”</div>
- <div id="q2" class="a lbl c sm" style="top:556px;font-size:12px;letter-spacing:.16em">BIMCO</div>
+ <!-- S2 clock -->
+ <svg id="clock" class="a" style="left:136px;top:170px" width="160" height="160" viewBox="0 0 160 160">
+  <circle cx="80" cy="80" r="72" fill="#0f1a30" stroke="#f2c063" stroke-width="4"/>
+  <path id="wedge" d="" fill="rgba(255,107,91,.28)"/>
+  <g id="ticks"></g>
+  <line id="hh" x1="80" y1="80" x2="80" y2="38" stroke="#eef2f8" stroke-width="7" stroke-linecap="round"/>
+  <line id="mh" x1="80" y1="80" x2="80" y2="22" stroke="#f2c063" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="80" cy="80" r="6" fill="#f2c063"/>
+ </svg>
+ <div id="dig" class="a lbl c" style="top:356px;font-size:44px;letter-spacing:.06em;line-height:1">23:01</div>
+ <div id="dig2" class="a lbl c sm" style="top:408px;font-size:13px;letter-spacing:.14em">Kyiv time</div>
+ <div id="plus" class="a lbl c" style="top:460px;font-size:30px;color:#ff6b5b;letter-spacing:.12em;line-height:1">+1 hour</div>
+
+ <!-- S3 counters -->
+ <div id="cnt" class="a" style="left:26px;top:462px;width:354px;height:80px">
+  <div class="lbl" style="position:absolute;left:20px;width:150px;text-align:center;top:0"><div id="n1" style="font-size:40px;color:#d9dfeb;line-height:1">0</div><div class="sm" style="font-size:12px;margin-top:6px">drones · Ukraine</div></div>
+  <div class="lbl" style="position:absolute;left:184px;width:150px;text-align:center;top:0"><div id="n2" style="font-size:40px;color:#7fd1a8;line-height:1">0</div><div class="sm" style="font-size:12px;margin-top:6px">downed</div></div>
+ </div>
+ <div id="mis" class="a lbl c" style="top:552px;font-size:13px;color:#ff6b5b;letter-spacing:.16em">+ ballistic missiles</div>
+
+ <!-- S4 toll -->
+ <div id="k1" class="a lbl c" style="top:128px;font-size:44px;color:#ff6b5b;line-height:1">1 killed</div>
+ <div id="k2" class="a lbl c" style="top:184px;font-size:28px;line-height:1">13 hurt</div>
+ <svg id="icons" class="a" style="left:0;top:0" width="432" height="768">
+  <g id="bulb" transform="translate(150 500)">
+   <path d="M0 -30 C-17 -30 -24 -16 -20 -4 C-17 5 -9 9 -9 18 L9 18 C9 9 17 5 20 -4 C24 -16 17 -30 0 -30Z" fill="none" stroke="#eef2f8" stroke-width="3.5"/>
+   <rect x="-8" y="21" width="16" height="5" rx="2" fill="#eef2f8"/><rect x="-6" y="28" width="12" height="4" rx="2" fill="#eef2f8"/>
+   <line id="bx" x1="-26" y1="-32" x2="26" y2="32" stroke="#ff6b5b" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <g id="tap" transform="translate(282 500)">
+   <path d="M-24 -14 L6 -14 Q18 -14 18 -2 L18 4 L8 4 L8 -2 Q8 -4 6 -4 L-24 -4Z" fill="#eef2f8"/>
+   <rect x="-12" y="-24" width="8" height="10" fill="#eef2f8"/><rect x="-20" y="-28" width="24" height="5" rx="2" fill="#eef2f8"/>
+   <path id="drop" d="M13 8 C17 15 18 18 13 22 C8 18 9 15 13 8Z" fill="#6fb6ff"/>
+   <line id="tx" x1="-26" y1="-32" x2="26" y2="32" stroke="#ff6b5b" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+ </svg>
+ <div id="pw" class="a lbl c sm" style="top:548px;font-size:13px;letter-spacing:.16em">Power · water cut</div>
+
+ <!-- S5 claims -->
+ <div id="bt" class="a lbl c" style="top:124px;font-size:26px;line-height:1">Breaches claimed</div>
+ <div id="bt2" class="a lbl c sm" style="top:158px;font-size:12px">1 dot = 250</div>
+ <svg id="claims" class="a" style="left:0;top:0" width="432" height="768"><g id="cg"></g></svg>
+ <div id="unv" class="a lbl c sm" style="top:548px;font-size:12px;letter-spacing:.2em">Unverified</div>
 
  <!-- End -->
- <div id="e1" class="a lbl c" style="top:258px;font-size:36px;line-height:1.1;color:#ff8a3d">14 claimed.</div>
- <div id="e2" class="a lbl c" style="top:304px;font-size:36px;line-height:1.1">None verified.</div>
- <div id="rule" class="a" style="left:186px;top:372px;width:60px;height:3px;background:#2a3d58"></div>
- <div id="src" class="a" style="left:40px;width:340px;top:398px;font-size:11px;line-height:1.5;color:#8fa0bb;text-align:center">Sources: Al Jazeera (Iran's military via Fars, Dec 25), Gulf News live (Bessent; IRNA tally of 12), Pajhwok; AFP analysis via Al-Monitor (Dec 19); BIMCO's Jakob Larsen via AFP. Iran's tallies vary and are unverified. Map positions and damage drawings illustrative.</div>
+ <div id="e1" class="a lbl c" style="top:126px;font-size:32px;line-height:1">2 truces left</div>
+ <svg id="tl" class="a" style="left:0;top:0" width="432" height="768"><g id="tg"></g></svg>
+ <div id="rule" class="a" style="left:186px;top:352px;width:60px;height:3px;background:#2c3a55"></div>
+ <div id="src" class="a" style="left:40px;width:340px;top:378px;font-size:11px;line-height:1.5;color:#8e9bb3;text-align:center">Sources: Reuters (via NewsBreak, The Moscow Times), Al Jazeera, CBS News/AFP, Kyiv Post, Kyiv Independent. Casualties per Kyiv officials and Ukraine's emergency service; drone counts per Ukraine's air force, partial and nationwide. Breach counts are each side's claim, not verified. Truce dates Moscow time. Strike paths illustrative.</div>
  <button id="replay">↻ REPLAY</button>
 </div>
 <script>
@@ -63,130 +91,124 @@ const D=19.5, $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg'
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const r=(t,a,b)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3);
-const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
 function win(t,a,b,fi=.4,fo=.4){return Math.min(eo(r(t,a,a+fi)),1-r(t,b-fo,b));}
 function set(id,o,tf){const e=$(id);e.style.opacity=o;e.style.transform=tf||'';}
 function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
-const ORG='#ff8a3d',RED='#ff5d57',INK='#eef2f8',SEA='#7fc3e8',LAND='#1c2a3e',LAND2='#2a3b54';
+const GOLD='#f2c063',RED='#ff6b5b',INK='#eef2f8',DIM='#1b2740',GRN='#7fd1a8',BLU='#8fc3ff';
+const F='Helvetica Neue,Arial';
+function txt(x,y,s,size,fill,p,anc='middle',ls=1.2,w=800){const t=mk('text',{x,y,'text-anchor':anc,'font-family':F,'font-weight':w,'font-size':size,'letter-spacing':ls,fill},p);t.textContent=s;return t;}
 
-// decorative waves
-const WV=[];for(let i=0;i<9;i++){WV.push(mk('path',{d:'',fill:'none',stroke:'#12263d','stroke-width':1.5,opacity:.8},$('waves')));}
-function waves(t){WV.forEach((p,i)=>{const y=640+i*14;let d='';for(let x=-10;x<=442;x+=12){d+=(x<0?'M':'L')+x+' '+(y+3*Math.sin(x/28+t*1.2+i)).toFixed(1);}p.setAttribute('d',d);});}
+// stars
+const STARS=[];for(let i=0;i<70;i++){STARS.push(mk('circle',{cx:rnd()*432,cy:rnd()*620,r:.6+rnd()*1.1,fill:'#c9d4ea',opacity:.5},$('stars')));}
 
-// sea mine icon
-(function(){const g=$('mineg');for(let k=0;k<8;k++){const a=k*Math.PI/4;mk('line',{x1:22*Math.cos(a),y1:22*Math.sin(a),x2:34*Math.cos(a),y2:34*Math.sin(a),stroke:'#9fb0c8','stroke-width':5,'stroke-linecap':'round'},g);mk('circle',{cx:35*Math.cos(a),cy:35*Math.sin(a),r:4,fill:'#c9d4e4'},g);}
- mk('circle',{cx:0,cy:0,r:25,fill:'#3a4b63',stroke:'#9fb0c8','stroke-width':3},g);mk('circle',{cx:-8,cy:-8,r:6,fill:'#5d7090'},g);
- mk('text',{x:0,y:11,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':30,fill:ORG},g).textContent='?';})();
+// city: buildings between x 30..378, ground 440
+const sky=$('sky'),city=$('city'),wg=$('win'),strk=$('strk');
+const B=[];let x=30;
+while(x<372){const w=22+Math.floor(rnd()*22);const h=40+Math.floor(rnd()*80);const ww=Math.min(w,378-x);B.push({x,w:ww,top:440-h});x+=ww+4;}
+mk('rect',{x:26,y:440,width:354,height:12,fill:'#16213a'},city);
+const WINS=[];
+B.forEach(b=>{mk('rect',{x:b.x,y:b.top,width:b.w,height:440-b.top,fill:'#16213a'},city);
+ for(let yy=b.top+8;yy<432;yy+=10)for(let xx=b.x+4;xx<b.x+b.w-5;xx+=8){const w=mk('rect',{x:xx,y:yy,width:4,height:5,fill:'#ffd98a',opacity:0},wg);WINS.push({w,on:rnd()<.55,off:rnd()<.82,k:rnd()});}});
+function roof(){const b=B[Math.floor(rnd()*B.length)];return {x:b.x+4+rnd()*(b.w-8),y:b.top};}
 
-// map: lon 55.4..57.4 -> x 40..370 ; lat 27.5..25.4 -> y 140..487
-const P=(lo,la)=>[40+(lo-55.4)*165,140+(27.5-la)*165];
-const poly=pts=>pts.map((p,i)=>{const q=P(p[0],p[1]);return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}).join(' ')+'Z';
-const land=$('land');
-const iran=[[55.4,27.5],[57.4,27.5],[57.4,25.75],[57.25,26.1],[57.12,26.55],[57.05,26.9],[56.85,27.05],[56.55,27.14],[56.3,27.2],[56.05,27.08],[55.8,26.95],[55.55,26.8],[55.4,26.72]];
-const qeshm=[[55.45,26.74],[55.75,26.8],[56.05,26.9],[56.28,26.98],[56.2,26.9],[55.9,26.77],[55.6,26.68],[55.45,26.68]];
-const hormoz=[[56.43,27.08],[56.49,27.1],[56.5,27.05],[56.44,27.03]];
-const larak=[[56.33,26.88],[56.4,26.9],[56.41,26.85],[56.34,26.84]];
-const arabia=[[55.4,25.4],[55.4,25.55],[55.75,25.7],[55.98,25.98],[56.12,26.18],[56.26,26.33],[56.36,26.4],[56.42,26.3],[56.44,26.1],[56.38,25.85],[56.36,25.6],[56.37,25.4]];
-mk('path',{d:poly(iran),fill:LAND},land);
-[qeshm,hormoz,larak].forEach(q=>mk('path',{d:poly(q),fill:LAND,stroke:LAND2,'stroke-width':1.5},land));
-mk('path',{d:poly(arabia),fill:LAND},land);
-function lab(txt,x,y,sz,fill,ls){const t=mk('text',{x,y,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':sz,'letter-spacing':ls||3,fill},land);t.textContent=txt;return t;}
-lab('IRAN',226,178,15,'#6f82a0',5);
-lab('OMAN',P(56.17,25.78)[0],P(56.17,25.78)[1],11,'#6f82a0',3);
-lab('UAE',P(55.62,25.5)[0],P(55.62,25.5)[1]-6,11,'#6f82a0',3);
-// tankers (positions illustrative, all in water)
-const SPOTS=[[56.6,26.55],[56.75,26.4],[56.9,26.6],[56.55,26.78],[56.8,26.8],[56.95,26.25],[57.1,26.0],[56.7,26.1],[56.85,25.9],[56.05,26.45],[55.8,26.4],[55.6,26.15],[56.6,25.8],[57.15,25.65]];
-const ships=$('ships');const SH=[];
-SPOTS.forEach((s,i)=>{const [x,y]=P(s[0],s[1]);const g=mk('g',{opacity:0,transform:`translate(${x} ${y})`},ships);
- const glow=mk('circle',{cx:0,cy:-6,r:0,fill:'url(#fl)'},g);
- mk('path',{d:'M-14 0 L12 0 L15 -5 L-14 -5Z',fill:'#8fa0bb'},g);mk('rect',{x:-13,y:-10,width:5,height:5,fill:'#c9d4e4'},g);
- const fl=mk('path',{d:'M2 -6 C7 -11 4 -16 1 -22 C0 -16 -4 -14 -3 -9 C-5 -11 -6 -9 -5 -6Z',fill:'#ffb347',opacity:0},g);
- const q=mk('text',{x:1,y:-9,'text-anchor':'middle','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':15,fill:SEA,opacity:0},g);q.textContent='?';
- SH.push({g,glow,fl,q,t0:3.7+i*.27});});
+// strikes: 73 drones (56 intercepted), 8 ballistic
+const SK=[];const FREEZE=10.2;
+const ord=[];for(let i=0;i<73;i++)ord.push(i<56);
+for(let i=ord.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}
+ord.forEach((down,i)=>{const dur=1.3;const tt=6.1+(FREEZE-dur-.3-6.1)*(i/73)+rnd()*.25;const tg=roof();
+ const sx=392,sy=200+rnd()*150;const cut=down?.35+rnd()*.4:1;
+ const g=mk('g',{opacity:0},strk);const dot=mk('path',{d:'M-3.5 0 L3.5 -2.2 L3.5 2.2Z',fill:'#cfd6e4'},g);
+ const fl=mk('circle',{cx:0,cy:0,r:0,fill:down?'none':'url(#fl)',stroke:down?GRN:'none','stroke-width':1.5,opacity:0},strk);
+ SK.push({type:'d',down,tt,dur,sx,sy,tx:tg.x,ty:tg.y,cut,g,dot,fl});});
+for(let i=0;i<8;i++){const dur=.45;const tt=6.6+i*.38+rnd()*.15;const tg=roof();const sx=tg.x+30+rnd()*50,sy=110;
+ const g=mk('g',{opacity:0},strk);const line=mk('line',{x1:sx,y1:sy,x2:sx,y2:sy,stroke:RED,'stroke-width':2.2,'stroke-linecap':'round',opacity:.85},g);const dot=mk('circle',{cx:sx,cy:sy,r:3,fill:RED},g);
+ const fl=mk('circle',{cx:tg.x,cy:tg.y,r:0,fill:'url(#fl)',opacity:0},strk);
+ SK.push({type:'b',down:false,tt,dur,sx,sy,tx:tg.x,ty:tg.y,cut:1,g,line,dot,fl});}
 
-// S4 grid 20x10
-const gg=$('gg');const DOTS=[];const GX=(432-19*15)/2;
-for(let i=0;i<200;i++){const c=i%20,rw=(i/20)|0;const d=mk('circle',{cx:GX+c*15,cy:206+rw*18,r:5,fill:'none',stroke:'#4a5f80','stroke-width':1.5,opacity:0},gg);
- DOTS.push({d,t:10.9+(c+rw*.9)*.052+rnd()*.1,i});}
+// clock ticks
+for(let k=0;k<12;k++){const a=k*Math.PI/6;mk('line',{x1:80+60*Math.sin(a),y1:80-60*Math.cos(a),x2:80+66*Math.sin(a),y2:80-66*Math.cos(a),stroke:'#5b6a88','stroke-width':3,'stroke-linecap':'round'},$('ticks'));}
 
-// S5 hulls: two side views
-const hg=$('hg');
-function hullAt(y,p){const g=mk('g',{},p);
- mk('rect',{x:26,y:y+20,width:354,height:40,fill:'#0f2a44'},g); // water
- mk('path',{d:`M70 ${y} L350 ${y} L338 ${y+44} L86 ${y+44}Z`,fill:'#5a6b84'},g);
- mk('rect',{x:84,y:y-20,width:34,height:20,fill:'#c9d4e4'},g);mk('rect',{x:94,y:y-32,width:10,height:12,fill:'#8fa0bb'},g);
- mk('line',{x1:26,y1:y+20,x2:380,y2:y+20,stroke:SEA,'stroke-width':2,'stroke-dasharray':'6 5',opacity:.7},g);
- return g;}
-const HA=hullAt(232,hg), HB=hullAt(372,hg);
-// A: mine below waterline (ruled out)
-const mA=mk('g',{opacity:0},HA);
-mk('circle',{cx:250,cy:300,r:10,fill:'#3a4b63',stroke:'#9fb0c8','stroke-width':2},mA);
-for(let k=0;k<6;k++){const a=k*Math.PI/3;mk('line',{x1:250+10*Math.cos(a),y1:300+10*Math.sin(a),x2:250+15*Math.cos(a),y2:300+15*Math.sin(a),stroke:'#9fb0c8','stroke-width':2.5},mA);}
-const holeA=mk('path',{d:'M236 276 L246 266 L252 274 L262 264 L266 276Z',fill:'#06101d',opacity:0},HA);
-const xA=mk('g',{opacity:0},hg);
-mk('line',{x1:222,y1:250,x2:278,y2:306,stroke:RED,'stroke-width':6,'stroke-linecap':'round'},xA);
-mk('line',{x1:278,y1:250,x2:222,y2:306,stroke:RED,'stroke-width':6,'stroke-linecap':'round'},xA);
-const tA=mk('text',{x:30,y:192,'text-anchor':'start','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':15,'letter-spacing':2,fill:'#8fa0bb',opacity:0},hg);tA.textContent='MINE';
-// B: drone onto deck
-const dB=mk('g',{opacity:0},hg);
-mk('path',{d:'M-12 0 L12 0 L4 -3 L0 -10 L-3 -3Z',fill:INK},dB);mk('line',{x1:-14,y1:0,x2:14,y2:0,stroke:INK,'stroke-width':2},dB);
-const fireB=mk('circle',{cx:240,cy:362,r:0,fill:'url(#fl)'},hg);
-const flB=mk('path',{d:'M240 372 C252 360 246 348 240 334 C238 346 228 350 230 362 C226 358 224 364 226 372Z',fill:'#ffb347',opacity:0},hg);
-const tB=mk('text',{x:30,y:332,'text-anchor':'start','font-family':'Helvetica Neue,Arial','font-weight':800,'font-size':15,'letter-spacing':2,fill:ORG,opacity:0},hg);tB.textContent='DRONE · MISSILE';
-const ckB=mk('path',{d:'M318 404 l10 10 l20 -22',fill:'none',stroke:'#5fd08a','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0},hg);
+// claims: Ukraine 7,383 -> 30 dots, Russia 5,924 -> 24 dots
+const cg=$('cg');
+const CL=[{x:120,n:30,col:GOLD,num:'7,383',who:'Kyiv says'},{x:312,n:24,col:RED,num:'5,924',who:'Moscow says'}];
+CL.forEach((c,k)=>{c.dots=[];for(let i=0;i<c.n;i++){const col=i%6,row=(i/6)|0;c.dots.push(mk('circle',{cx:c.x-50+col*20,cy:420-row*20,r:7.5,fill:c.col,opacity:0},cg));}
+ c.g=mk('g',{opacity:0},cg);txt(c.x,466,c.num,30,INK,c.g);txt(c.x,490,c.who.toUpperCase(),12,'#8e9bb3',c.g);c.t0=13.9+k*.5;});
+
+// end timeline: Dec 26 (d0) .. Jan 9 (d14)
+const tg=$('tg');const X0=50,X1=382-8,DX=(X1-X0)/14;const dx=d=>X0+d*DX;const TY=262;
+mk('line',{x1:dx(0),y1:TY,x2:dx(14),y2:TY,stroke:'#2c3a55','stroke-width':3,'stroke-linecap':'round'},tg);
+for(let d=0;d<=14;d++)mk('line',{x1:dx(d),y1:TY-4,x2:dx(d),y2:TY+4,stroke:'#3a4a68','stroke-width':2},tg);
+const now=mk('circle',{cx:dx(0),cy:TY,r:6,fill:RED},tg);
+const BL=[{a:5,lab:'Dec 31'},{a:11,lab:'Jan 6'}];
+function fw(x,y,p){const g=mk('g',{},p);for(let k=0;k<10;k++){const a=k*Math.PI/5;mk('line',{x1:x+5*Math.cos(a),y1:y+5*Math.sin(a),x2:x+14*Math.cos(a),y2:y+14*Math.sin(a),stroke:k%2?GOLD:'#ff8fb1','stroke-width':2.5,'stroke-linecap':'round'},g);}return g;}
+function star(x,y,p){let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?6:15;d+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1);}return mk('path',{d:d+'Z',fill:GOLD},p);}
+BL.forEach((b,k)=>{b.g=mk('g',{opacity:0},tg);b.bar=mk('rect',{x:dx(b.a),y:TY-9,width:0,height:18,rx:4,fill:GOLD},b.g);
+ (k?star:fw)(dx(b.a+1),TY-42,b.g);txt(dx(b.a+1),TY+36,b.lab.toUpperCase(),13,INK,b.g);b.t0=16.9+k*.45;});
 
 function render(t){
- waves(t);
- // S1 0-3.0
- const s1=win(t,0,3.0,.5,.35);
- const bob=Math.sin(t*2.2)*4;
- set('mine',s1,`translateY(${bob+(1-eo(r(t,0,.6)))*20}px) rotate(${Math.sin(t*1.3)*6}deg)`);
- set('t1',Math.min(eo(r(t,.4,.8)),s1),`translateY(${10*(1-eo(r(t,.4,.8)))}px)`);
- set('t1b',Math.min(eo(r(t,.7,1.0)),s1));
- set('t1c',Math.min(eo(r(t,.9,1.3)),s1),`scale(${.85+.15*eb(r(t,.9,1.3))})`);
- set('t2',Math.min(eo(r(t,1.4,1.8)),s1));
- // S2/S3 map 3.0-10.4
- const sm=win(t,3.0,10.4,.5,.4);
- set('map',sm);
- let n=0;
- SH.forEach(s=>{const a=r(t,s.t0,s.t0+.2);s.g.setAttribute('opacity',eo(a));if(t>=s.t0+.1)n++;
-  const burst=r(t,s.t0+.05,s.t0+.45);const toq=r(t,8.4,8.9);
-  s.glow.setAttribute('r',(14*Math.sin(Math.PI*cl(burst*1.3))+6*eo(burst))*(1-toq));
-  s.fl.setAttribute('opacity',eo(burst)*(1-toq));s.q.setAttribute('opacity',toq);});
- const cs=win(t,3.3,10.4,.4,.4);
- set('cl1',cs);set('cnum',cs);set('cl2',Math.min(eo(r(t,3.6,4.0)),cs));
- $('cnum').textContent=n;
- // stamp 8.0
- const st=r(t,8.0,8.3);
- set('stamp',Math.min(eo(st),1-r(t,10.0,10.4)),`rotate(-8deg) scale(${1.6-.6*eo(st)})`);
- // S4 10.4-13.8
- const s4=win(t,10.4,13.8,.4,.35);
- set('grid',s4);set('g1',s4,`translateY(${8*(1-eo(r(t,10.4,10.8)))}px)`);set('g2',Math.min(eo(r(t,10.6,10.9)),s4));
- DOTS.forEach(o=>{o.d.setAttribute('opacity',eo(r(t,10.5+o.i*.002,10.8+o.i*.002)));
-  const f=r(t,o.t,o.t+.15);if(f>0){o.d.setAttribute('fill',ORG);o.d.setAttribute('fill-opacity',f);o.d.setAttribute('stroke',f>.5?ORG:'#4a5f80');}else{o.d.setAttribute('fill','none');o.d.setAttribute('stroke','#4a5f80');}});
- set('leg',Math.min(eo(r(t,11.0,11.3)),s4));
- set('m0',Math.min(eo(r(t,12.4,12.7)),s4));
- set('m0n',Math.min(eo(r(t,12.5,12.8)),s4),`scale(${.7+.3*eb(r(t,12.5,12.8))})`);
- // S5 13.8-16.9
- const s5=win(t,13.8,16.9,.4,.35);
- set('hull',s5);
- tA.setAttribute('opacity',eo(r(t,14.0,14.3)));
- const mr=eo(r(t,14.0,14.5));mA.setAttribute('opacity',mr);mA.setAttribute('transform',`translate(0 ${(1-mr)*20})`);
- holeA.setAttribute('opacity',.9*eo(r(t,14.45,14.6)));
- xA.setAttribute('opacity',eo(r(t,14.9,15.1)));
- tB.setAttribute('opacity',eo(r(t,15.0,15.3)));
- const dp=r(t,15.0,15.55);dB.setAttribute('opacity',dp>0&&dp<1?1:0);
- const dx=380-140*eo(dp),dy=250+112*dp*dp;dB.setAttribute('transform',`translate(${dx} ${dy}) rotate(${30*dp})`);
- const fb=r(t,15.55,16.0);fireB.setAttribute('r',22*Math.sin(Math.PI*cl(fb*1.2))+10*eo(fb));flB.setAttribute('opacity',eo(fb));
- ckB.setAttribute('opacity',eo(r(t,15.8,16.0)));
- set('q1',Math.min(eo(r(t,16.0,16.3)),s5));set('q2',Math.min(eo(r(t,16.1,16.4)),s5));
- // End 16.9-19.5
- const e=eo(r(t,16.9,17.3));
- set('e1',e,`translateY(${10*(1-e)}px)`);
- const e2=eo(r(t,17.3,17.7));set('e2',e2,`translateY(${10*(1-e2)}px)`);
- set('rule',eo(r(t,17.6,17.9)));
- set('src',eo(r(t,17.8,18.2)));
+ STARS.forEach((s,i)=>s.setAttribute('opacity',.25+.3*(.5+.5*Math.sin(t*1.3+i))));
+ // S1 0-3.3
+ const s1=win(t,0,3.3,.4,.4);
+ const cd=r(t,.5,2.3);const h=Math.round(48*(1-cd));
+ $('hrs').textContent=h;$('hrs').style.color=h===0?RED:INK;
+ $('arc').setAttribute('stroke-dashoffset',552.9*cd);$('arc').setAttribute('stroke',cd>=1?RED:GOLD);
+ set('ring',s1,`scale(${.94+.06*eo(r(t,0,.5))})`);set('hrs',s1);set('hrsl',s1);
+ set('t2',Math.min(eo(r(t,2.35,2.7)),s1));
+ set('t3',Math.min(eo(r(t,2.6,2.9)),s1));
+ // S2 3.3-6.1 clock 23:01 -> 00:01
+ const s2=win(t,3.3,6.1,.35,.35);
+ const cp=eo(r(t,3.8,5.2));const mins=1+60*cp;
+ $('mh').setAttribute('transform',`rotate(${mins*6} 80 80)`);$('hh').setAttribute('transform',`rotate(${(11+mins/60)*30} 80 80)`);
+ const a0=6*1*Math.PI/180,a1=mins*6*Math.PI/180;
+ if(cp>0.001){const big=(a1-a0)>Math.PI?1:0;$('wedge').setAttribute('d',`M80 80 L${80+70*Math.sin(a0)} ${80-70*Math.cos(a0)} A70 70 0 ${big} 1 ${80+70*Math.sin(a1)} ${80-70*Math.cos(a1)}Z`);}else $('wedge').setAttribute('d','');
+ if(cp>=.999)$('wedge').setAttribute('d','M80 10 A70 70 0 1 1 79.99 10Z');
+ const tm=23*60+1+Math.round(60*cp);const hh=Math.floor(tm/60)%24,mm=tm%60;
+ $('dig').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+ set('clock',s2,`scale(${.92+.08*eo(r(t,3.3,3.8))})`);set('dig',s2);set('dig2',Math.min(eo(r(t,3.5,3.8)),s2));
+ set('plus',Math.min(eo(r(t,5.0,5.3)),s2));
+ // sky: city 5.9-13.6
+ const skyOp=Math.min(eo(r(t,5.8,6.3)),1-r(t,13.2,13.7));
+ sky.setAttribute('opacity',skyOp);
+ // windows: on from start, go dark 11.0-12.2
+ WINS.forEach(w=>{let o=w.on?.85:0;if(w.off&&w.on){o*=1-r(t,11.0+w.k*1.0,11.15+w.k*1.0);}w.w.setAttribute('opacity',o);});
+ // strikes
+ const fz=Math.min(t,FREEZE);let nd=0,nk=0;
+ SK.forEach(s=>{const p=r(fz,s.tt,s.tt+s.dur);
+  if(p<=0||t>13.7){s.g.setAttribute('opacity',0);s.fl.setAttribute('opacity',0);return;}
+  if(s.type==='d')nd++;
+  const pc=Math.min(p,s.cut);const x=s.sx+(s.tx-s.sx)*pc,y=s.sy+(s.ty-s.sy)*pc;
+  const done=p>=s.cut;
+  s.g.setAttribute('opacity',done?0:1);
+  if(s.line){const tp=Math.max(0,pc-.35);s.line.setAttribute('x1',s.sx+(s.tx-s.sx)*tp);s.line.setAttribute('y1',s.sy+(s.ty-s.sy)*tp*tp);s.line.setAttribute('x2',x);s.line.setAttribute('y2',s.sy+(s.ty-s.sy)*pc*pc);s.dot.setAttribute('cx',x);s.dot.setAttribute('cy',s.sy+(s.ty-s.sy)*pc*pc);}
+  else s.dot.setAttribute('transform',`translate(${x} ${y+Math.sin(pc*20)*2})`);
+  const tHit=s.tt+s.dur*s.cut;const fp=r(fz,tHit,tHit+.5);
+  if(done){s.fl.setAttribute('cx',x);s.fl.setAttribute('cy',s.line?s.ty:y);}
+  if(s.down){s.fl.setAttribute('r',2+8*eo(fp));s.fl.setAttribute('opacity',done?(1-fp):0);if(done)nk++;}
+  else{s.fl.setAttribute('r',(s.type==='d'?9:14)*eo(fp));s.fl.setAttribute('opacity',done?(1-fp)*.9:0);}
+ });
+ $('n1').textContent=nd>=73?'73+':nd;$('n2').textContent=nk;
+ const s3=win(t,6.0,10.9,.4,.4);
+ set('cnt',s3);set('mis',Math.min(eo(r(t,6.8,7.2)),s3));
+ // S4 10.9-13.6
+ const s4=win(t,10.9,13.6,.4,.35);
+ set('k1',Math.min(eo(r(t,11.0,11.4)),s4),`translateY(${10*(1-eo(r(t,11.0,11.4)))}px)`);
+ set('k2',Math.min(eo(r(t,11.4,11.8)),s4));
+ set('icons',Math.min(eo(r(t,11.6,12.0)),s4));
+ $('bx').setAttribute('opacity',eo(r(t,12.0,12.25)));$('tx').setAttribute('opacity',eo(r(t,12.25,12.5)));
+ const dp=(t*1.6)%1;$('drop').setAttribute('transform',`translate(0 ${t<12.25?dp*14:0})`);$('drop').setAttribute('opacity',t<12.25?1-dp:0);
+ set('pw',Math.min(eo(r(t,12.3,12.6)),s4));
+ // S5 13.6-16.6
+ const s5=win(t,13.6,16.6,.4,.35);
+ set('claims',s5);set('bt',s5,`translateY(${8*(1-eo(r(t,13.6,14.0)))}px)`);set('bt2',Math.min(eo(r(t,13.8,14.1)),s5));
+ CL.forEach(c=>{c.dots.forEach((d,i)=>{const tt=c.t0+i*.03;d.setAttribute('opacity',eo(r(t,tt,tt+.12)));});c.g.setAttribute('opacity',eo(r(t,c.t0+c.n*.03,c.t0+c.n*.03+.3)));});
+ set('unv',Math.min(eo(r(t,15.3,15.6)),s5));
+ // End 16.6-19.5
+ const sE=eo(r(t,16.6,17.0));
+ set('e1',sE,`translateY(${10*(1-sE)}px)`);set('tl',sE);
+ now.setAttribute('r',6+2*Math.sin(t*5));
+ BL.forEach(b=>{const p=eo(r(t,b.t0,b.t0+.4));b.g.setAttribute('opacity',p);b.bar.setAttribute('width',2*DX*p);});
+ set('rule',eo(r(t,17.8,18.1)));set('src',eo(r(t,17.9,18.3)));
 }
 let start=null,raf=null;
 function loop(ts){if(start===null)start=ts;const t=(ts-start)/1000;render(Math.min(t,D));
