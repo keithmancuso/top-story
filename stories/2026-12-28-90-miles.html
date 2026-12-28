@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>90 Miles</title>
+<meta name="claude:search" content="A 19.5-second silent portrait animation about the US strike on the port of Havana. A night map of Florida and Cuba shows the 90-mile gap, the 2026 squeeze, F-35s firing from offshore, four warehouses flattening, and both sides warnings. Ends on a sources card.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700;800&display=block">
+<style>
+/* 90 Miles. US strike on the port of Havana, Mon Dec 28 2026.
+   Beats: title + 90 mi ruler Keys->Cuba -> 2026 squeeze (oil cut, grid down, warship) -> F-35s stop offshore,
+   missiles to Havana port -> 4 warehouses flatten, 1 injured (Cuba says) -> two warnings -> "Limited. For now." -> sources.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root { --sea:#0a1726; --land:#1d3247; --edge:#4a6a89; --ink:#e9eef4; --muted:#8ea3b8; --hot:#ff5a36; --gold:#f0b44c;
+  --sans:"Inter","Helvetica Neue",Arial,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme: dark; }
+html, body { height:100%; margin:0; }
+body { background:#060f19; color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased; }
+#wrap { position:fixed; inset:0; overflow:hidden; background:#060f19; }
+#stage { position:absolute; left:50%; top:50%; width:432px; height:768px; transform:translate(-50%,-50%); overflow:hidden;
+  background: radial-gradient(110% 70% at 45% 45%, #102338 0%, #0a1726 60%, #07111d 100%); }
+.abs { position:absolute; }
+#sv { left:0; top:0; width:432px; height:768px; }
+svg text { font-family:var(--sans); }
+.ttl { font:800 64px var(--sans); fill:var(--ink); letter-spacing:-.02em; }
+.sub { font:600 17px var(--sans); fill:var(--gold); letter-spacing:.04em; }
+.date { font:500 13px var(--mono); fill:var(--muted); letter-spacing:.1em; }
+.mi { font:700 16px var(--mono); fill:var(--gold); }
+.chipK { font:600 13px var(--mono); fill:var(--gold); letter-spacing:.08em; }
+.chipL { font:700 15px var(--sans); fill:var(--ink); }
+.lbl { font:700 14px var(--sans); fill:var(--ink); }
+.lblH { font:700 14px var(--sans); fill:var(--hot); }
+.big { font:800 26px var(--sans); fill:var(--ink); }
+.small { font:500 12px var(--sans); fill:var(--muted); }
+.bubK { font:700 12px var(--mono); letter-spacing:.12em; }
+.bubT { font:700 16px var(--sans); fill:var(--ink); }
+.end { font:800 44px var(--sans); fill:var(--ink); letter-spacing:-.01em; }
+#endCard { left:26px; top:170px; width:354px; text-align:center; opacity:0; }
+#endCard .k2 { font:600 13px/1 var(--mono); letter-spacing:.14em; color:var(--gold); }
+#endCard h1 { margin:14px 0 0; font:800 54px/1 var(--sans); color:var(--ink); letter-spacing:-.02em; }
+#endCard .line { margin:22px auto 0; font:700 18px/1.3 var(--sans); color:var(--ink); }
+#endCard .src { margin-top:34px; padding-top:12px; border-top:1px solid #2a4158; font:500 11.5px/1.55 var(--sans); color:var(--muted); }
+#endCard .by { margin-top:8px; font:500 11px/1.4 var(--sans); color:#6f859b; }
+#replay { position:absolute; left:50%; top:548px; transform:translateX(-50%); padding:10px 20px; border-radius:999px;
+  border:1.5px solid var(--ink); background:rgba(10,23,38,.9); color:var(--ink); font:600 13px/1 var(--sans);
+  letter-spacing:.08em; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#replay[hidden] { display:none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <defs>
+      <radialGradient id="flashG"><stop offset="0" stop-color="#fff3c8"/><stop offset=".35" stop-color="#ffb14a"/><stop offset="1" stop-color="#ff5a36" stop-opacity="0"/></radialGradient>
+      <g id="jet"><path d="M0,-11 L3,-2 L11,3 L11,5 L3,3 L2,8 L5,10 L5,11 L0,10 L-5,11 L-5,10 L-2,8 L-3,3 L-11,5 L-11,3 L-3,-2 Z" fill="#dfe7ef"/></g>
+    </defs>
+    <g id="map">
+      <path id="fl" fill="#1d3247" stroke="#4a6a89" stroke-width="1.2"/>
+      <path id="keys" fill="none" stroke="#4a6a89" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 4"/>
+      <path id="cuba" fill="#1d3247" stroke="#4a6a89" stroke-width="1.2"/>
+      <ellipse id="isle" fill="#1d3247" stroke="#4a6a89" stroke-width="1.2"/>
+      <text id="tFL" class="small" text-anchor="middle">FLORIDA</text>
+      <text id="tCU" class="small" text-anchor="middle">CUBA</text>
+    </g>
+    <!-- ruler -->
+    <g id="ruler" opacity="0">
+      <line id="rl" stroke="#f0b44c" stroke-width="2"/>
+      <line id="rt1" stroke="#f0b44c" stroke-width="2"/><line id="rt2" stroke="#f0b44c" stroke-width="2"/>
+      <text id="rmi" class="mi">90 mi</text>
+    </g>
+    <!-- title -->
+    <g id="title">
+      <rect x="0" y="0" width="432" height="768" fill="#07111d" opacity=".55"/>
+      <text class="date" x="203" y="236" text-anchor="middle">DEC 28, 2026</text>
+      <text class="ttl" x="203" y="306" text-anchor="middle">90 MILES</text>
+      <text class="sub" x="203" y="340" text-anchor="middle">US strikes Cuba</text>
+    </g>
+    <!-- ship -->
+    <g id="ship" opacity="0">
+      <path d="M-16,0 L16,0 L11,6 L-12,6 Z" fill="#c9d4df"/><rect x="-5" y="-7" width="9" height="7" fill="#c9d4df"/><rect x="-1" y="-12" width="2" height="5" fill="#c9d4df"/>
+    </g>
+    <!-- Havana pin -->
+    <g id="pin" opacity="0">
+      <circle id="pinDot" r="4.5" fill="#ff5a36"/>
+      <circle id="pinRing" r="10" fill="none" stroke="#ff5a36" stroke-width="1.5"/>
+      <text id="pinT" class="lblH" text-anchor="end">Havana port</text>
+    </g>
+    <g id="missiles"></g>
+    <circle id="flash" r="34" fill="url(#flashG)" opacity="0"/>
+    <g id="jets"></g>
+    <text id="jetT" class="lbl" opacity="0">F-35s</text>
+    <!-- bottom: 2026 chips -->
+    <g id="chips"></g>
+    <!-- bottom: damage -->
+    <g id="dmg" opacity="0">
+      <g id="whs"></g>
+      <text class="lbl" x="34" y="592">4 warehouses hit</text>
+      <g id="person" transform="translate(290 540)">
+        <circle cx="0" cy="-12" r="7" fill="#ff5a36"/><path d="M-11,16 Q-11,-2 0,-2 Q11,-2 11,16 Z" fill="#ff5a36"/>
+      </g>
+      <text class="big" x="310" y="552">1</text>
+      <text class="lbl" x="279" y="582">injured</text>
+      <text class="small" x="279" y="597">Cuba says</text>
+    </g>
+    <!-- bottom: warnings -->
+    <g id="bubUS" opacity="0">
+      <rect x="28" y="508" width="172" height="86" rx="12" fill="#13263b" stroke="#8ea3b8" stroke-width="1.2"/>
+      <text class="bubK" x="42" y="532" fill="#8ea3b8">US · NEXT TIME</text>
+      <text class="bubT" x="42" y="558">“much more</text>
+      <text class="bubT" x="42" y="580">powerful”</text>
+    </g>
+    <g id="bubCU" opacity="0">
+      <rect x="208" y="508" width="172" height="86" rx="12" fill="#2a1712" stroke="#ff5a36" stroke-width="1.2"/>
+      <text class="bubK" x="222" y="532" fill="#ff5a36">CUBA</text>
+      <text class="bubT" x="222" y="558">“ready to</text>
+      <text class="bubT" x="222" y="580">repel”</text>
+    </g>
+    <!-- closing -->
+    <g id="close" opacity="0">
+      <rect x="0" y="0" width="432" height="768" fill="#07111d" opacity=".72"/>
+      <text class="end" x="203" y="350" text-anchor="middle">Limited.</text>
+      <text class="end" x="203" y="404" text-anchor="middle" fill="#ff5a36" style="fill:#ff5a36">For now.</text>
+    </g>
+  </svg>
+  <div id="endCard" class="abs">
+    <div class="k2">DEC 28, 2026 · HAVANA</div>
+    <h1>90 Miles</h1>
+    <div class="line">Limited. For now.</div>
+    <div class="src">Sources: Fox News · ABC News · NBC News · CBS News (via ABC Australia) · Reuters · TASS · Al Jazeera · PBS/AP</div>
+    <div class="by">Animated by Claude</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+
+<script>
+(() => {
+  const DUR = 19.5, NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = x => 1 - Math.pow(1 - x, 3);
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const op = (el, v) => el.setAttribute("opacity", v.toFixed(3));
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  // one linear projection
+  const P = (lat, lon) => [26 + (lon + 84.5) * 70.8, 140 + (26.2 - lat) * 77.5];
+  const path = (pts, close) => pts.map((p, i) => { const [x, y] = P(p[0], p[1]); return (i ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1); }).join(" ") + (close ? " Z" : "");
+  const FL = [[27.6,-82.7],[26.7,-82.25],[26.45,-81.95],[26.1,-81.8],[25.85,-81.7],[25.6,-81.3],[25.3,-81.15],[25.15,-80.95],[25.2,-80.6],[25.35,-80.35],[25.6,-80.3],[25.8,-80.13],[26.3,-80.07],[27.6,-80.2],[27.6,-78.5],[28.5,-78.5],[28.5,-82.7]];
+  const KEYS = [[25.1,-80.45],[24.95,-80.6],[24.8,-80.85],[24.72,-81.05],[24.68,-81.35],[24.62,-81.6],[24.55,-81.78]];
+  const CU = [[21.85,-84.95],[22.2,-84.4],[22.45,-84.0],[22.75,-83.5],[22.95,-83.0],[23.0,-82.7],[23.1,-82.45],[23.14,-82.36],[23.15,-82.1],[23.1,-81.75],[23.05,-81.55],[23.18,-81.2],[23.08,-80.8],[22.95,-80.3],[22.75,-79.8],[22.55,-79.2],[22.3,-78.5],[21.0,-78.5],[21.6,-79.6],[21.75,-80.2],[22.05,-80.6],[22.2,-80.9],[22.05,-81.2],[22.1,-81.7],[22.35,-82.0],[22.65,-82.3],[22.7,-82.8],[22.6,-83.3],[22.3,-83.9],[21.9,-84.5]];
+  $("fl").setAttribute("d", path(FL, true));
+  $("keys").setAttribute("d", path(KEYS, false));
+  $("cuba").setAttribute("d", path(CU, true));
+  { const [x, y] = P(21.7, -82.83); const e = $("isle"); e.setAttribute("cx", x); e.setAttribute("cy", y); e.setAttribute("rx", 18); e.setAttribute("ry", 11); }
+  { const [x, y] = P(25.9, -80.85); $("tFL").setAttribute("x", x); $("tFL").setAttribute("y", y); }
+  { const [x, y] = P(22.55, -81.0); $("tCU").setAttribute("x", x); $("tCU").setAttribute("y", y); }
+  // ruler Keys -> Cuba coast
+  const R1 = P(24.6, -81.45), R2 = P(23.12, -81.45);
+  const setL = (id, a, b) => { const e = $(id); e.setAttribute("x1", a[0]); e.setAttribute("y1", a[1]); e.setAttribute("x2", b[0]); e.setAttribute("y2", b[1]); };
+  setL("rt1", [R1[0] - 7, R1[1]], [R1[0] + 7, R1[1]]);
+  $("rmi").setAttribute("x", R1[0] + 10); $("rmi").setAttribute("y", (R1[1] + R2[1]) / 2 + 6);
+  // Havana
+  const HV = P(23.14, -82.36);
+  $("pinDot").setAttribute("cx", HV[0]); $("pinDot").setAttribute("cy", HV[1]);
+  $("pinRing").setAttribute("cx", HV[0]); $("pinRing").setAttribute("cy", HV[1]);
+  $("pinT").setAttribute("x", HV[0] - 14); $("pinT").setAttribute("y", HV[1] - 12);
+  $("flash").setAttribute("cx", HV[0]); $("flash").setAttribute("cy", HV[1]);
+  // ship off the north-east coast (not near Havana)
+  const SH = P(23.45, -79.9);
+  // jets stop offshore, fire standoff missiles
+  const JETS = [[-26, 0], [0, -14], [26, 0]].map(([dx, dy]) => { const g = mk("use", { href: "#jet" }, $("jets")); return { g, dx, dy }; });
+  const JY0 = 150, JY1 = 290, JX = HV[0] + 4;
+  const MS = JETS.map(j => mk("line", { stroke: "#ffd88a", "stroke-width": 3.2, "stroke-linecap": "round", opacity: 0 }, $("missiles")));
+  // chips
+  const CH = [];
+  const chipDefs = [
+    { x: 28, k: "JAN", l: "oil cut off", icon: "can" },
+    { x: 146, k: "MAR", l: "grid down", icon: "bulb" },
+    { x: 264, k: "DEC 24", l: "US warship", icon: "ship" }];
+  chipDefs.forEach(d => {
+    const g = mk("g", { opacity: 0 }, $("chips"));
+    mk("rect", { x: d.x, y: 508, width: 112, height: 86, rx: 12, fill: "#13263b", stroke: "#2f4a66", "stroke-width": 1.2 }, g);
+    const cx = d.x + 56;
+    if (d.icon === "can") {
+      mk("path", { d: `M${cx-11},${528} h16 l6,6 v22 h-22 Z`, fill: "none", stroke: "#f0b44c", "stroke-width": 2 }, g);
+      mk("line", { x1: cx - 14, y1: 524, x2: cx + 14, y2: 560, stroke: "#ff5a36", "stroke-width": 2.5 }, g);
+    } else if (d.icon === "bulb") {
+      mk("circle", { cx, cy: 538, r: 10, fill: "none", stroke: "#5d7690", "stroke-width": 2 }, g);
+      mk("rect", { x: cx - 5, y: 549, width: 10, height: 7, fill: "#5d7690" }, g);
+    } else {
+      mk("path", { d: `M${cx-16},548 L${cx+16},548 L${cx+11},555 L${cx-12},555 Z`, fill: "#c9d4df" }, g);
+      mk("rect", { x: cx - 5, y: 540, width: 9, height: 8, fill: "#c9d4df" }, g);
+      mk("rect", { x: cx - 1, y: 534, width: 2, height: 6, fill: "#c9d4df" }, g);
+    }
+    mk("text", { x: cx, y: 574, class: "chipK", "text-anchor": "middle" }, g).textContent = d.k;
+    mk("text", { x: cx, y: 590, class: "chipL", "text-anchor": "middle" }, g).textContent = d.l;
+    CH.push(g);
+  });
+  // warehouses
+  const WH = [0, 1, 2, 3].map(i => {
+    const x = 34 + i * 52, g = mk("g", {}, $("whs"));
+    const body = mk("g", {}, g);
+    mk("rect", { x: 0, y: -26, width: 40, height: 26, fill: "#2b4560", stroke: "#8ea3b8", "stroke-width": 1.2 }, body);
+    mk("path", { d: "M-3,-26 L20,-40 L43,-26 Z", fill: "#2b4560", stroke: "#8ea3b8", "stroke-width": 1.2 }, body);
+    mk("rect", { x: 14, y: -14, width: 12, height: 14, fill: "#0a1726" }, body);
+    const rub = mk("path", { d: "M-2,0 L4,-6 L9,-3 L15,-8 L22,-4 L28,-9 L35,-3 L42,0 Z", fill: "#3a2a24", stroke: "#ff5a36", "stroke-width": 1.2, opacity: 0 }, g);
+    return { g, body, rub, x };
+  });
+  const E = { title: $("title"), ruler: $("ruler"), ship: $("ship"), pin: $("pin"), pinRing: $("pinRing"), flash: $("flash"), jetT: $("jetT"),
+    dmg: $("dmg"), bubUS: $("bubUS"), bubCU: $("bubCU"), close: $("close"), endCard: $("endCard"), cuba: $("cuba"), isle: $("isle"), map: $("map") };
+
+  function render(t) {
+    // map in
+    op(E.map, 0.35 + 0.65 * seg(t, 1.8, 2.6));
+    // title
+    op(E.title, seg(t, 0, 0.5) * (1 - seg(t, 2.2, 2.7)));
+    // ruler draws
+    const rd = eio(seg(t, 0.6, 1.8));
+    op(E.ruler, seg(t, 0.5, 0.7) * (1 - seg(t, 7.0, 7.4)));
+    setL("rl", R1, [R1[0], R1[1] + (R2[1] - R1[1]) * rd]);
+    setL("rt2", [R2[0] - 7, R2[1]], [R2[0] + 7, R2[1]]);
+    op($("rt2"), seg(t, 1.7, 1.8)); op($("rmi"), seg(t, 1.6, 2.0));
+    // chips
+    [2.8, 4.0, 5.2].forEach((s, i) => {
+      const a = eout(seg(t, s, s + 0.5)) * (1 - seg(t, 7.0, 7.4));
+      op(CH[i], a); CH[i].setAttribute("transform", `translate(0 ${(1 - eout(seg(t, s, s + 0.5))) * -12})`);
+    });
+    // grid down: Cuba dims
+    const dark = seg(t, 4.0, 4.8);
+    const fill = `rgb(${Math.round(29 - 14 * dark)},${Math.round(50 - 24 * dark)},${Math.round(71 - 32 * dark)})`;
+    E.cuba.setAttribute("fill", fill); E.isle.setAttribute("fill", fill);
+    // ship slides in from east
+    const sa = eout(seg(t, 5.2, 6.2));
+    op(E.ship, seg(t, 5.2, 5.5) * (1 - seg(t, 13.2, 13.6)));
+    E.ship.setAttribute("transform", `translate(${SH[0] + (1 - sa) * 30} ${SH[1]})`);
+    // pin
+    op(E.pin, seg(t, 7.4, 7.8) * (1 - seg(t, 16.0, 16.3)));
+    const pr = 10 + 8 * ((t * 1.2) % 1);
+    E.pinRing.setAttribute("r", pr.toFixed(2)); op(E.pinRing, t > 7.4 ? 1 - ((t * 1.2) % 1) : 0);
+    // jets: fly south, stop offshore
+    const jf = eio(seg(t, 7.6, 9.2)), jl = eio(seg(t, 13.4, 14.6));
+    const jy = JY0 + (JY1 - JY0) * jf - (JY1 - JY0 + 40) * jl;
+    const ja = seg(t, 7.6, 8.0) * (1 - seg(t, 13.6, 14.0));
+    JETS.forEach(j => {
+      j.g.setAttribute("transform", `translate(${JX + j.dx} ${jy + j.dy}) rotate(${jl > 0 ? 0 : 180})`);
+      op(j.g, ja);
+    });
+    // jet label
+    op(E.jetT, seg(t, 8.4, 8.8) * (1 - seg(t, 13.2, 13.6)));
+    E.jetT.setAttribute("x", JX + 44); E.jetT.setAttribute("y", jy + 5);
+    // missiles
+    JETS.forEach((j, i) => {
+      const s = 9.4 + i * 0.18, m = seg(t, s, s + 0.7);
+      const x0 = JX + j.dx, y0 = JY1 + j.dy + 12;
+      const hx = x0 + (HV[0] - x0) * m, hy = y0 + (HV[1] - y0) * m;
+      const tx = x0 + (HV[0] - x0) * Math.max(0, m - 0.45), ty = y0 + (HV[1] - y0) * Math.max(0, m - 0.45);
+      const l = MS[i]; l.setAttribute("x1", tx); l.setAttribute("y1", ty); l.setAttribute("x2", hx); l.setAttribute("y2", hy);
+      op(l, m > 0 && m < 1 ? 1 : 0);
+    });
+    const fl = seg(t, 10.2, 10.4) * (1 - seg(t, 10.6, 11.8));
+    op(E.flash, fl); E.flash.setAttribute("r", (20 + 26 * seg(t, 10.2, 10.8)).toFixed(1));
+    // damage panel
+    op(E.dmg, seg(t, 10.5, 10.9) * (1 - seg(t, 13.2, 13.5)));
+    WH.forEach((w, i) => {
+      const s = 10.9 + i * 0.3, k = eio(seg(t, s, s + 0.35));
+      w.g.setAttribute("transform", `translate(${w.x} 566)`);
+      w.body.setAttribute("transform", `scale(1 ${(1 - 0.9 * k).toFixed(3)})`);
+      op(w.body, 1 - k * 0.85); op(w.rub, k);
+    });
+    // warnings
+    op(E.bubUS, seg(t, 13.5, 13.9) * (1 - seg(t, 15.8, 16.1)));
+    op(E.bubCU, seg(t, 14.3, 14.7) * (1 - seg(t, 15.8, 16.1)));
+    // closing
+    op(E.close, seg(t, 16.0, 16.4) * (1 - seg(t, 17.3, 17.6)));
+    // end card
+    E.endCard.style.opacity = seg(t, 17.5, 18.0).toFixed(3);
+    op(E.map, (0.35 + 0.65 * seg(t, 1.8, 2.6)) * (1 - 0.8 * seg(t, 17.3, 17.7)));
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
