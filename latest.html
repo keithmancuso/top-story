@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Drones or Stoves?</title>
-<meta name="claude:search" content="A 19.5-second silent portrait animation about the disputed target of the US strike on Havana. A port factory sends out drones and stoves: the US photos show small drones, Reuters photos show singed stoves, US intelligence is not public, and Cuba cuts diplomatic ties for the first time since they were restored in 2015. Ends on a sources card.">
+<title>Hourly or None</title>
+<meta name="claude:search" content="A 19.5-second silent portrait animation about the dispute over US-Cuba talks after the Dec 28 US strike on Havana. Trump says Rubio talks with Havana hourly; Havana says there are no talks. One brief call with Raul Castro's grandson is reported, the US terms are not public, and pressure builds from Trump, the UN chief and Congress. Ends on a sources card.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700;800&display=block">
 <style>
-/* Drones or Stoves? Aftermath of the US strike on Havana's port, Dec 28 2026.
-   Beats: title over the port factory -> drones roll out into the US photo card -> stoves roll out into the Reuters photo card
-   -> "US intel: not public" -> three doors 1961 shut / 2015 open / 2026 shut -> "Ties cut. Again." -> sources.
+/* Hourly or None. Day 3 after the US strike on Havana, Dec 30 2026.
+   Beats: title -> two phones (Trump ringing hourly / Havana on the hook, no talks) -> one thin cord, one brief call
+   -> sealed terms envelope -> three pressure icons -> "Who's on the line?" -> sources.
    Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
 :root { --bg:#0b1420; --steel:#1c2b3c; --edge:#55708c; --ink:#edf1f5; --muted:#93a6b9; --us:#5fb0ff; --cu:#f2b544; --hot:#ff5a3c;
   --sans:"Inter","Helvetica Neue",Arial,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme: dark; }
@@ -31,6 +31,10 @@ svg text { font-family:var(--sans); }
 .big { font:800 40px var(--sans); fill:var(--ink); letter-spacing:-.01em; }
 .yr { font:700 18px var(--mono); fill:var(--ink); }
 .yrL { font:600 12px var(--mono); letter-spacing:.06em; }
+.bub { font:800 24px var(--sans); fill:var(--ink); }
+.who { font:600 13px var(--mono); letter-spacing:.14em; }
+.pk { font:600 12px var(--mono); fill:var(--muted); letter-spacing:.1em; }
+.pv { font:700 12.5px var(--mono); fill:var(--ink); letter-spacing:.02em; }
 .end { font:800 50px var(--sans); fill:var(--ink); letter-spacing:-.02em; }
 #endCard { left:26px; top:176px; width:354px; text-align:center; opacity:0; }
 #endCard .k2 { font:600 13px/1 var(--mono); letter-spacing:.14em; color:var(--cu); }
@@ -48,103 +52,119 @@ svg text { font-family:var(--sans); }
 <div id="wrap"><div id="stage">
   <svg id="sv" class="abs" viewBox="0 0 432 768">
     <defs>
-      <!-- delta-wing drone -->
-      <g id="dDelta"><path d="M0,-12 L13,9 L0,5 L-13,9 Z" fill="#cfe3f7" stroke="#5fb0ff" stroke-width="1.2"/><rect x="-1.5" y="5" width="3" height="5" fill="#5fb0ff"/></g>
-      <!-- quad drone -->
-      <g id="dQuad"><line x1="-9" y1="-9" x2="9" y2="9" stroke="#cfe3f7" stroke-width="2.4"/><line x1="9" y1="-9" x2="-9" y2="9" stroke="#cfe3f7" stroke-width="2.4"/>
-        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#5fb0ff"/>
-        <circle cx="-9" cy="-9" r="4.5" fill="none" stroke="#5fb0ff" stroke-width="1.4"/><circle cx="9" cy="-9" r="4.5" fill="none" stroke="#5fb0ff" stroke-width="1.4"/>
-        <circle cx="-9" cy="9" r="4.5" fill="none" stroke="#5fb0ff" stroke-width="1.4"/><circle cx="9" cy="9" r="4.5" fill="none" stroke="#5fb0ff" stroke-width="1.4"/></g>
-      <!-- torpedo-like cylinder -->
-      <g id="dTorp"><rect x="-22" y="-5" width="40" height="10" rx="5" fill="#9fb2c4"/><path d="M18,-5 L26,0 L18,5 Z" fill="#9fb2c4"/><path d="M-22,-5 L-27,-9 L-27,9 L-22,5 Z" fill="#7d91a5"/></g>
-      <!-- stove -->
-      <g id="stove"><rect x="-12" y="-10" width="24" height="22" rx="2" fill="#3b4652" stroke="#f2b544" stroke-width="1.4"/>
-        <rect x="-7" y="-2" width="14" height="9" rx="1" fill="#1a222b" stroke="#f2b544" stroke-width="1"/>
-        <ellipse cx="0" cy="-10" rx="8" ry="2.2" fill="#f2b544"/><rect x="6" y="-22" width="4" height="12" fill="#3b4652" stroke="#f2b544" stroke-width="1"/></g>
-      <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".55" stop-color="#f2b544" stop-opacity=".55"/><stop offset="1" stop-color="#f2b544" stop-opacity="0"/></radialGradient>
-      <clipPath id="clipL"><rect x="30" y="372" width="170" height="228"/></clipPath>
-      <clipPath id="clipR"><rect x="210" y="372" width="170" height="228"/></clipPath>
+      <!-- desk phone base, origin at the cradle -->
+      <g id="base"><path d="M-40,40 L-30,6 L30,6 L40,40 Q40,46 34,46 L-34,46 Q-40,46 -40,40 Z" fill="#1c2b3c" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="-26" y="0" width="52" height="8" rx="3" fill="#24384e" stroke="currentColor" stroke-width="1.4"/></g>
+      <!-- handset -->
+      <g id="hand"><path d="M-42,-4 Q-42,-14 -32,-14 L32,-14 Q42,-14 42,-4 L42,2 Q42,6 36,6 L26,6 Q22,6 20,2 L18,-4 L-18,-4 L-20,2 Q-22,6 -26,6 L-36,6 Q-42,6 -42,2 Z" fill="#24384e" stroke="currentColor" stroke-width="1.8"/></g>
     </defs>
-
-    <!-- PORT FACTORY -->
-    <g id="factory">
-      <rect x="0" y="312" width="432" height="40" fill="#0a1a2b"/>
-      <g id="ripples" stroke="#2a4866" stroke-width="1.4" stroke-linecap="round"></g>
-      <!-- sheds with sawtooth roofs -->
-      <path d="M44,312 L44,250 L74,232 L74,250 L104,232 L104,250 L134,232 L134,250 L164,232 L164,250 L194,232 L194,250 L224,232 L224,312 Z" fill="#1c2b3c" stroke="#55708c" stroke-width="1.3"/>
-      <path id="shed2" d="M232,312 L232,262 L300,262 L300,312 Z" fill="#1c2b3c" stroke="#55708c" stroke-width="1.3"/>
-      <!-- torn facade on shed2 -->
-      <path id="tear" d="M300,262 L300,280 L292,286 L296,294 L288,300 L292,312 L300,312" fill="#070d15" stroke="#ff5a3c" stroke-width="1.2" opacity="0"/>
-      <rect x="312" y="200" width="14" height="112" fill="#1c2b3c" stroke="#55708c" stroke-width="1.3"/>
-      <!-- crane -->
-      <path d="M346,312 L346,190 M346,196 L376,196 M346,196 L338,196 M370,196 L370,222" stroke="#55708c" stroke-width="2.2" fill="none"/>
-      <rect x="364" y="222" width="12" height="9" fill="#55708c"/>
-      <!-- windows -->
-      <g fill="#24384e"><rect x="58" y="268" width="18" height="12"/><rect x="88" y="268" width="18" height="12"/><rect x="152" y="268" width="18" height="12"/><rect x="246" y="276" width="14" height="10"/><rect x="270" y="276" width="14" height="10"/></g>
-      <!-- door -->
-      <rect id="door" x="114" y="282" width="30" height="30" fill="#070d15" stroke="#55708c" stroke-width="1.2"/>
-      <g id="smoke"></g>
-      <text id="aprTag" class="tag" x="203" y="344" text-anchor="middle" opacity="0">APRIL TOUR · 686 WORKERS · 19 LINES</text>
-    </g>
 
     <!-- title -->
     <g id="title">
-      <rect x="0" y="0" width="432" height="768" fill="#070d15" opacity=".6"/>
-      <text class="kick" x="203" y="214" text-anchor="middle">HAVANA · DEC 28, 2026</text>
-      <text class="ttl" x="203" y="282" text-anchor="middle">Drones</text>
-      <text class="ttl" x="203" y="346" text-anchor="middle">or Stoves?</text>
+      <text class="kick" x="203" y="300" text-anchor="middle">US · CUBA · DEC 30, 2026</text>
+      <text class="ttl" x="203" y="372" text-anchor="middle">Hourly</text>
+      <text class="ttl" x="203" y="436" text-anchor="middle" style="fill:#f2b544">or None</text>
     </g>
 
-    <!-- CARDS -->
-    <g id="cardL" opacity="0">
-      <rect x="30" y="372" width="170" height="226" rx="12" fill="#0f2235" stroke="#5fb0ff" stroke-width="1.4"/>
-      <text class="cardK" x="44" y="394" fill="#5fb0ff">US PHOTOS</text>
-      <g id="itemsL" clip-path="url(#clipL)"></g>
-      <text class="cap" x="44" y="556">Trump:</text>
-      <text class="cap" x="44" y="578">attack drones</text>
-    </g>
-    <g id="cardR" opacity="0">
-      <rect x="210" y="372" width="170" height="226" rx="12" fill="#241b0e" stroke="#f2b544" stroke-width="1.4"/>
-      <text class="cardK" x="224" y="394" fill="#f2b544">REUTERS PHOTOS</text>
-      <g id="itemsR" clip-path="url(#clipR)"></g>
-      <text class="cap" x="224" y="556">Cuba: stoves,</text>
-      <text class="cap" x="224" y="578">boat repair</text>
-    </g>
-    <!-- movers: items travel from factory door into cards -->
-    <g id="movers"></g>
-
-    <!-- intel overlay -->
-    <g id="intel" opacity="0">
-      <rect x="30" y="372" width="350" height="226" rx="12" fill="#070d15" opacity=".86"/>
-      <g id="mag" transform="translate(203 436)">
-        <circle r="22" fill="none" stroke="#edf1f5" stroke-width="3.5"/>
-        <line x1="16" y1="16" x2="32" y2="32" stroke="#edf1f5" stroke-width="5" stroke-linecap="round"/>
-        <text y="9" text-anchor="middle" style="font:800 26px var(--sans)" fill="#ff5a3c">?</text>
+    <!-- PHONES SCENE -->
+    <g id="phones" opacity="0">
+      <!-- bubbles -->
+      <g id="bubL" opacity="0">
+        <path d="M40,226 Q40,214 52,214 L168,214 Q180,214 180,226 L180,268 Q180,280 168,280 L124,280 L110,296 L102,280 L52,280 Q40,280 40,268 Z" fill="#0f2235" stroke="#5fb0ff" stroke-width="1.6"/>
+        <text class="bub" x="110" y="256" text-anchor="middle">“Hourly”</text>
       </g>
-      <text class="cardK" x="203" y="510" text-anchor="middle" fill="#93a6b9">US INTEL</text>
-      <text class="big" x="203" y="552" text-anchor="middle">not public</text>
+      <g id="bubR" opacity="0">
+        <path d="M226,226 Q226,214 238,214 L354,214 Q366,214 366,226 L366,268 Q366,280 354,280 L310,280 L296,296 L288,280 L238,280 Q226,280 226,268 Z" fill="#241b0e" stroke="#f2b544" stroke-width="1.6"/>
+        <text class="bub" x="296" y="256" text-anchor="middle">“No talks”</text>
+      </g>
+      <!-- left phone (US) -->
+      <g transform="translate(110 362) scale(1.2)" style="color:#5fb0ff">
+        <use href="#base"/>
+        <!-- dial doubles as a clock -->
+        <circle cx="0" cy="28" r="11" fill="#070d15" stroke="#5fb0ff" stroke-width="1.4"/>
+        <line id="clkH" x1="0" y1="28" x2="0" y2="20" stroke="#edf1f5" stroke-width="2" stroke-linecap="round"/>
+        <g id="handL"><use href="#hand"/></g>
+        <g id="ringL" fill="none" stroke="#5fb0ff" stroke-width="2" stroke-linecap="round"></g>
+      </g>
+      <!-- right phone (Havana) -->
+      <g transform="translate(296 362) scale(1.2)" style="color:#f2b544">
+        <use href="#base"/>
+        <circle cx="0" cy="28" r="11" fill="#070d15" stroke="#f2b544" stroke-width="1.4"/>
+        <circle cx="0" cy="28" r="2.4" fill="#f2b544"/>
+        <g id="handR"><use href="#hand"/></g>
+      </g>
+      <text class="who" x="110" y="450" text-anchor="middle" fill="#5fb0ff">TRUMP</text>
+      <text class="who" x="296" y="450" text-anchor="middle" fill="#f2b544">HAVANA</text>
+      <!-- the cord -->
+      <path id="cord" d="M150,407 C180,545 226,545 256,407" fill="none" stroke="#93a6b9" stroke-width="1.8" stroke-dasharray="4 5"/>
+      <circle id="pulse" r="6" fill="#ffe2a0" opacity="0"/>
+      <g id="callTag" opacity="0">
+        <text class="cardK" x="203" y="548" text-anchor="middle" fill="#ffe2a0">1 BRIEF CALL · NYT</text>
+        <text class="cap" x="203" y="574" text-anchor="middle">Rubio · Castro's grandson</text>
+      </g>
     </g>
 
-    <!-- DOORS -->
-    <g id="doors" opacity="0">
-      <text class="kick" x="203" y="300" text-anchor="middle">US · CUBA TIES</text>
-      <g transform="translate(0 70)"><line x1="40" y1="372" x2="366" y2="372" stroke="#2a3f55" stroke-width="2"/>
-      <g id="doorSet"></g>
-      <text id="cutT" class="yrL" x="336" y="432" text-anchor="middle" fill="#ff5a3c" opacity="0">CUBA CUTS</text></g>
+    <!-- TERMS -->
+    <g id="terms" opacity="0">
+      <g id="env">
+        <rect x="103" y="300" width="200" height="130" rx="8" fill="#e7ddc8" stroke="#b9a986" stroke-width="1.6"/>
+        <path d="M103,300 L203,372 L303,300" fill="none" stroke="#b9a986" stroke-width="1.6"/>
+        <path d="M103,430 L180,360 M303,430 L226,360" fill="none" stroke="#cdbf9f" stroke-width="1.2"/>
+        <text x="203" y="414" text-anchor="middle" style="font:700 14px var(--mono); letter-spacing:.14em" fill="#5a4f3a">US TERMS</text>
+        <g id="seal" opacity="0"><circle cx="203" cy="368" r="20" fill="#c4372a" stroke="#8e2219" stroke-width="2"/>
+          <text x="203" y="377" text-anchor="middle" style="font:800 24px var(--sans)" fill="#ffe9e0">?</text></g>
+      </g>
+      <text id="np" class="big" x="203" y="500" text-anchor="middle" opacity="0">not public</text>
+    </g>
+
+    <!-- PRESSURE -->
+    <g id="press" opacity="0">
+      <text class="kick" x="203" y="268" text-anchor="middle">PRESSURE</text>
+      <!-- hourglass -->
+      <g id="pc0" opacity="0">
+        <path d="M66,316 L106,316 M66,396 L106,396" stroke="#edf1f5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M70,318 L102,318 L86,356 L102,394 L70,394 L86,356 Z" fill="none" stroke="#93a6b9" stroke-width="1.8"/>
+        <path id="sandT" fill="#f2b544"/><path id="sandB" fill="#f2b544"/>
+        <line id="stream" x1="86" y1="356" x2="86" y2="392" stroke="#f2b544" stroke-width="1.6"/>
+        <text class="pk" x="86" y="430" text-anchor="middle">TRUMP</text>
+        <text class="pv" x="86" y="452" text-anchor="middle">PATIENCE</text>
+        <text class="pv" x="86" y="470" text-anchor="middle">NOT UNLIMITED</text>
+      </g>
+      <!-- UN globe -->
+      <g id="pc1" opacity="0">
+        <circle cx="203" cy="356" r="36" fill="#0f2235" stroke="#5fb0ff" stroke-width="2"/>
+        <ellipse cx="203" cy="356" rx="15" ry="36" fill="none" stroke="#5fb0ff" stroke-width="1.4"/>
+        <path d="M167,356 L239,356 M173,338 L233,338 M173,374 L233,374" stroke="#5fb0ff" stroke-width="1.4"/>
+        <circle id="unX" cx="203" cy="356" r="42" fill="none" stroke="#ff5a3c" stroke-width="3" opacity="0"/>
+        <text class="pk" x="203" y="430" text-anchor="middle">UN CHIEF</text>
+        <text class="pv" x="203" y="452" text-anchor="middle">VIOLATION OF</text>
+        <text class="pv" x="203" y="470" text-anchor="middle">INT'L LAW</text>
+      </g>
+      <!-- Capitol dome -->
+      <g id="pc2" opacity="0">
+        <path d="M290,348 Q290,318 320,318 Q350,318 350,348 Z" fill="#1c2b3c" stroke="#edf1f5" stroke-width="1.8"/>
+        <line x1="320" y1="318" x2="320" y2="306" stroke="#edf1f5" stroke-width="2"/>
+        <rect x="282" y="348" width="76" height="6" fill="#edf1f5"/>
+        <g stroke="#93a6b9" stroke-width="3"><line x1="290" y1="356" x2="290" y2="386"/><line x1="305" y1="356" x2="305" y2="386"/><line x1="320" y1="356" x2="320" y2="386"/><line x1="335" y1="356" x2="335" y2="386"/><line x1="350" y1="356" x2="350" y2="386"/></g>
+        <rect x="278" y="386" width="84" height="8" fill="#edf1f5"/>
+        <text class="pk" x="320" y="430" text-anchor="middle">DEMOCRATS</text>
+        <text class="pv" x="320" y="452" text-anchor="middle">WAR POWERS</text>
+        <text class="pv" x="320" y="470" text-anchor="middle">RES. NEXT WEEK</text>
+      </g>
     </g>
 
     <!-- closing -->
     <g id="close" opacity="0">
-      <rect x="0" y="0" width="432" height="768" fill="#070d15" opacity=".74"/>
-      <text class="end" x="203" y="350" text-anchor="middle">Ties cut.</text>
-      <text class="end" x="203" y="410" text-anchor="middle" style="fill:#ff5a3c">Again.</text>
+      <g transform="translate(203 268)" style="color:#edf1f5"><g id="handC"><use href="#hand"/></g></g>
+      <text class="end" x="203" y="360" text-anchor="middle">Who's on</text>
+      <text class="end" x="203" y="420" text-anchor="middle" style="fill:#f2b544">the line?</text>
     </g>
   </svg>
   <div id="endCard" class="abs">
-    <div class="k2">DEC 28, 2026 · HAVANA</div>
-    <h1>Drones or Stoves?</h1>
-    <div class="line">Ties cut. Again.</div>
-    <div class="src">Sources: Reuters (via Yahoo, Geo.tv) · Al Jazeera · Axios · UPI · CBS News · ABC Australia · i24NEWS · The Defense Post</div>
+    <div class="k2">DEC 30, 2026 · US · CUBA</div>
+    <h1>Hourly or None</h1>
+    <div class="line">Who's on the line?</div>
+    <div class="src">Sources: ABC News · Al Jazeera · New York Times (via Newsmax) · Euronews/AFP · PBS NewsHour · Los Andes · Latin Times</div>
     <div class="by">Animated by Claude</div>
   </div>
   <button id="replay" hidden>&#8635; Replay</button>
@@ -157,90 +177,62 @@ svg text { font-family:var(--sans); }
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
   const eout = x => 1 - Math.pow(1 - x, 3);
-  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const op = (el, v) => el.setAttribute("opacity", v.toFixed(3));
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 
-  // water ripples
-  for (let i = 0; i < 9; i++) mk("line", { x1: 30 + i * 42, y1: 326 + (i % 2) * 10, x2: 50 + i * 42, y2: 326 + (i % 2) * 10 }, $("ripples"));
+  // ring arcs either side of the left handset
+  const RA = [0, 1].map(i => [mk("path", { d: `M${-50 - i * 9},${-22 - i * 6} Q${-60 - i * 11},-4 ${-50 - i * 9},${14 + i * 6}` }, $("ringL")),
+                              mk("path", { d: `M${50 + i * 9},${-22 - i * 6} Q${60 + i * 11},-4 ${50 + i * 9},${14 + i * 6}` }, $("ringL"))]);
+  const cord = $("cord"), CL = cord.getTotalLength();
 
-  // smoke wisps from shed2 tear
-  const SM = [0, 1, 2].map(i => mk("circle", { r: 6, fill: "#7d8a97", opacity: 0 }, $("smoke")));
-
-  const DOOR = [129, 300];
-  // left card items: drones and a torpedo laid on a floor (US photos)
-  const L = [
-    { use: "#dDelta", x: 74, y: 432 }, { use: "#dQuad", x: 124, y: 430 }, { use: "#dDelta", x: 166, y: 434 },
-    { use: "#dQuad", x: 80, y: 482 }, { use: "#dTorp", x: 145, y: 486 }];
-  // right card items: stoves, two toppled and singed (Reuters photos)
-  const R = [
-    { use: "#stove", x: 246, y: 440, rot: 0 }, { use: "#stove", x: 296, y: 440, rot: 0 }, { use: "#stove", x: 346, y: 444, rot: 90, singed: 1 },
-    { use: "#stove", x: 262, y: 494, rot: -90, singed: 1 }, { use: "#stove", x: 322, y: 492, rot: 0, singed: 1 }];
-  const mover = d => { const g = mk("g", { opacity: 0 }, $("movers")); const u = mk("use", { href: d.use }, g); return Object.assign({ g, u }, d); };
-  const ML = L.map(mover), MR = R.map(mover);
-  // char marks for singed stoves
-  MR.forEach(m => { if (m.singed) { m.char = mk("g", { opacity: 0 }, m.g);
-    mk("rect", { x: -12, y: -10, width: 24, height: 22, rx: 2, fill: "#0d0907", opacity: .72 }, m.char);
-    mk("path", { d: "M-12,4 Q-6,-2 0,6 Q6,-4 12,2", fill: "none", stroke: "#ff5a3c", "stroke-width": 1.4, opacity: .8 }, m.char); } });
-
-  // doors
-  const DD = [{ x: 70, y: "1961", l: "US CUTS", c: "#ff5a3c" }, { x: 203, y: "2015", l: "RESTORED", c: "#f2b544" }, { x: 336, y: "2026", l: "", c: "#ff5a3c" }].map(d => {
-    const g = mk("g", { opacity: 0 }, $("doorSet"));
-    mk("rect", { x: d.x - 30, y: 266, width: 60, height: 104, rx: 3, fill: "#070d15", stroke: "#55708c", "stroke-width": 2 }, g);
-    const light = mk("rect", { x: d.x - 27, y: 269, width: 54, height: 101, fill: "url(#glow)", opacity: 0 }, g);
-    const leaf = mk("rect", { x: d.x - 27, y: 269, width: 54, height: 101, fill: "#2a3a4c", stroke: "#7f97ae", "stroke-width": 1.2 }, g);
-    const knob = mk("circle", { cx: d.x + 18, cy: 322, r: 3, fill: "#93a6b9" }, g);
-    mk("text", { x: d.x, y: 402, class: "yr", "text-anchor": "middle" }, g).textContent = d.y;
-    if (d.l) { const t = mk("text", { x: d.x, y: 432, class: "yrL", "text-anchor": "middle", fill: d.c }, g); t.textContent = d.l; }
-    return Object.assign({ g, light, leaf, knob }, d);
-  });
-  // door leaf open fraction: 0 shut, 1 open (hinge on left)
-  const setDoor = (d, o) => { const w = 54 * (1 - 0.82 * o); d.leaf.setAttribute("width", w.toFixed(2)); op(d.light, o);
-    d.knob.setAttribute("cx", (d.x - 27 + w - 9).toFixed(2)); op(d.knob, 1 - o); d.leaf.setAttribute("stroke", o > 0.05 ? "#7f97ae" : (d.shutC || "#7f97ae")); };
-
-  const E = { title: $("title"), factory: $("factory"), cardL: $("cardL"), cardR: $("cardR"), aprTag: $("aprTag"), tear: $("tear"),
-    intel: $("intel"), mag: $("mag"), doors: $("doors"), cutT: $("cutT"), close: $("close"), endCard: $("endCard") };
-
-  function travel(m, t, s) {
-    // from factory door, arc, then settle in place
-    const k = eio(seg(t, s, s + 0.9));
-    const x = DOOR[0] + (m.x - DOOR[0]) * k, y = DOOR[1] + (m.y - DOOR[1]) * k - Math.sin(k * Math.PI) * 30;
-    const rot = (m.rot || 0) * seg(t, s + 0.9, s + 1.3);
-    const sc = 0.5 + 0.5 * k;
-    m.g.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
-    return seg(t, s, s + 0.15);
-  }
+  const E = {}; ["title","phones","bubL","bubR","handL","handR","clkH","pulse","callTag","terms","env","seal","np","press","pc0","pc1","pc2","unX","sandT","sandB","stream","close","handC","endCard"].forEach(k => E[k] = $(k));
 
   function render(t) {
-    const out = 1 - seg(t, 12.6, 13.1);           // factory + cards scene leaves
-    op(E.factory, (0.4 + 0.6 * seg(t, 2.0, 2.6)) * out);
-    op(E.title, seg(t, 0, 0.5) * (1 - seg(t, 2.2, 2.7)));
-    // strike damage on the shed (already happened)
-    op(E.tear, seg(t, 2.4, 2.8));
-    SM.forEach((c, i) => { const p = ((t * 0.5 + i / 3) % 1); c.setAttribute("cx", (294 + p * 14).toFixed(1)); c.setAttribute("cy", (282 - p * 60).toFixed(1));
-      c.setAttribute("r", (5 + p * 9).toFixed(1)); op(c, t > 2.4 ? 0.35 * (1 - p) * seg(t, 2.4, 2.9) : 0); });
-    // left card: drones
-    op(E.cardL, seg(t, 2.8, 3.2) * out);
-    ML.forEach((m, i) => op(m.g, travel(m, t, 3.1 + i * 0.32) * out));
-    // right card: stoves
-    op(E.cardR, seg(t, 6.0, 6.4) * out);
-    MR.forEach((m, i) => { op(m.g, travel(m, t, 6.3 + i * 0.32) * out); if (m.char) op(m.char, 0.9 * seg(t, 7.9 + i * 0.2, 8.5 + i * 0.2)); });
-    op(E.aprTag, seg(t, 8.6, 9.0) * out);
-    // intel overlay
-    op(E.intel, seg(t, 10.3, 10.7) * out);
-    const mx = 203 + Math.sin(seg(t, 10.3, 12.4) * Math.PI * 2) * 40;
-    E.mag.setAttribute("transform", `translate(${mx.toFixed(1)} 436)`);
-    // doors scene
-    op(E.doors, seg(t, 13.0, 13.4) * (1 - seg(t, 16.3, 16.6)));
-    DD.forEach((d, i) => op(d.g, seg(t, 13.2 + i * 0.25, 13.5 + i * 0.25)));
-    DD[0].shutC = "#ff5a3c"; setDoor(DD[0], 0);
-    setDoor(DD[1], eout(seg(t, 14.0, 14.6)));
-    DD[2].shutC = "#ff5a3c";
-    setDoor(DD[2], eout(seg(t, 14.4, 14.9)) * (1 - Math.pow(seg(t, 15.2, 15.5), 2)));
-    op(E.cutT, seg(t, 15.45, 15.7));
+    op(E.title, seg(t, 0, 0.5) * (1 - seg(t, 2.0, 2.5)));
+    // phones scene 2.3 - 10.6
+    const ph = seg(t, 2.3, 2.8) * (1 - seg(t, 10.3, 10.7));
+    op(E.phones, ph);
+    op(E.bubL, seg(t, 3.0, 3.4) * (1 - seg(t, 7.0, 7.4)));
+    op(E.bubR, seg(t, 4.8, 5.2) * (1 - seg(t, 7.0, 7.4)));
+    // US phone rings in bursts, clock hand races (hourly)
+    const ringing = t > 2.8 && t < 7.2;
+    const buzz = ringing ? Math.sin(t * 60) * 2.2 * (Math.sin(t * 6) > 0 ? 1 : 0) : 0;
+    E.handL.setAttribute("transform", `translate(${buzz.toFixed(2)} ${(ringing ? -10 : 0)}) rotate(${(buzz * 1.5).toFixed(2)})`);
+    RA.forEach((pair, i) => pair.forEach(p => op(p, ringing && Math.sin(t * 6) > 0 ? (0.9 - i * 0.35) : 0)));
+    const ang = (t > 2.8 ? (Math.min(t, 7.2) - 2.8) * 540 : 0);
+    const a = ang * Math.PI / 180;
+    E.clkH.setAttribute("x2", (8 * Math.sin(a)).toFixed(2)); E.clkH.setAttribute("y2", (28 - 8 * Math.cos(a)).toFixed(2));
+    // Havana handset stays on the hook; a brief jiggle when the one call arrives
+    const jig = seg(t, 8.9, 9.6); const j = jig > 0 && jig < 1 ? Math.sin(jig * Math.PI * 6) * 3 * (1 - jig) : 0;
+    E.handR.setAttribute("transform", `translate(0 ${(-Math.abs(j) * 2).toFixed(2)}) rotate(${j.toFixed(2)})`);
+    // cord draws, one pulse crosses
+    const cd = eout(seg(t, 7.3, 8.1));
+    cord.setAttribute("stroke-dashoffset", "0");
+    cord.style.opacity = cd.toFixed(3);
+    const pk = seg(t, 8.1, 9.0);
+    if (pk > 0 && pk < 1) { const p = cord.getPointAtLength(CL * pk); E.pulse.setAttribute("cx", p.x.toFixed(1)); E.pulse.setAttribute("cy", p.y.toFixed(1)); op(E.pulse, 1); }
+    else op(E.pulse, 0);
+    op(E.callTag, seg(t, 8.8, 9.2));
+    // terms 10.6 - 13.4
+    op(E.terms, seg(t, 10.6, 11.0) * (1 - seg(t, 13.2, 13.6)));
+    E.env.setAttribute("transform", `translate(0 ${(20 * (1 - eout(seg(t, 10.6, 11.2)))).toFixed(2)})`);
+    op(E.seal, seg(t, 11.4, 11.6));
+    op(E.np, seg(t, 11.9, 12.3));
+    // pressure 13.6 - 16.6
+    op(E.press, seg(t, 13.6, 13.9) * (1 - seg(t, 16.4, 16.8)));
+    [0, 1, 2].forEach(i => op(E["pc" + i], seg(t, 13.8 + i * 0.5, 14.2 + i * 0.5)));
+    const s = seg(t, 13.8, 16.6);                 // sand drains
+    const ht = 36 * (1 - s), wt = ht * 16 / 38;
+    E.sandT.setAttribute("d", `M${86 - wt},${356 - ht} L${86 + wt},${356 - ht} L86,356 Z`);
+    const hb = 36 * s, wb = hb * 16 / 38;
+    E.sandB.setAttribute("d", `M70,394 L102,394 L${86 + 16 - wb},${394 - hb} L${86 - 16 + wb},${394 - hb} Z`);
+    op(E.stream, s > 0 && s < 1 ? 1 : 0);
+    op(E.unX, seg(t, 14.7, 15.0) * (0.6 + 0.4 * Math.sin(t * 8)));
     // closing
-    op(E.close, seg(t, 16.3, 16.7) * (1 - seg(t, 17.6, 17.9)));
-    E.endCard.style.opacity = seg(t, 17.8, 18.3).toFixed(3);
+    op(E.close, seg(t, 16.6, 17.0) * (1 - seg(t, 17.7, 18.0)));
+    const sw = Math.sin(t * 3) * 8;
+    E.handC.setAttribute("transform", `rotate(${sw.toFixed(2)})`);
+    E.endCard.style.opacity = seg(t, 17.9, 18.4).toFixed(3);
   }
 
   const replay = $("replay");
