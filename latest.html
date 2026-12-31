@@ -2,48 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hourly or None</title>
-<meta name="claude:search" content="A 19.5-second silent portrait animation about the dispute over US-Cuba talks after the Dec 28 US strike on Havana. Trump says Rubio talks with Havana hourly; Havana says there are no talks. One brief call with Raul Castro's grandson is reported, the US terms are not public, and pressure builds from Trump, the UN chief and Congress. Ends on a sources card.">
+<title>Resume?</title>
+<meta name="claude:search" content="A 19.5-second silent portrait animation about Trump weighing whether to resume major strikes on Iran. The war began Feb 28 and major combat has been paused for months under a US naval blockade. Overnight Dec 30-31, Iran's army said seven tankers hit mines and caught fire east of the Strait of Hormuz, which Reuters could not verify, two days after Trump said the US has total control of the strait. At Mar-a-Lago on Dec 30, Trump's security team weighed a major strike, a limited strike or keeping the blockade, with no decision. Ends on a sources card.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700;800&display=block">
 <style>
-/* Hourly or None. Day 3 after the US strike on Havana, Dec 30 2026.
-   Beats: title -> two phones (Trump ringing hourly / Havana on the hook, no talks) -> one thin cord, one brief call
-   -> sealed terms envelope -> three pressure icons -> "Who's on the line?" -> sources.
+/* Resume? Dec 31 2026. Beats: pause-button title -> war timeline (Feb 28 strikes, long paused bar with blockade ships, Dec 30 "?")
+   -> strait map: 7 tankers flare (Iran's army: mines) vs Trump's "Total control" + "Reuters: can't verify"
+   -> Mar-a-Lago table, three option cards, scanning highlight, NO DECISION stamp -> end card.
    Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
-:root { --bg:#0b1420; --steel:#1c2b3c; --edge:#55708c; --ink:#edf1f5; --muted:#93a6b9; --us:#5fb0ff; --cu:#f2b544; --hot:#ff5a3c;
+:root { --bg:#0a1220; --ink:#eef2f6; --muted:#93a4b8; --sea:#12324a; --land:#1d2a36; --edge:#4d6680; --fire:#ff6a2b; --gold:#f2c14e; --us:#6cb6ff; --red:#ff4a4a;
   --sans:"Inter","Helvetica Neue",Arial,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme: dark; }
 html, body { height:100%; margin:0; }
-body { background:#070d15; color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased; }
-#wrap { position:fixed; inset:0; overflow:hidden; background:#070d15; }
+body { background:#060b14; color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased; }
+#wrap { position:fixed; inset:0; overflow:hidden; background:#060b14; }
 #stage { position:absolute; left:50%; top:50%; width:432px; height:768px; transform:translate(-50%,-50%); overflow:hidden;
-  background: radial-gradient(120% 70% at 50% 35%, #142235 0%, #0b1420 60%, #070d15 100%); }
+  background: radial-gradient(120% 70% at 50% 38%, #13233a 0%, #0a1220 60%, #060b14 100%); }
 .abs { position:absolute; }
 #sv { left:0; top:0; width:432px; height:768px; }
 svg text { font-family:var(--sans); }
 .kick { font:600 13px var(--mono); fill:var(--muted); letter-spacing:.14em; }
-.ttl { font:800 62px var(--sans); fill:var(--ink); letter-spacing:-.025em; }
-.cardK { font:600 12px var(--mono); letter-spacing:.12em; }
+.ttl { font:800 66px var(--sans); fill:var(--ink); letter-spacing:-.03em; }
+.lab { font:600 12px var(--mono); letter-spacing:.1em; }
 .cap { font:700 17px var(--sans); fill:var(--ink); }
-.tag { font:600 12px var(--mono); fill:var(--cu); letter-spacing:.08em; }
-.big { font:800 40px var(--sans); fill:var(--ink); letter-spacing:-.01em; }
-.yr { font:700 18px var(--mono); fill:var(--ink); }
-.yrL { font:600 12px var(--mono); letter-spacing:.06em; }
-.bub { font:800 24px var(--sans); fill:var(--ink); }
-.who { font:600 13px var(--mono); letter-spacing:.14em; }
-.pk { font:600 12px var(--mono); fill:var(--muted); letter-spacing:.1em; }
-.pv { font:700 12.5px var(--mono); fill:var(--ink); letter-spacing:.02em; }
-.end { font:800 50px var(--sans); fill:var(--ink); letter-spacing:-.02em; }
-#endCard { left:26px; top:176px; width:354px; text-align:center; opacity:0; }
-#endCard .k2 { font:600 13px/1 var(--mono); letter-spacing:.14em; color:var(--cu); }
-#endCard h1 { margin:14px 0 0; font:800 50px/1.02 var(--sans); color:var(--ink); letter-spacing:-.02em; }
-#endCard .line { margin:20px auto 0; font:700 18px/1.3 var(--sans); color:var(--ink); }
-#endCard .src { margin-top:30px; padding-top:12px; border-top:1px solid #2a3f55; font:500 11.5px/1.55 var(--sans); color:var(--muted); }
+.num { font:800 88px var(--sans); fill:var(--fire); letter-spacing:-.03em; }
+.bub { font:800 22px var(--sans); fill:var(--ink); }
+.opt { font:700 15px var(--sans); fill:var(--ink); }
+.stamp { font:800 24px var(--mono); letter-spacing:.08em; }
+#endCard { left:26px; top:170px; width:354px; text-align:center; opacity:0; }
+#endCard .k2 { font:600 13px/1 var(--mono); letter-spacing:.14em; color:var(--gold); }
+#endCard h1 { margin:14px 0 0; font:800 52px/1.02 var(--sans); color:var(--ink); letter-spacing:-.02em; }
+#endCard .src { margin-top:34px; padding-top:12px; border-top:1px solid #2a3f55; font:500 11.5px/1.55 var(--sans); color:var(--muted); }
 #endCard .by { margin-top:8px; font:500 11px/1.4 var(--sans); color:#72879b; }
 #replay { position:absolute; left:50%; top:548px; transform:translateX(-50%); padding:10px 20px; border-radius:999px;
-  border:1.5px solid var(--ink); background:rgba(11,20,32,.9); color:var(--ink); font:600 13px/1 var(--sans);
+  border:1.5px solid var(--ink); background:rgba(10,18,32,.9); color:var(--ink); font:600 13px/1 var(--sans);
   letter-spacing:.08em; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 #replay[hidden] { display:none; }
 </style>
@@ -52,124 +46,99 @@ svg text { font-family:var(--sans); }
 <div id="wrap"><div id="stage">
   <svg id="sv" class="abs" viewBox="0 0 432 768">
     <defs>
-      <!-- desk phone base, origin at the cradle -->
-      <g id="base"><path d="M-40,40 L-30,6 L30,6 L40,40 Q40,46 34,46 L-34,46 Q-40,46 -40,40 Z" fill="#1c2b3c" stroke="currentColor" stroke-width="1.8"/>
-        <rect x="-26" y="0" width="52" height="8" rx="3" fill="#24384e" stroke="currentColor" stroke-width="1.4"/></g>
-      <!-- handset -->
-      <g id="hand"><path d="M-42,-4 Q-42,-14 -32,-14 L32,-14 Q42,-14 42,-4 L42,2 Q42,6 36,6 L26,6 Q22,6 20,2 L18,-4 L-18,-4 L-20,2 Q-22,6 -26,6 L-36,6 Q-42,6 -42,2 Z" fill="#24384e" stroke="currentColor" stroke-width="1.8"/></g>
+      <!-- tanker, side view, centered on origin, ~40 wide -->
+      <g id="tk"><path d="M-20,0 L20,0 L16,7 L-17,7 Z" fill="#2b3b4c" stroke="#8aa0b6" stroke-width="1.2"/>
+        <rect x="8" y="-6" width="7" height="6" fill="#2b3b4c" stroke="#8aa0b6" stroke-width="1.2"/></g>
+      <!-- blockade warship -->
+      <g id="ws"><path d="M-14,0 L14,0 L10,6 L-11,6 Z" fill="#1f3a57" stroke="#6cb6ff" stroke-width="1.2"/>
+        <path d="M-4,0 L-4,-6 L5,-6 L5,0" fill="#1f3a57" stroke="#6cb6ff" stroke-width="1.2"/></g>
+      <g id="flame"><path d="M0,-22 C7,-14 10,-8 6,-2 C9,-6 9,-10 8,-12 C13,-6 12,2 6,5 C3,7 -3,7 -6,5 C-12,1 -10,-8 -4,-12 C-5,-8 -3,-5 -1,-4 C-4,-10 -3,-16 0,-22 Z" fill="#ff6a2b"/>
+        <path d="M0,-10 C3,-6 4,-3 2,0 C1,2 -2,2 -3,0 C-4,-3 -2,-6 0,-10 Z" fill="#ffd166"/></g>
+      <g id="chair"><rect x="-11" y="-11" width="22" height="22" rx="6" fill="#1a2838" stroke="#4d6680" stroke-width="1.5"/></g>
     </defs>
 
-    <!-- title -->
+    <!-- TITLE -->
     <g id="title">
-      <text class="kick" x="203" y="300" text-anchor="middle">US · CUBA · DEC 30, 2026</text>
-      <text class="ttl" x="203" y="372" text-anchor="middle">Hourly</text>
-      <text class="ttl" x="203" y="436" text-anchor="middle" style="fill:#f2b544">or None</text>
+      <text class="kick" x="203" y="200" text-anchor="middle">US · IRAN · DEC 31</text>
+      <g id="pauseIc" transform="translate(203 300)">
+        <circle r="62" fill="none" stroke="#eef2f6" stroke-width="3" opacity=".9"/>
+        <rect id="pb1" x="-24" y="-30" width="16" height="60" rx="3" fill="#eef2f6"/>
+        <rect id="pb2" x="8" y="-30" width="16" height="60" rx="3" fill="#eef2f6"/>
+        <path id="playTri" d="M-18,-32 L30,0 L-18,32 Z" fill="#ff4a4a" opacity="0"/>
+      </g>
+      <text class="ttl" x="203" y="460" text-anchor="middle">Resume?</text>
     </g>
 
-    <!-- PHONES SCENE -->
-    <g id="phones" opacity="0">
-      <!-- bubbles -->
-      <g id="bubL" opacity="0">
-        <path d="M40,226 Q40,214 52,214 L168,214 Q180,214 180,226 L180,268 Q180,280 168,280 L124,280 L110,296 L102,280 L52,280 Q40,280 40,268 Z" fill="#0f2235" stroke="#5fb0ff" stroke-width="1.6"/>
-        <text class="bub" x="110" y="256" text-anchor="middle">“Hourly”</text>
+    <!-- TIMELINE -->
+    <g id="tl" opacity="0">
+      <text class="kick" x="203" y="180" text-anchor="middle"></text>
+      <!-- strike bursts at start -->
+      <g id="bursts"></g>
+      <rect x="46" y="322" width="320" height="16" rx="8" fill="#16263a" stroke="#2e4560"/>
+      <rect id="tlRed" x="46" y="322" width="0" height="16" rx="8" fill="#ff4a4a"/>
+      <rect id="tlGrey" x="76" y="322" width="0" height="16" fill="#3c5068"/>
+      <text class="lab" x="46" y="366" style="fill:#ff7a7a">WAR · FEB 28</text>
+      <g id="pauseLab" opacity="0">
+        <g transform="translate(178 300)"><rect x="-9" y="-10" width="6" height="20" rx="1.5" fill="#93a4b8"/><rect x="3" y="-10" width="6" height="20" rx="1.5" fill="#93a4b8"/></g>
+        <text class="cap" x="196" y="306" style="fill:#c7d3df">Major combat paused</text>
       </g>
-      <g id="bubR" opacity="0">
-        <path d="M226,226 Q226,214 238,214 L354,214 Q366,214 366,226 L366,268 Q366,280 354,280 L310,280 L296,296 L288,280 L238,280 Q226,280 226,268 Z" fill="#241b0e" stroke="#f2b544" stroke-width="1.6"/>
-        <text class="bub" x="296" y="256" text-anchor="middle">“No talks”</text>
-      </g>
-      <!-- left phone (US) -->
-      <g transform="translate(110 362) scale(1.2)" style="color:#5fb0ff">
-        <use href="#base"/>
-        <!-- dial doubles as a clock -->
-        <circle cx="0" cy="28" r="11" fill="#070d15" stroke="#5fb0ff" stroke-width="1.4"/>
-        <line id="clkH" x1="0" y1="28" x2="0" y2="20" stroke="#edf1f5" stroke-width="2" stroke-linecap="round"/>
-        <g id="handL"><use href="#hand"/></g>
-        <g id="ringL" fill="none" stroke="#5fb0ff" stroke-width="2" stroke-linecap="round"></g>
-      </g>
-      <!-- right phone (Havana) -->
-      <g transform="translate(296 362) scale(1.2)" style="color:#f2b544">
-        <use href="#base"/>
-        <circle cx="0" cy="28" r="11" fill="#070d15" stroke="#f2b544" stroke-width="1.4"/>
-        <circle cx="0" cy="28" r="2.4" fill="#f2b544"/>
-        <g id="handR"><use href="#hand"/></g>
-      </g>
-      <text class="who" x="110" y="450" text-anchor="middle" fill="#5fb0ff">TRUMP</text>
-      <text class="who" x="296" y="450" text-anchor="middle" fill="#f2b544">HAVANA</text>
-      <!-- the cord -->
-      <path id="cord" d="M150,407 C180,545 226,545 256,407" fill="none" stroke="#93a6b9" stroke-width="1.8" stroke-dasharray="4 5"/>
-      <circle id="pulse" r="6" fill="#ffe2a0" opacity="0"/>
-      <g id="callTag" opacity="0">
-        <text class="cardK" x="203" y="548" text-anchor="middle" fill="#ffe2a0">1 BRIEF CALL · NYT</text>
-        <text class="cap" x="203" y="574" text-anchor="middle">Rubio · Castro's grandson</text>
+      <g id="ships" opacity="0"></g>
+      <text id="shipLab" class="lab" x="203" y="434" text-anchor="middle" style="fill:#6cb6ff" opacity="0">US BLOCKADE</text>
+      <g id="tlEnd" opacity="0">
+        <text class="lab" x="366" y="366" text-anchor="end" style="fill:#f2c14e">DEC 30</text>
+        <text id="qm" x="366" y="296" text-anchor="middle" style="font:800 40px var(--sans);fill:#f2c14e">?</text>
       </g>
     </g>
 
-    <!-- TERMS -->
-    <g id="terms" opacity="0">
-      <g id="env">
-        <rect x="103" y="300" width="200" height="130" rx="8" fill="#e7ddc8" stroke="#b9a986" stroke-width="1.6"/>
-        <path d="M103,300 L203,372 L303,300" fill="none" stroke="#b9a986" stroke-width="1.6"/>
-        <path d="M103,430 L180,360 M303,430 L226,360" fill="none" stroke="#cdbf9f" stroke-width="1.2"/>
-        <text x="203" y="414" text-anchor="middle" style="font:700 14px var(--mono); letter-spacing:.14em" fill="#5a4f3a">US TERMS</text>
-        <g id="seal" opacity="0"><circle cx="203" cy="368" r="20" fill="#c4372a" stroke="#8e2219" stroke-width="2"/>
-          <text x="203" y="377" text-anchor="middle" style="font:800 24px var(--sans)" fill="#ffe9e0">?</text></g>
+    <!-- STRAIT -->
+    <g id="strait" opacity="0">
+      <!-- Iran coast across the top -->
+      <path d="M0,0 L432,0 L432,196 C400,206 372,214 344,212 C318,210 300,222 276,228 C246,236 212,232 186,240 C150,250 110,246 70,256 C40,262 18,262 0,266 Z" fill="#1d2a36" stroke="#4d6680" stroke-width="1.5"/>
+      <!-- Musandam (Oman) poking north, UAE coast bottom-left -->
+      <path d="M0,500 C60,480 120,470 170,440 C196,424 214,400 226,372 C236,348 246,332 258,326 C268,322 276,330 280,344 C286,366 284,392 292,412 C304,440 336,452 380,458 L432,460 L432,768 L0,768 Z" fill="#1d2a36" stroke="#4d6680" stroke-width="1.5"/>
+      <text class="lab" x="70" y="200" style="fill:#93a4b8">IRAN</text>
+      <text class="lab" x="250" y="486" style="fill:#93a4b8">OMAN</text>
+      <text class="lab" x="150" y="330" text-anchor="middle" style="fill:#5f7d99">STRAIT OF HORMUZ</text>
+      <g id="tankers"></g>
+      <!-- Trump bubble -->
+      <g id="bubT" opacity="0">
+        <path d="M40,124 Q40,114 50,114 L230,114 Q240,114 240,124 L240,158 Q240,168 230,168 L96,168 L84,182 L80,168 L50,168 Q40,168 40,158 Z" fill="#0f2338" stroke="#6cb6ff" stroke-width="1.6"/>
+        <text class="bub" x="140" y="149" text-anchor="middle">“Total control”</text>
+        <text class="lab" x="250" y="146" style="fill:#6cb6ff">TRUMP, DEC 28</text>
       </g>
-      <text id="np" class="big" x="203" y="500" text-anchor="middle" opacity="0">not public</text>
-    </g>
-
-    <!-- PRESSURE -->
-    <g id="press" opacity="0">
-      <text class="kick" x="203" y="268" text-anchor="middle">PRESSURE</text>
-      <!-- hourglass -->
-      <g id="pc0" opacity="0">
-        <path d="M66,316 L106,316 M66,396 L106,396" stroke="#edf1f5" stroke-width="3" stroke-linecap="round"/>
-        <path d="M70,318 L102,318 L86,356 L102,394 L70,394 L86,356 Z" fill="none" stroke="#93a6b9" stroke-width="1.8"/>
-        <path id="sandT" fill="#f2b544"/><path id="sandB" fill="#f2b544"/>
-        <line id="stream" x1="86" y1="356" x2="86" y2="392" stroke="#f2b544" stroke-width="1.6"/>
-        <text class="pk" x="86" y="430" text-anchor="middle">TRUMP</text>
-        <text class="pv" x="86" y="452" text-anchor="middle">PATIENCE</text>
-        <text class="pv" x="86" y="470" text-anchor="middle">NOT UNLIMITED</text>
+      <!-- count -->
+      <g id="cnt" opacity="0">
+        <text id="cntN" class="num" x="110" y="576" text-anchor="middle">0</text>
+        <text class="cap" x="178" y="536">tankers on fire</text>
+        <text class="lab" x="178" y="560" style="fill:#ffb08a">IRAN'S ARMY SAYS: MINES</text>
       </g>
-      <!-- UN globe -->
-      <g id="pc1" opacity="0">
-        <circle cx="203" cy="356" r="36" fill="#0f2235" stroke="#5fb0ff" stroke-width="2"/>
-        <ellipse cx="203" cy="356" rx="15" ry="36" fill="none" stroke="#5fb0ff" stroke-width="1.4"/>
-        <path d="M167,356 L239,356 M173,338 L233,338 M173,374 L233,374" stroke="#5fb0ff" stroke-width="1.4"/>
-        <circle id="unX" cx="203" cy="356" r="42" fill="none" stroke="#ff5a3c" stroke-width="3" opacity="0"/>
-        <text class="pk" x="203" y="430" text-anchor="middle">UN CHIEF</text>
-        <text class="pv" x="203" y="452" text-anchor="middle">VIOLATION OF</text>
-        <text class="pv" x="203" y="470" text-anchor="middle">INT'L LAW</text>
-      </g>
-      <!-- Capitol dome -->
-      <g id="pc2" opacity="0">
-        <path d="M290,348 Q290,318 320,318 Q350,318 350,348 Z" fill="#1c2b3c" stroke="#edf1f5" stroke-width="1.8"/>
-        <line x1="320" y1="318" x2="320" y2="306" stroke="#edf1f5" stroke-width="2"/>
-        <rect x="282" y="348" width="76" height="6" fill="#edf1f5"/>
-        <g stroke="#93a6b9" stroke-width="3"><line x1="290" y1="356" x2="290" y2="386"/><line x1="305" y1="356" x2="305" y2="386"/><line x1="320" y1="356" x2="320" y2="386"/><line x1="335" y1="356" x2="335" y2="386"/><line x1="350" y1="356" x2="350" y2="386"/></g>
-        <rect x="278" y="386" width="84" height="8" fill="#edf1f5"/>
-        <text class="pk" x="320" y="430" text-anchor="middle">DEMOCRATS</text>
-        <text class="pv" x="320" y="452" text-anchor="middle">WAR POWERS</text>
-        <text class="pv" x="320" y="470" text-anchor="middle">RES. NEXT WEEK</text>
+      <g id="stampR" opacity="0" transform="translate(152 288) rotate(-6)">
+        <rect x="-120" y="-24" width="240" height="48" rx="6" fill="rgba(10,18,32,.85)" stroke="#eef2f6" stroke-width="2.5"/>
+        <text class="stamp" x="0" y="8" text-anchor="middle" style="fill:#eef2f6;font-size:16px">REUTERS: CAN'T VERIFY</text>
       </g>
     </g>
 
-    <!-- closing -->
-    <g id="close" opacity="0">
-      <g transform="translate(203 268)" style="color:#edf1f5"><g id="handC"><use href="#hand"/></g></g>
-      <text class="end" x="203" y="360" text-anchor="middle">Who's on</text>
-      <text class="end" x="203" y="420" text-anchor="middle" style="fill:#f2b544">the line?</text>
+    <!-- TABLE -->
+    <g id="table" opacity="0">
+      <text class="kick" x="203" y="140" text-anchor="middle">MAR-A-LAGO · DEC 30</text>
+      <ellipse cx="203" cy="240" rx="120" ry="52" fill="#3a2a1c" stroke="#8a6a48" stroke-width="2"/>
+      <g id="chairs"></g>
+      <g id="cards"></g>
+      <g id="stampN" opacity="0" transform="translate(203 520) rotate(-5)">
+        <rect x="-118" y="-28" width="236" height="56" rx="6" fill="rgba(10,18,32,.9)" stroke="#f2c14e" stroke-width="3"/>
+        <text class="stamp" x="0" y="9" text-anchor="middle" style="fill:#f2c14e">NO DECISION</text>
+      </g>
     </g>
   </svg>
+
   <div id="endCard" class="abs">
-    <div class="k2">DEC 30, 2026 · US · CUBA</div>
-    <h1>Hourly or None</h1>
-    <div class="line">Who's on the line?</div>
-    <div class="src">Sources: ABC News · Al Jazeera · New York Times (via Newsmax) · Euronews/AFP · PBS NewsHour · Los Andes · Latin Times</div>
+    <div class="k2">US · IRAN · DEC 31</div>
+    <h1>No decision.<br>Yet.</h1>
+    <div class="src">Sources: Axios; Times of Israel; Reuters; AFP; Iranian state media; Trump remarks Dec 28 (Mar-a-Lago). Tanker fires are Iran's claim, unverified.</div>
     <div class="by">Animated by Claude</div>
   </div>
   <button id="replay" hidden>&#8635; Replay</button>
 </div></div>
-
 <script>
 (() => {
   const DUR = 19.5, NS = "http://www.w3.org/2000/svg";
@@ -180,59 +149,100 @@ svg text { font-family:var(--sans); }
   const op = (el, v) => el.setAttribute("opacity", v.toFixed(3));
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 
-  // ring arcs either side of the left handset
-  const RA = [0, 1].map(i => [mk("path", { d: `M${-50 - i * 9},${-22 - i * 6} Q${-60 - i * 11},-4 ${-50 - i * 9},${14 + i * 6}` }, $("ringL")),
-                              mk("path", { d: `M${50 + i * 9},${-22 - i * 6} Q${60 + i * 11},-4 ${50 + i * 9},${14 + i * 6}` }, $("ringL"))]);
-  const cord = $("cord"), CL = cord.getTotalLength();
+  // timeline bursts at Feb 28
+  const BU = [[60, 272], [82, 252], [50, 238], [96, 282]].map(([x, y], i) => {
+    const g = mk("g", { transform: `translate(${x} ${y})` }, $("bursts"));
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; mk("line", { x1: (6 * Math.cos(a)).toFixed(1), y1: (6 * Math.sin(a)).toFixed(1), x2: (14 * Math.cos(a)).toFixed(1), y2: (14 * Math.sin(a)).toFixed(1), stroke: "#ff4a4a", "stroke-width": 2.5, "stroke-linecap": "round" }, g); }
+    mk("circle", { r: 4, fill: "#ffd166" }, g);
+    return g;
+  });
+  // blockade ships under the grey bar
+  const SH = [0, 1, 2, 3, 4, 5].map(i => mk("use", { href: "#ws", transform: `translate(${110 + i * 44} 400)` }, $("ships")));
 
-  const E = {}; ["title","phones","bubL","bubR","handL","handR","clkH","pulse","callTag","terms","env","seal","np","press","pc0","pc1","pc2","unX","sandT","sandB","stream","close","handC","endCard"].forEach(k => E[k] = $(k));
+  // tankers east of the strait (map right side, Gulf of Oman side)
+  const TP = [[300, 262], [344, 252], [322, 298], [356, 302], [296, 340], [338, 346], [318, 386]];
+  const TK = TP.map(([x, y]) => {
+    const g = mk("g", { transform: `translate(${x} ${y})` }, $("tankers"));
+    mk("use", { href: "#tk" }, g);
+    const f = mk("use", { href: "#flame", transform: "translate(-4 -2) scale(0)" }, g);
+    const glow = mk("circle", { cx: -2, cy: -6, r: 18, fill: "#ff6a2b", opacity: 0 }, g);
+    g.insertBefore(glow, g.firstChild);
+    return { f, glow };
+  });
+
+  // chairs around the table: Trump at head + 5
+  const CH = [[203, 172], [110, 200], [296, 200], [100, 268], [306, 268], [203, 308]].map(([x, y], i) => {
+    const u = mk("use", { href: "#chair", transform: `translate(${x} ${y})` }, $("chairs"));
+    if (i === 0) u.setAttribute("style", "--c:1");
+    return u;
+  });
+  mk("circle", { cx: 203, cy: 172, r: 6, fill: "#f2c14e" }, $("chairs"));
+
+  // option cards
+  const OPT = [
+    { x: 30, label: ["Major", "strike"], icon: "big" },
+    { x: 148, label: ["Limited", "strike"], icon: "small" },
+    { x: 266, label: ["Keep", "blockade"], icon: "ship" }];
+  const CD = OPT.map(o => {
+    const g = mk("g", {}, $("cards"));
+    const r = mk("rect", { x: o.x, y: 350, width: 110, height: 118, rx: 10, fill: "#13233a", stroke: "#4d6680", "stroke-width": 1.6 }, g);
+    const cx = o.x + 55;
+    if (o.icon === "ship") { mk("use", { href: "#ws", transform: `translate(${cx} 392) scale(1.8)` }, g); }
+    else {
+      const R = o.icon === "big" ? 18 : 9;
+      const ic = mk("g", { transform: `translate(${cx} 392)` }, g);
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; mk("line", { x1: (R * .4 * Math.cos(a)).toFixed(1), y1: (R * .4 * Math.sin(a)).toFixed(1), x2: (R * Math.cos(a)).toFixed(1), y2: (R * Math.sin(a)).toFixed(1), stroke: "#ff4a4a", "stroke-width": o.icon === "big" ? 3.5 : 2.5, "stroke-linecap": "round" }, ic); }
+      mk("circle", { r: R * .3, fill: "#ffd166" }, ic);
+    }
+    const t1 = mk("text", { class: "opt", x: cx, y: 436, "text-anchor": "middle" }, g); t1.textContent = o.label[0];
+    const t2 = mk("text", { class: "opt", x: cx, y: 455, "text-anchor": "middle" }, g); t2.textContent = o.label[1];
+    return { g, r };
+  });
+
+  const E = {}; ["title","pb1","pb2","playTri","tl","tlRed","tlGrey","pauseLab","ships","shipLab","tlEnd","qm","strait","bubT","cnt","cntN","stampR","table","stampN","endCard"].forEach(k => E[k] = $(k));
 
   function render(t) {
-    op(E.title, seg(t, 0, 0.5) * (1 - seg(t, 2.0, 2.5)));
-    // phones scene 2.3 - 10.6
-    const ph = seg(t, 2.3, 2.8) * (1 - seg(t, 10.3, 10.7));
-    op(E.phones, ph);
-    op(E.bubL, seg(t, 3.0, 3.4) * (1 - seg(t, 7.0, 7.4)));
-    op(E.bubR, seg(t, 4.8, 5.2) * (1 - seg(t, 7.0, 7.4)));
-    // US phone rings in bursts, clock hand races (hourly)
-    const ringing = t > 2.8 && t < 7.2;
-    const buzz = ringing ? Math.sin(t * 60) * 2.2 * (Math.sin(t * 6) > 0 ? 1 : 0) : 0;
-    E.handL.setAttribute("transform", `translate(${buzz.toFixed(2)} ${(ringing ? -10 : 0)}) rotate(${(buzz * 1.5).toFixed(2)})`);
-    RA.forEach((pair, i) => pair.forEach(p => op(p, ringing && Math.sin(t * 6) > 0 ? (0.9 - i * 0.35) : 0)));
-    const ang = (t > 2.8 ? (Math.min(t, 7.2) - 2.8) * 540 : 0);
-    const a = ang * Math.PI / 180;
-    E.clkH.setAttribute("x2", (8 * Math.sin(a)).toFixed(2)); E.clkH.setAttribute("y2", (28 - 8 * Math.cos(a)).toFixed(2));
-    // Havana handset stays on the hook; a brief jiggle when the one call arrives
-    const jig = seg(t, 8.9, 9.6); const j = jig > 0 && jig < 1 ? Math.sin(jig * Math.PI * 6) * 3 * (1 - jig) : 0;
-    E.handR.setAttribute("transform", `translate(0 ${(-Math.abs(j) * 2).toFixed(2)}) rotate(${j.toFixed(2)})`);
-    // cord draws, one pulse crosses
-    const cd = eout(seg(t, 7.3, 8.1));
-    cord.setAttribute("stroke-dashoffset", "0");
-    cord.style.opacity = cd.toFixed(3);
-    const pk = seg(t, 8.1, 9.0);
-    if (pk > 0 && pk < 1) { const p = cord.getPointAtLength(CL * pk); E.pulse.setAttribute("cx", p.x.toFixed(1)); E.pulse.setAttribute("cy", p.y.toFixed(1)); op(E.pulse, 1); }
-    else op(E.pulse, 0);
-    op(E.callTag, seg(t, 8.8, 9.2));
-    // terms 10.6 - 13.4
-    op(E.terms, seg(t, 10.6, 11.0) * (1 - seg(t, 13.2, 13.6)));
-    E.env.setAttribute("transform", `translate(0 ${(20 * (1 - eout(seg(t, 10.6, 11.2)))).toFixed(2)})`);
-    op(E.seal, seg(t, 11.4, 11.6));
-    op(E.np, seg(t, 11.9, 12.3));
-    // pressure 13.6 - 16.6
-    op(E.press, seg(t, 13.6, 13.9) * (1 - seg(t, 16.4, 16.8)));
-    [0, 1, 2].forEach(i => op(E["pc" + i], seg(t, 13.8 + i * 0.5, 14.2 + i * 0.5)));
-    const s = seg(t, 13.8, 16.6);                 // sand drains
-    const ht = 36 * (1 - s), wt = ht * 16 / 38;
-    E.sandT.setAttribute("d", `M${86 - wt},${356 - ht} L${86 + wt},${356 - ht} L86,356 Z`);
-    const hb = 36 * s, wb = hb * 16 / 38;
-    E.sandB.setAttribute("d", `M70,394 L102,394 L${86 + 16 - wb},${394 - hb} L${86 - 16 + wb},${394 - hb} Z`);
-    op(E.stream, s > 0 && s < 1 ? 1 : 0);
-    op(E.unX, seg(t, 14.7, 15.0) * (0.6 + 0.4 * Math.sin(t * 8)));
-    // closing
-    op(E.close, seg(t, 16.6, 17.0) * (1 - seg(t, 17.7, 18.0)));
-    const sw = Math.sin(t * 3) * 8;
-    E.handC.setAttribute("transform", `rotate(${sw.toFixed(2)})`);
-    E.endCard.style.opacity = seg(t, 17.9, 18.4).toFixed(3);
+    // title 0 - 2.6: pause bars flicker toward a play triangle and back
+    op(E.title, seg(t, 0, 0.4) * (1 - seg(t, 2.3, 2.7)));
+    const flick = (t > 1.2 && t < 1.45) || (t > 1.7 && t < 1.95);
+    op(E.pb1, flick ? 0 : 1); op(E.pb2, flick ? 0 : 1); op(E.playTri, flick ? 1 : 0);
+
+    // timeline 2.6 - 6.4
+    op(E.tl, seg(t, 2.6, 3.0) * (1 - seg(t, 6.1, 6.5)));
+    BU.forEach((b, i) => { const p = seg(t, 3.0 + i * 0.15, 3.3 + i * 0.15); b.setAttribute("opacity", (p * (1 - 0.6 * seg(t, 4.0, 4.4))).toFixed(3));
+      b.setAttribute("transform", b.getAttribute("transform").replace(/ scale\([^)]*\)/, "") + ` scale(${(0.4 + 0.6 * eout(p)).toFixed(3)})`); });
+    E.tlRed.setAttribute("width", (40 * eout(seg(t, 3.0, 3.6))).toFixed(1));
+    E.tlGrey.setAttribute("width", (276 * eout(seg(t, 3.7, 5.0))).toFixed(1));
+    op(E.pauseLab, seg(t, 4.1, 4.5));
+    op(E.ships, seg(t, 4.6, 5.0)); op(E.shipLab, seg(t, 4.8, 5.2));
+    SH.forEach((s, i) => s.setAttribute("transform", `translate(${(110 + i * 44 + Math.sin(t * 2 + i) * 2).toFixed(1)} ${(400 + Math.sin(t * 3 + i) * 1.5).toFixed(1)})`));
+    op(E.tlEnd, seg(t, 5.1, 5.4));
+    E.qm.setAttribute("y", (296 - 6 * Math.abs(Math.sin(t * 4))).toFixed(1));
+
+    // strait 6.4 - 11.4
+    op(E.strait, seg(t, 6.4, 6.8) * (1 - seg(t, 11.1, 11.5)));
+    op(E.cnt, seg(t, 6.9, 7.2));
+    let lit = 0;
+    TK.forEach((k, i) => { const p = seg(t, 7.1 + i * 0.3, 7.35 + i * 0.3); if (p >= 1) lit++;
+      const fl = 1 + 0.08 * Math.sin(t * 14 + i * 2);
+      k.f.setAttribute("transform", `translate(-4 -2) scale(${(eout(p) * fl).toFixed(3)})`);
+      k.glow.setAttribute("opacity", (p * (0.22 + 0.08 * Math.sin(t * 9 + i))).toFixed(3)); });
+    E.cntN.textContent = String(lit);
+    op(E.bubT, seg(t, 9.4, 9.7));
+    op(E.stampR, seg(t, 10.1, 10.25));
+    E.stampR.setAttribute("transform", `translate(152 288) rotate(-6) scale(${(1 + 0.12 * (1 - eout(seg(t, 10.1, 10.35)))).toFixed(3)})`);
+
+    // table 11.5 - 17.2
+    op(E.table, seg(t, 11.5, 11.9) * (1 - seg(t, 16.9, 17.3)));
+    CH.forEach((c, i) => c.setAttribute("opacity", seg(t, 11.8 + i * 0.12, 12.0 + i * 0.12).toFixed(3)));
+    const hi = t > 14.0 && t < 15.6 ? Math.floor((t - 14.0) / 0.4) % 3 : -1;
+    CD.forEach((c, i) => { const p = eout(seg(t, 12.6 + i * 0.35, 13.1 + i * 0.35));
+      c.g.setAttribute("opacity", p.toFixed(3)); c.g.setAttribute("transform", `translate(0 ${(24 * (1 - p)).toFixed(1)})`);
+      const on = hi === i; c.r.setAttribute("stroke", on ? "#f2c14e" : "#4d6680"); c.r.setAttribute("stroke-width", on ? 3 : 1.6);
+      if (t > 15.6) c.g.setAttribute("opacity", (p * (1 - 0.5 * seg(t, 15.6, 15.9))).toFixed(3)); });
+    op(E.stampN, seg(t, 15.7, 15.85));
+
+    E.endCard.style.opacity = seg(t, 17.3, 17.8).toFixed(3);
   }
 
   const replay = $("replay");

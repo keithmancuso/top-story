@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume?</title>
+<meta name="claude:search" content="A 19.5-second silent portrait animation about Trump weighing whether to resume major strikes on Iran. The war began Feb 28 and major combat has been paused for months under a US naval blockade. Overnight Dec 30-31, Iran's army said seven tankers hit mines and caught fire east of the Strait of Hormuz, which Reuters could not verify, two days after Trump said the US has total control of the strait. At Mar-a-Lago on Dec 30, Trump's security team weighed a major strike, a limited strike or keeping the blockade, with no decision. Ends on a sources card.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700;800&display=block">
+<style>
+/* Resume? Dec 31 2026. Beats: pause-button title -> war timeline (Feb 28 strikes, long paused bar with blockade ships, Dec 30 "?")
+   -> strait map: 7 tankers flare (Iran's army: mines) vs Trump's "Total control" + "Reuters: can't verify"
+   -> Mar-a-Lago table, three option cards, scanning highlight, NO DECISION stamp -> end card.
+   Fixed 432x768 stage; readable content inside x 26-380 / y 108-600. */
+:root { --bg:#0a1220; --ink:#eef2f6; --muted:#93a4b8; --sea:#12324a; --land:#1d2a36; --edge:#4d6680; --fire:#ff6a2b; --gold:#f2c14e; --us:#6cb6ff; --red:#ff4a4a;
+  --sans:"Inter","Helvetica Neue",Arial,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme: dark; }
+html, body { height:100%; margin:0; }
+body { background:#060b14; color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased; }
+#wrap { position:fixed; inset:0; overflow:hidden; background:#060b14; }
+#stage { position:absolute; left:50%; top:50%; width:432px; height:768px; transform:translate(-50%,-50%); overflow:hidden;
+  background: radial-gradient(120% 70% at 50% 38%, #13233a 0%, #0a1220 60%, #060b14 100%); }
+.abs { position:absolute; }
+#sv { left:0; top:0; width:432px; height:768px; }
+svg text { font-family:var(--sans); }
+.kick { font:600 13px var(--mono); fill:var(--muted); letter-spacing:.14em; }
+.ttl { font:800 66px var(--sans); fill:var(--ink); letter-spacing:-.03em; }
+.lab { font:600 12px var(--mono); letter-spacing:.1em; }
+.cap { font:700 17px var(--sans); fill:var(--ink); }
+.num { font:800 88px var(--sans); fill:var(--fire); letter-spacing:-.03em; }
+.bub { font:800 22px var(--sans); fill:var(--ink); }
+.opt { font:700 15px var(--sans); fill:var(--ink); }
+.stamp { font:800 24px var(--mono); letter-spacing:.08em; }
+#endCard { left:26px; top:170px; width:354px; text-align:center; opacity:0; }
+#endCard .k2 { font:600 13px/1 var(--mono); letter-spacing:.14em; color:var(--gold); }
+#endCard h1 { margin:14px 0 0; font:800 52px/1.02 var(--sans); color:var(--ink); letter-spacing:-.02em; }
+#endCard .src { margin-top:34px; padding-top:12px; border-top:1px solid #2a3f55; font:500 11.5px/1.55 var(--sans); color:var(--muted); }
+#endCard .by { margin-top:8px; font:500 11px/1.4 var(--sans); color:#72879b; }
+#replay { position:absolute; left:50%; top:548px; transform:translateX(-50%); padding:10px 20px; border-radius:999px;
+  border:1.5px solid var(--ink); background:rgba(10,18,32,.9); color:var(--ink); font:600 13px/1 var(--sans);
+  letter-spacing:.08em; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#replay[hidden] { display:none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="sv" class="abs" viewBox="0 0 432 768">
+    <defs>
+      <!-- tanker, side view, centered on origin, ~40 wide -->
+      <g id="tk"><path d="M-20,0 L20,0 L16,7 L-17,7 Z" fill="#2b3b4c" stroke="#8aa0b6" stroke-width="1.2"/>
+        <rect x="8" y="-6" width="7" height="6" fill="#2b3b4c" stroke="#8aa0b6" stroke-width="1.2"/></g>
+      <!-- blockade warship -->
+      <g id="ws"><path d="M-14,0 L14,0 L10,6 L-11,6 Z" fill="#1f3a57" stroke="#6cb6ff" stroke-width="1.2"/>
+        <path d="M-4,0 L-4,-6 L5,-6 L5,0" fill="#1f3a57" stroke="#6cb6ff" stroke-width="1.2"/></g>
+      <g id="flame"><path d="M0,-22 C7,-14 10,-8 6,-2 C9,-6 9,-10 8,-12 C13,-6 12,2 6,5 C3,7 -3,7 -6,5 C-12,1 -10,-8 -4,-12 C-5,-8 -3,-5 -1,-4 C-4,-10 -3,-16 0,-22 Z" fill="#ff6a2b"/>
+        <path d="M0,-10 C3,-6 4,-3 2,0 C1,2 -2,2 -3,0 C-4,-3 -2,-6 0,-10 Z" fill="#ffd166"/></g>
+      <g id="chair"><rect x="-11" y="-11" width="22" height="22" rx="6" fill="#1a2838" stroke="#4d6680" stroke-width="1.5"/></g>
+    </defs>
+
+    <!-- TITLE -->
+    <g id="title">
+      <text class="kick" x="203" y="200" text-anchor="middle">US · IRAN · DEC 31</text>
+      <g id="pauseIc" transform="translate(203 300)">
+        <circle r="62" fill="none" stroke="#eef2f6" stroke-width="3" opacity=".9"/>
+        <rect id="pb1" x="-24" y="-30" width="16" height="60" rx="3" fill="#eef2f6"/>
+        <rect id="pb2" x="8" y="-30" width="16" height="60" rx="3" fill="#eef2f6"/>
+        <path id="playTri" d="M-18,-32 L30,0 L-18,32 Z" fill="#ff4a4a" opacity="0"/>
+      </g>
+      <text class="ttl" x="203" y="460" text-anchor="middle">Resume?</text>
+    </g>
+
+    <!-- TIMELINE -->
+    <g id="tl" opacity="0">
+      <text class="kick" x="203" y="180" text-anchor="middle"></text>
+      <!-- strike bursts at start -->
+      <g id="bursts"></g>
+      <rect x="46" y="322" width="320" height="16" rx="8" fill="#16263a" stroke="#2e4560"/>
+      <rect id="tlRed" x="46" y="322" width="0" height="16" rx="8" fill="#ff4a4a"/>
+      <rect id="tlGrey" x="76" y="322" width="0" height="16" fill="#3c5068"/>
+      <text class="lab" x="46" y="366" style="fill:#ff7a7a">WAR · FEB 28</text>
+      <g id="pauseLab" opacity="0">
+        <g transform="translate(178 300)"><rect x="-9" y="-10" width="6" height="20" rx="1.5" fill="#93a4b8"/><rect x="3" y="-10" width="6" height="20" rx="1.5" fill="#93a4b8"/></g>
+        <text class="cap" x="196" y="306" style="fill:#c7d3df">Major combat paused</text>
+      </g>
+      <g id="ships" opacity="0"></g>
+      <text id="shipLab" class="lab" x="203" y="434" text-anchor="middle" style="fill:#6cb6ff" opacity="0">US BLOCKADE</text>
+      <g id="tlEnd" opacity="0">
+        <text class="lab" x="366" y="366" text-anchor="end" style="fill:#f2c14e">DEC 30</text>
+        <text id="qm" x="366" y="296" text-anchor="middle" style="font:800 40px var(--sans);fill:#f2c14e">?</text>
+      </g>
+    </g>
+
+    <!-- STRAIT -->
+    <g id="strait" opacity="0">
+      <!-- Iran coast across the top -->
+      <path d="M0,0 L432,0 L432,196 C400,206 372,214 344,212 C318,210 300,222 276,228 C246,236 212,232 186,240 C150,250 110,246 70,256 C40,262 18,262 0,266 Z" fill="#1d2a36" stroke="#4d6680" stroke-width="1.5"/>
+      <!-- Musandam (Oman) poking north, UAE coast bottom-left -->
+      <path d="M0,500 C60,480 120,470 170,440 C196,424 214,400 226,372 C236,348 246,332 258,326 C268,322 276,330 280,344 C286,366 284,392 292,412 C304,440 336,452 380,458 L432,460 L432,768 L0,768 Z" fill="#1d2a36" stroke="#4d6680" stroke-width="1.5"/>
+      <text class="lab" x="70" y="200" style="fill:#93a4b8">IRAN</text>
+      <text class="lab" x="250" y="486" style="fill:#93a4b8">OMAN</text>
+      <text class="lab" x="150" y="330" text-anchor="middle" style="fill:#5f7d99">STRAIT OF HORMUZ</text>
+      <g id="tankers"></g>
+      <!-- Trump bubble -->
+      <g id="bubT" opacity="0">
+        <path d="M40,124 Q40,114 50,114 L230,114 Q240,114 240,124 L240,158 Q240,168 230,168 L96,168 L84,182 L80,168 L50,168 Q40,168 40,158 Z" fill="#0f2338" stroke="#6cb6ff" stroke-width="1.6"/>
+        <text class="bub" x="140" y="149" text-anchor="middle">“Total control”</text>
+        <text class="lab" x="250" y="146" style="fill:#6cb6ff">TRUMP, DEC 28</text>
+      </g>
+      <!-- count -->
+      <g id="cnt" opacity="0">
+        <text id="cntN" class="num" x="110" y="576" text-anchor="middle">0</text>
+        <text class="cap" x="178" y="536">tankers on fire</text>
+        <text class="lab" x="178" y="560" style="fill:#ffb08a">IRAN'S ARMY SAYS: MINES</text>
+      </g>
+      <g id="stampR" opacity="0" transform="translate(152 288) rotate(-6)">
+        <rect x="-120" y="-24" width="240" height="48" rx="6" fill="rgba(10,18,32,.85)" stroke="#eef2f6" stroke-width="2.5"/>
+        <text class="stamp" x="0" y="8" text-anchor="middle" style="fill:#eef2f6;font-size:16px">REUTERS: CAN'T VERIFY</text>
+      </g>
+    </g>
+
+    <!-- TABLE -->
+    <g id="table" opacity="0">
+      <text class="kick" x="203" y="140" text-anchor="middle">MAR-A-LAGO · DEC 30</text>
+      <ellipse cx="203" cy="240" rx="120" ry="52" fill="#3a2a1c" stroke="#8a6a48" stroke-width="2"/>
+      <g id="chairs"></g>
+      <g id="cards"></g>
+      <g id="stampN" opacity="0" transform="translate(203 520) rotate(-5)">
+        <rect x="-118" y="-28" width="236" height="56" rx="6" fill="rgba(10,18,32,.9)" stroke="#f2c14e" stroke-width="3"/>
+        <text class="stamp" x="0" y="9" text-anchor="middle" style="fill:#f2c14e">NO DECISION</text>
+      </g>
+    </g>
+  </svg>
+
+  <div id="endCard" class="abs">
+    <div class="k2">US · IRAN · DEC 31</div>
+    <h1>No decision.<br>Yet.</h1>
+    <div class="src">Sources: Axios; Times of Israel; Reuters; AFP; Iranian state media; Trump remarks Dec 28 (Mar-a-Lago). Tanker fires are Iran's claim, unverified.</div>
+    <div class="by">Animated by Claude</div>
+  </div>
+  <button id="replay" hidden>&#8635; Replay</button>
+</div></div>
+<script>
+(() => {
+  const DUR = 19.5, NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const eout = x => 1 - Math.pow(1 - x, 3);
+  const op = (el, v) => el.setAttribute("opacity", v.toFixed(3));
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+  // timeline bursts at Feb 28
+  const BU = [[60, 272], [82, 252], [50, 238], [96, 282]].map(([x, y], i) => {
+    const g = mk("g", { transform: `translate(${x} ${y})` }, $("bursts"));
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; mk("line", { x1: (6 * Math.cos(a)).toFixed(1), y1: (6 * Math.sin(a)).toFixed(1), x2: (14 * Math.cos(a)).toFixed(1), y2: (14 * Math.sin(a)).toFixed(1), stroke: "#ff4a4a", "stroke-width": 2.5, "stroke-linecap": "round" }, g); }
+    mk("circle", { r: 4, fill: "#ffd166" }, g);
+    return g;
+  });
+  // blockade ships under the grey bar
+  const SH = [0, 1, 2, 3, 4, 5].map(i => mk("use", { href: "#ws", transform: `translate(${110 + i * 44} 400)` }, $("ships")));
+
+  // tankers east of the strait (map right side, Gulf of Oman side)
+  const TP = [[300, 262], [344, 252], [322, 298], [356, 302], [296, 340], [338, 346], [318, 386]];
+  const TK = TP.map(([x, y]) => {
+    const g = mk("g", { transform: `translate(${x} ${y})` }, $("tankers"));
+    mk("use", { href: "#tk" }, g);
+    const f = mk("use", { href: "#flame", transform: "translate(-4 -2) scale(0)" }, g);
+    const glow = mk("circle", { cx: -2, cy: -6, r: 18, fill: "#ff6a2b", opacity: 0 }, g);
+    g.insertBefore(glow, g.firstChild);
+    return { f, glow };
+  });
+
+  // chairs around the table: Trump at head + 5
+  const CH = [[203, 172], [110, 200], [296, 200], [100, 268], [306, 268], [203, 308]].map(([x, y], i) => {
+    const u = mk("use", { href: "#chair", transform: `translate(${x} ${y})` }, $("chairs"));
+    if (i === 0) u.setAttribute("style", "--c:1");
+    return u;
+  });
+  mk("circle", { cx: 203, cy: 172, r: 6, fill: "#f2c14e" }, $("chairs"));
+
+  // option cards
+  const OPT = [
+    { x: 30, label: ["Major", "strike"], icon: "big" },
+    { x: 148, label: ["Limited", "strike"], icon: "small" },
+    { x: 266, label: ["Keep", "blockade"], icon: "ship" }];
+  const CD = OPT.map(o => {
+    const g = mk("g", {}, $("cards"));
+    const r = mk("rect", { x: o.x, y: 350, width: 110, height: 118, rx: 10, fill: "#13233a", stroke: "#4d6680", "stroke-width": 1.6 }, g);
+    const cx = o.x + 55;
+    if (o.icon === "ship") { mk("use", { href: "#ws", transform: `translate(${cx} 392) scale(1.8)` }, g); }
+    else {
+      const R = o.icon === "big" ? 18 : 9;
+      const ic = mk("g", { transform: `translate(${cx} 392)` }, g);
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; mk("line", { x1: (R * .4 * Math.cos(a)).toFixed(1), y1: (R * .4 * Math.sin(a)).toFixed(1), x2: (R * Math.cos(a)).toFixed(1), y2: (R * Math.sin(a)).toFixed(1), stroke: "#ff4a4a", "stroke-width": o.icon === "big" ? 3.5 : 2.5, "stroke-linecap": "round" }, ic); }
+      mk("circle", { r: R * .3, fill: "#ffd166" }, ic);
+    }
+    const t1 = mk("text", { class: "opt", x: cx, y: 436, "text-anchor": "middle" }, g); t1.textContent = o.label[0];
+    const t2 = mk("text", { class: "opt", x: cx, y: 455, "text-anchor": "middle" }, g); t2.textContent = o.label[1];
+    return { g, r };
+  });
+
+  const E = {}; ["title","pb1","pb2","playTri","tl","tlRed","tlGrey","pauseLab","ships","shipLab","tlEnd","qm","strait","bubT","cnt","cntN","stampR","table","stampN","endCard"].forEach(k => E[k] = $(k));
+
+  function render(t) {
+    // title 0 - 2.6: pause bars flicker toward a play triangle and back
+    op(E.title, seg(t, 0, 0.4) * (1 - seg(t, 2.3, 2.7)));
+    const flick = (t > 1.2 && t < 1.45) || (t > 1.7 && t < 1.95);
+    op(E.pb1, flick ? 0 : 1); op(E.pb2, flick ? 0 : 1); op(E.playTri, flick ? 1 : 0);
+
+    // timeline 2.6 - 6.4
+    op(E.tl, seg(t, 2.6, 3.0) * (1 - seg(t, 6.1, 6.5)));
+    BU.forEach((b, i) => { const p = seg(t, 3.0 + i * 0.15, 3.3 + i * 0.15); b.setAttribute("opacity", (p * (1 - 0.6 * seg(t, 4.0, 4.4))).toFixed(3));
+      b.setAttribute("transform", b.getAttribute("transform").replace(/ scale\([^)]*\)/, "") + ` scale(${(0.4 + 0.6 * eout(p)).toFixed(3)})`); });
+    E.tlRed.setAttribute("width", (40 * eout(seg(t, 3.0, 3.6))).toFixed(1));
+    E.tlGrey.setAttribute("width", (276 * eout(seg(t, 3.7, 5.0))).toFixed(1));
+    op(E.pauseLab, seg(t, 4.1, 4.5));
+    op(E.ships, seg(t, 4.6, 5.0)); op(E.shipLab, seg(t, 4.8, 5.2));
+    SH.forEach((s, i) => s.setAttribute("transform", `translate(${(110 + i * 44 + Math.sin(t * 2 + i) * 2).toFixed(1)} ${(400 + Math.sin(t * 3 + i) * 1.5).toFixed(1)})`));
+    op(E.tlEnd, seg(t, 5.1, 5.4));
+    E.qm.setAttribute("y", (296 - 6 * Math.abs(Math.sin(t * 4))).toFixed(1));
+
+    // strait 6.4 - 11.4
+    op(E.strait, seg(t, 6.4, 6.8) * (1 - seg(t, 11.1, 11.5)));
+    op(E.cnt, seg(t, 6.9, 7.2));
+    let lit = 0;
+    TK.forEach((k, i) => { const p = seg(t, 7.1 + i * 0.3, 7.35 + i * 0.3); if (p >= 1) lit++;
+      const fl = 1 + 0.08 * Math.sin(t * 14 + i * 2);
+      k.f.setAttribute("transform", `translate(-4 -2) scale(${(eout(p) * fl).toFixed(3)})`);
+      k.glow.setAttribute("opacity", (p * (0.22 + 0.08 * Math.sin(t * 9 + i))).toFixed(3)); });
+    E.cntN.textContent = String(lit);
+    op(E.bubT, seg(t, 9.4, 9.7));
+    op(E.stampR, seg(t, 10.1, 10.25));
+    E.stampR.setAttribute("transform", `translate(152 288) rotate(-6) scale(${(1 + 0.12 * (1 - eout(seg(t, 10.1, 10.35)))).toFixed(3)})`);
+
+    // table 11.5 - 17.2
+    op(E.table, seg(t, 11.5, 11.9) * (1 - seg(t, 16.9, 17.3)));
+    CH.forEach((c, i) => c.setAttribute("opacity", seg(t, 11.8 + i * 0.12, 12.0 + i * 0.12).toFixed(3)));
+    const hi = t > 14.0 && t < 15.6 ? Math.floor((t - 14.0) / 0.4) % 3 : -1;
+    CD.forEach((c, i) => { const p = eout(seg(t, 12.6 + i * 0.35, 13.1 + i * 0.35));
+      c.g.setAttribute("opacity", p.toFixed(3)); c.g.setAttribute("transform", `translate(0 ${(24 * (1 - p)).toFixed(1)})`);
+      const on = hi === i; c.r.setAttribute("stroke", on ? "#f2c14e" : "#4d6680"); c.r.setAttribute("stroke-width", on ? 3 : 1.6);
+      if (t > 15.6) c.g.setAttribute("opacity", (p * (1 - 0.5 * seg(t, 15.6, 15.9))).toFixed(3)); });
+    op(E.stampN, seg(t, 15.7, 15.85));
+
+    E.endCard.style.opacity = seg(t, 17.3, 17.8).toFixed(3);
+  }
+
+  const replay = $("replay");
+  let raf = 0, t0 = null, playing = false;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) { if (t0 === null) t0 = now; const t = (now - t0) / 1000; render(Math.min(t, DUR));
+    if (t < DUR && playing) raf = requestAnimationFrame(tick); else { playing = false; replay.hidden = false; } }
+  function play() { cancelAnimationFrame(raf); t0 = null; playing = true; replay.hidden = true; raf = requestAnimationFrame(tick); }
+  replay.addEventListener("click", play);
+  window.__story = { duration: DUR, seek(t) { playing = false; cancelAnimationFrame(raf); replay.hidden = true; render(clamp(t, 0, DUR)); }, play };
+  function fit() { const s = Math.min(innerWidth / 432, innerHeight / 768); $("stage").style.transform = `translate(-50%, -50%) scale(${s})`; }
+  addEventListener("resize", fit); fit();
+  render(0);
+  const start = () => { if (reduce) { render(DUR); replay.hidden = false; } else play(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
