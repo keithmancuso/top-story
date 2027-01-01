@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One Vote Short</title>
+<meta name="claude:search" content="A 19.5-second silent portrait animation about the California Supreme Court refusing Gov. Gavin Newsom's request to commute 382 death sentences to life without parole on Dec 31 2026. Three justices said yes, two said no, two were recused, and he needed four. Newsom says he is commuting 167 other sentences that do not need the court. Ends on a sources card.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Public+Sans:wght@500;600;700;800&display=block">
+<style>
+/* One Vote Short, Jan 1 2027. Beats: title with 3 of 4 slots filled -> 549 dots split into 382 (need the court) and 167 (don't)
+   -> seven-seat bench: 3 yes, 2 no, 2 empty; yes tokens drop into a four-slot bar, one stays open -> dots return: 382 unchanged,
+   167 to be commuted, voters 2012/2016, no executions since 2006 -> end card. Stage 432x768; content inside x 26-380 / y 108-600. */
+:root { --stone:#e6e0d2; --ink:#20242e; --muted:#665f52; --line:#a79e8b; --yes:#1d5a73; --no:#9a4428;
+  --serif:"Libre Caslon Text",Georgia,serif; --sans:"Public Sans","Helvetica Neue",Arial,sans-serif; color-scheme:light; }
+html,body { height:100%; margin:0; }
+body { background:#d8d1c0; color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased; }
+#wrap { position:fixed; inset:0; overflow:hidden; background:#d8d1c0; }
+#stage { position:absolute; left:50%; top:50%; width:432px; height:768px; overflow:hidden; background:linear-gradient(#efeadf,#e6e0d2 45%,#d8d1c0); }
+#sv { position:absolute; inset:0; width:432px; height:768px; }
+svg text { font-family:var(--sans); fill:var(--ink); }
+.kick { font:700 14px var(--sans); letter-spacing:.14em; fill:var(--muted)!important; }
+.big { font:700 62px var(--serif); letter-spacing:-.02em; }
+.h { font:700 25px var(--serif); }
+.n { font:700 40px var(--serif); }
+.l { font:600 18px var(--sans); }
+.s { font:600 15px var(--sans); }
+#endCard { position:absolute; left:26px; top:186px; width:354px; text-align:center; opacity:0; }
+#endCard h1 { margin:0; font:700 42px/1.18 var(--serif); letter-spacing:-.02em; }
+#endCard h1 span { color:var(--yes); }
+#endCard .src { margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font:500 12px/1.5 var(--sans); color:#575043; }
+#replay { position:absolute; left:203px; top:536px; transform:translateX(-50%); padding:12px 22px; border-radius:4px; border:1.5px solid var(--ink);
+  background:#efeadf; color:var(--ink); font:700 14px/1 var(--sans); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#replay:focus-visible { outline:3px solid var(--yes); outline-offset:3px; }
+#replay[hidden] { display:none; }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<svg id="sv" viewBox="0 0 432 768" role="img" aria-label="Animation: California's top court fell one vote short of approving 382 death sentence commutations">
+  <defs>
+    <g id="seat"><path d="M-21,62 L-21,-30 Q-21,-46 0,-50 Q21,-46 21,-30 L21,62 Z" fill="#8a6b4a" stroke="#5e4630" stroke-width="1.5"/><path d="M-14,56 L-14,-26 Q-14,-37 0,-40 Q14,-37 14,-26 L14,56 Z" fill="#6d5138"/></g>
+    <g id="judge"><path d="M-19,62 C-19,22 -14,8 0,8 C14,8 19,22 19,62 Z" fill="#20242e"/><path d="M-5,9 L0,22 L5,9 Z" fill="#f4f0e6"/><circle cy="-8" r="12" fill="#c9b596"/></g>
+  </defs>
+  <g id="title">
+    <text class="kick" x="203" y="196" text-anchor="middle">CALIFORNIA · DEATH ROW</text>
+    <g id="tslots"></g>
+    <text class="big" x="203" y="404" text-anchor="middle">One vote</text>
+    <text class="big" x="203" y="470" text-anchor="middle">short</text>
+  </g>
+  <g id="dots" opacity="0"></g>
+  <g id="askG" opacity="0"><text class="l" x="203" y="134" text-anchor="middle">Newsom's ask: death sentence</text><text class="h" x="203" y="166" text-anchor="middle" style="fill:var(--yes)">→ life without parole</text></g>
+  <g id="labA" opacity="0"><text class="n" x="30" y="222">382</text><text id="labAt" class="l" x="116" y="219">need the court</text></g>
+  <g id="labB" opacity="0"><text class="n" x="30" y="496" style="fill:var(--yes)">167</text><text id="labBt" class="l" x="110" y="493">don't</text></g>
+  <g id="bench" opacity="0">
+    <text class="h" x="203" y="146" text-anchor="middle">State Supreme Court</text>
+    <g id="seats"></g>
+    <path d="M26,352 H380 V392 H26 Z" fill="#a5835c" stroke="#5e4630" stroke-width="1.5"/><path d="M26,352 H380 V360 H26 Z" fill="#c09d72"/>
+    <g id="cy" opacity="0"><text class="h" x="103" y="384" text-anchor="middle">3 yes</text></g>
+    <g id="cn" opacity="0"><text class="h" x="228" y="384" text-anchor="middle">2 no</text></g>
+    <g id="co" opacity="0"><text class="l" x="328" y="382" text-anchor="middle">2 recused</text></g>
+    <g id="bar" opacity="0"><text class="h" x="203" y="446" text-anchor="middle">Needed: 4</text><g id="slots"></g></g>
+    <g id="toks"></g>
+    <text id="den" class="h" x="203" y="580" text-anchor="middle" style="fill:var(--no)" opacity="0">Request denied</text>
+  </g>
+  <g id="ctx" opacity="0">
+    <g id="bal"></g>
+    <text class="s" x="64" y="134">Voters kept death penalty: 2012, 2016</text>
+    <g fill="none" stroke="#665f52" stroke-width="2"><circle cx="44" cy="158" r="9"/><path d="M44,153 V158 L48,160"/></g>
+    <text class="s" x="64" y="163">No executions since 2006</text>
+  </g>
+</svg>
+<div id="endCard">
+  <h1><span>3 yes</span>, 2 no.<br>He needed 4.</h1>
+  <div class="src">Sources: AP via CBS News; Al Jazeera; KCRA; NBC; Fox News; LAist. Newsom's office earlier counted 166 cases, now 167.<br>Animated by Claude</div>
+</div>
+<button id="replay" hidden>Replay</button>
+</div></div>
+<script>
+(() => {
+  const DUR=19.5, NS="http://www.w3.org/2000/svg", $=i=>document.getElementById(i);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+  const eo=x=>1-Math.pow(1-x,3), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, mix=(a,b,p)=>a+(b-a)*p;
+  const op=(e,v)=>e.setAttribute("opacity",v.toFixed(3));
+  const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par&&par.appendChild(e);return e;};
+  const tr=(e,x,y)=>e.setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+  const slot=(x,y,r,par)=>mk("circle",{cx:x,cy:y,r,fill:"#f4f0e6","fill-opacity":.6,stroke:"#665f52","stroke-width":2,"stroke-dasharray":"5 4"},par);
+  const token=par=>{const g=mk("g",{},par);mk("circle",{r:25.5,fill:"#1d5a73"},g);mk("path",{d:"M-10,0 L-3,8 L11,-8",fill:"none",stroke:"#fff","stroke-width":4.5,"stroke-linecap":"round","stroke-linejoin":"round"},g);return g;};
+  const SX=[107,171,235,299];
+
+  // title slots
+  const TS=SX.map(x=>slot(x,284,24,$("tslots"))), TT=[0,1,2].map(()=>token($("tslots")));
+  // dots: 382 then 167, 26 per row; (x0,y0) joined field, (x0,y1) split field
+  const COL=26, P=13.7, D=[];
+  for(let i=0;i<549;i++){const a=i<382,j=a?i:i-382;
+    D.push({a,x0:31+(i%COL)*P,y0:212+Math.floor(i/COL)*P,x1:31+(j%COL)*P,y1:(a?242:512)+Math.floor(j/COL)*P,
+      e:mk("circle",{r:4.3,fill:"#20242e"},$("dots")),d:((i*7919)%549)/549});}
+  // bench
+  const BX=[51.5,102,152.5,203,253.5,304,354.5], J=[];
+  BX.forEach((x,i)=>{const g=mk("g",{transform:`translate(${x} 290)`},$("seats"));mk("use",{href:"#seat"},g);
+    const o={};if(i<5){o.j=mk("use",{href:"#judge"},g);
+      o.m=mk("g",{},g);
+      mk("circle",{r:15,fill:i<3?"#1d5a73":"#9a4428"},o.m);
+      mk("path",{d:i<3?"M-7,0 L-2,5 L7,-5":"M-5,-5 L5,5 M5,-5 L-5,5",fill:"none",stroke:"#fff","stroke-width":3.4,"stroke-linecap":"round","stroke-linejoin":"round"},o.m);}
+    else o.q=mk("rect",{x:-23.5,y:-54,width:47,height:117,rx:10,fill:"none",stroke:"#665f52","stroke-width":2,"stroke-dasharray":"5 4"},g);
+    J.push(o);});
+  const S4=SX.map(x=>slot(x,496,24,$("slots"))), TK=[0,1,2].map(()=>token($("toks")));
+  // ballot icon
+  mk("path",{d:"M35,126 H53 V137 H35 Z M39,126 V117 H49 V126 M41,121 L43,123.5 L47,118.5",fill:"none",stroke:"#665f52","stroke-width":2,"stroke-linejoin":"round"},$("bal"));
+
+  const E={};["title","dots","askG","labA","labB","labAt","labBt","bench","cy","cn","co","bar","den","ctx","endCard"].forEach(k=>E[k]=$(k));
+  function render(t){
+    // title 0-2.6
+    op(E.title,1-seg(t,2.3,2.65));
+    TT.forEach((k,i)=>{const p=eo(seg(t,.2+i*.3,.6+i*.3));op(k,p);tr(k,SX[i],mix(262,284,p));});
+    const pulse=(e,on)=>{e.setAttribute("stroke",on?"#9a4428":"#665f52");e.setAttribute("stroke-width",on?3.5:2);};
+    pulse(TS[3],t>1.2&&Math.sin((t-1.2)*6)>0);
+    // dots 2.6-6.9 joined then split; again 13.3-16.9
+    const second=t>10;
+    op(E.dots,second?seg(t,13.3,13.7)*(1-seg(t,16.7,17.1)):seg(t,2.6,2.7)*(1-seg(t,6.9,7.25)));
+    const sp=second?1:io(seg(t,4.2,5.1)), ch=seg(t,14.2,15.4);
+    D.forEach(d=>{const ap=second?1:seg(t,2.65+d.d*.9,2.85+d.d*.9);
+      d.e.setAttribute("cx",mix(d.x0,d.x1,sp).toFixed(2));d.e.setAttribute("cy",mix(d.y0,d.y1,sp).toFixed(2));
+      d.e.setAttribute("fill-opacity",ap.toFixed(2));
+      if(d.a)return;
+      // 167: blue once split; hollow ring when Newsom says he will commute them
+      const blue=second||t>4.5, hol=second&&ch>d.d;
+      d.e.setAttribute("fill",hol?"none":blue?"#1d5a73":"#20242e");d.e.setAttribute("stroke",hol?"#1d5a73":"none");d.e.setAttribute("stroke-width",1.8);d.e.setAttribute("r",hol?3.6:4.3);});
+    op(E.askG,seg(t,3.0,3.4)*(1-seg(t,6.9,7.25)));
+    const la=second?seg(t,13.4,13.8)*(1-seg(t,16.7,17.1)):1-seg(t,6.9,7.25);
+    op(E.labA,second?la:la*seg(t,4.9,5.2)); op(E.labB,second?seg(t,14.0,14.4)*(1-seg(t,16.7,17.1)):la*seg(t,5.5,5.8));
+    E.labAt.textContent=second?"still sentenced to death":"need the court";
+    E.labBt.textContent=second?"Newsom is commuting":"don't";
+    // bench 7.2-13.2
+    op(E.bench,seg(t,7.2,7.55)*(1-seg(t,12.9,13.25)));
+    J.forEach((o,i)=>{if(o.q){op(o.q,seg(t,10.0,10.3));return;}
+      const p=eo(seg(t,(i<3?7.9:8.9)+(i%3)*.22,(i<3?8.15:9.15)+(i%3)*.22));op(o.m,p);tr(o.m,0,mix(-60,-74,p));});
+    op(E.cy,seg(t,8.5,8.7)); op(E.cn,seg(t,9.4,9.6)); op(E.co,seg(t,10.1,10.4));
+    op(E.bar,seg(t,10.3,10.6));
+    TK.forEach((k,i)=>{const a=10.7+i*.25,p=io(seg(t,a,a+.5));op(k,seg(t,a,a+.1));tr(k,mix(BX[i],SX[i],p),mix(216,496,p));});
+    pulse(S4[3],t>11.7&&Math.sin((t-11.7)*7)>0);
+    op(E.den,seg(t,11.9,12.1));
+    op(E.ctx,seg(t,14.9,15.3)*(1-seg(t,16.7,17.1)));
+    E.endCard.style.opacity=seg(t,17.1,17.5).toFixed(3);
+  }
+  const replay=$("replay");let raf=0,t0=null,playing=false;
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(n){if(t0===null)t0=n;const t=(n-t0)/1000;render(Math.min(t,DUR));if(t<DUR&&playing)raf=requestAnimationFrame(tick);else{playing=false;replay.hidden=false;}}
+  function play(){cancelAnimationFrame(raf);t0=null;playing=true;replay.hidden=true;raf=requestAnimationFrame(tick);}
+  replay.addEventListener("click",play);
+  window.__story={duration:DUR,seek(t){playing=false;cancelAnimationFrame(raf);replay.hidden=true;render(clamp(t,0,DUR));},play};
+  function fit(){$("stage").style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/432,innerHeight/768)})`;}
+  addEventListener("resize",fit);fit();render(0);
+  const start=()=>{if(reduce){render(DUR);replay.hidden=false;}else play();};
+  document.fonts&&document.fonts.ready?document.fonts.ready.then(start):start();
+})();
+</script>
+</body>
+</html>
